@@ -47,7 +47,13 @@ screenshots/
 
 # TypeScript build info and local tool settings.
 *.tsbuildinfo
+# Machine-specific local settings (Claude Code, editors). Never commit these.
 .claude/settings.local.json
+.claude/*.local.*
+.claude/worktrees/
+.claude/projects/
+.idea/
+.vscode/*.local.*
 
 # Temporary files.
 *.tmp

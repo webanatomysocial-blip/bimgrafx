@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AnimatedLink } from "@/components/website/shared/AnimatedLink/AnimatedLink";
 import { Container } from "@/components/website/shared/Container/Container";
 import { MobileMenu } from "@/components/website/layout/MobileMenu/MobileMenu";
-import { siteNavigation } from "@/components/website/layout/navigation";
+import { siteNavigation } from "@/content/website/navigation";
 import styles from "./Header.module.css";
 
 // Server component. The desktop nav renders in HTML. The mobile menu is a small client component.

@@ -3,12 +3,12 @@
 import { useEffect, useId, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import type { SiteNavItem } from "@/components/website/layout/navigation";
+import type { NavItem } from "@/content/website/types";
 import { joinClasses } from "@/lib/join-classes";
 import styles from "./MobileMenu.module.css";
 
 // Disclosure menu for screens below 1200px. Closes on Escape and on navigation.
-export function MobileMenu({ items }: { items: SiteNavItem[] }) {
+export function MobileMenu({ items }: { items: readonly NavItem[] }) {
   const [open, setOpen] = useState(false);
   const [shownPath, setShownPath] = useState<string | null>(null);
   const panelId = useId();

@@ -28,7 +28,7 @@ The public site uses **custom CSS and CSS Modules only**. It uses no Tailwind ut
 - **Scoped public CSS.** Every global public selector starts with `.website-root`, so even a shared stylesheet could not restyle admin markup.
 - **Different document loads.** Moving between the two root layouts is a full page load in Next.js. Public stylesheets therefore never persist into admin pages.
 - **Measured.** The production build produces a 5.6 KB public stylesheet with no Tailwind variables, and a 97 KB admin stylesheet that contains them. The admin login was checked in the browser: it loads only admin styles, `.admin-root` is present, and there is no `.website-root` and no public skip link. The admin E2E suite passed 37 tests with 1 skipped (the same result as before).
-- **Admin body font.** The admin body computes to the browser default serif font. This was already the case before this phase, because the admin's `html { @apply font-sans }` resolves through a self-referencing `--font-sans` token. It is not changed here.
+- **Admin font (fixed in this phase).** The admin's `--font-sans` token referred to itself, so `html { @apply font-sans }` never resolved and the body fell back to the browser's serif font. Radix portals (dialogs, selects, menus) render into `body`, so they were affected too. Fix: the Inter variable (`--font-admin`) is now set on `<html>` in `src/app/(admin)/layout.tsx`, and `--font-sans` points to it in `src/app/(admin)/globals.css`. Admin typography is otherwise unchanged. Browser check: `html`, `body` and `.admin-root` all compute to Inter.
 
 ### Tailwind and Preflight
 
@@ -62,6 +62,10 @@ frontend/
     styles/website/                      see section 1
 ```
 
+### Static content
+
+Static website content (team, FAQs, process, company history, statistics, service descriptions, offices, section copy and navigation) lives in `src/content/website/`, as typed data files. Import from `@/content/website`. Each file is marked provisional and cites the reference. Components only render this data, so copy changes never touch markup. See [REFERENCE-CAPTURE.md](REFERENCE-CAPTURE.md) for the source and the open conflicts, and [PUBLIC-FRONTEND-PLAN.md](PUBLIC-FRONTEND-PLAN.md) §2.
+
 Planned, not created: `website/about/`, `website/services/`, `website/portfolio/`, `website/blogs/`, `website/contact/`, `website/shared/` for section components that are specific to one page. Create each folder when its page is built.
 
 ---
@@ -88,20 +92,21 @@ All tokens are custom properties on `.website-root`, prefixed `--bgx-`. A token 
 | `--bgx-color-border` | `rgb(10 10 10 / 0.12)` | Borders and rules | **Placeholder** |
 | `--bgx-color-placeholder` | `#e9e9e9` | Image loading background | **Placeholder** |
 
-No secondary or accent palette beyond the above was found in the reference. Colours are not invented.
+The style census (REFERENCE-CAPTURE.md §2) found more colours. Those with a confirmed role are tokens: `--bgx-color-surface-services` (#121212), `--bgx-color-button` (#f6f6f6, the CTA background), `--bgx-color-accent-yellow` (#f4dc2e, process numerals), `--bgx-color-accent-orange` (#f28f3f, process sub-labels), and the grey steps `--bgx-color-grey-200` to `-400`. `#ffdd00` was seen once with no confirmed role and is not used.
 
 ### Typefaces and weights
 
 - **Poppins** (`--bgx-font-heading`, `--bgx-font-body`): headings, body, eyebrows, lead text, event dates. Weights 400, 500, 600.
 - **Inter** (`--bgx-font-ui`): stat counters, card titles, buttons, navigation labels. Weights 500, 600.
-- Both load through `next/font/google` with `display: swap`, in the public layout only. The reference also loads Geist, Golos Text and Roboto Condensed, but these were not seen in use, so they are not included.
+- Both load through `next/font/google` with `display: swap`, in the public layout only.
+- The reference also uses Geist (process numerals at 390px, and a 15px label at 1440px) and Roboto Condensed (one stray 13px run). Golos Text was not seen. Geist is not loaded yet: decide when the process section is built (REFERENCE-CAPTURE.md §2).
 - Weights: `--bgx-weight-regular` 400, `--bgx-weight-medium` 500, `--bgx-weight-semibold` 600.
 
 ### Type scale
 
 | Role class | Font | Size (desktop / mobile) | Weight | Line height | Tracking | Measured on |
 | --- | --- | --- | --- | --- | --- | --- |
-| `.type-display` | Poppins | `clamp(2.5rem, 5.6533vw, 5.088rem)` (81.4px at 1440px and wider) | 600 | 1 | −0.05em | Featured heading |
+| `.type-display` | Poppins | 81.4075px from 1200px (measured at 1280px and 1440px); 40px placeholder below 1200px | 600 | 1 | −0.05em | Featured heading |
 | `.type-h2` | Poppins | 64px / 40px | 600 | 1 | −0.03em | Section headings |
 | `.type-h3` | Poppins | 40px / 28px | 600 | 1.2 | 0 | **Assumed** (reference H3 "Join Our Team" not measured) |
 | `.type-eyebrow` | Poppins | 14px | 500 | 19.6px | −0.04em | Section labels |
@@ -114,7 +119,7 @@ No secondary or accent palette beyond the above was found in the reference. Colo
 
 Tokens behind these: `--bgx-text-*`, `--bgx-leading-*`, `--bgx-tracking-*`. Responsive values switch in `tokens.css` at 1200px.
 
-Not yet implemented roles (measured but not used by any component yet): event title 32px / 600 / 40px, event date 42px Poppins 600 in brand blue, hero stat 32px / 500 / 44.8px, hero stat caption 16px / 500 / 22.4px.
+Roles added from the census: `.type-h4` (24px / 1.2 / 500, process titles) and `.type-step-number` (Poppins 300, 120px from 1200px and 72px below, yellow; the 72px value was Geist in the reference). Measured but not yet a role: event title 32px / 600 / 40px, event date 42px Poppins 600 in brand blue, hero stat 32px / 500 / 44.8px, hero stat caption 16px / 500 / 22.4px.
 
 ### Spacing, layout and radius
 
@@ -278,7 +283,7 @@ Not yet verified: keyboard-only navigation through the full header, the mobile m
 ### Measured
 
 - Typography, colours, container and section spacing, header height, button height, card padding, the square corners, and the label-column grid. See sections 3 and 4.
-- Services grid: two columns of 672px at 1440px. Process: four columns of 336px at 1440px, with stepped heights (486 / 606 / 726 / 846px). These are recorded here for the section build. No CSS was written for them yet.
+- Services: cards are stacked in one column at every width (card text 592px at 1440px, 512px at 1280px, 671px at 768px, 293px at 390px). Process: four columns at 1440px (about 336px pitch) and 1280px (about 296px pitch), one column at 768px and 390px. The stepped heights from the earlier audit (486 / 606 / 726 / 846px) were not re-verified in the 2026-12-15 capture.
 - Featured cards: 667 × 405px (about 1.65:1), in a carousel. The carousel behaviour was not captured.
 - Blog cards: four per row.
 - Entrance animations: many elements start at `opacity: 0`, and a full-page capture shows empty sections because the reveals were not triggered. `transition: all` is used on links in the reference.
@@ -288,18 +293,18 @@ Not yet verified: keyboard-only navigation through the full header, the mobile m
 | Item | Status | Plan |
 | --- | --- | --- |
 | Menu overlay contents | Not opened. Clicking the "Menu" text did not open it in the reference. | Inspect again with a ref-based click before the header is finished. |
-| Button box (background, border, arrow block) | Partly captured: text colour `#222a35`, 402 × 52px, square corners. The background and border were not captured. | `Button` colours are placeholders. Confirm with a zoomed capture. |
+| Button box | Desktop CTA measured: background `#f6f6f6`, label `#222a35` (Inter 16px 600), 52px tall, 20px side padding, square corners. The arrow block size and the white button on the blue band are only partly captured. | `Button` uses the measured values. Confirm the arrow block at 1440px. |
 | Card border and background colours other than the mint card | Not captured | Confirm when service and blog cards are built. |
 | Hover states | Not measured | `AnimatedLink` uses a roll effect, inferred from the duplicated label in the DOM. Confirm by hovering in the reference. |
 | Transition durations and easing | Not measured | Placeholders in tokens (section 3). |
-| Featured heading size between 1151 and 1440px | Only 81.4px at 1440 and above is measured. | The `clamp()` minimum of 40px (mobile) and its slope are inferred. Check at 1200 and 1280. |
+| Featured heading size below 1280px | 81.4075px measured at 1280px and 1440px. Not measured at 1200–1279px or at tablet and mobile widths (the element is not a single leaf there). | Tokens use 81.4075px from 1200px and 40px below. Confirm at 1200px and 768px. |
 | Header position and behaviour | Sticky is assumed. Fixed vs sticky and the background over light sections were not checked. | Check by scrolling the reference. |
 | Desktop navigation breakpoint | Assumed to be 1200px, the same as the layout breakpoint. | Check the reference's nav at 1024 and 1200px. |
 | Footer measurements | Footer padding, colours and text colour not measured separately. | Placeholders. Measure the reference footer. |
 | Dark-section description colour | `rgb(255 255 255 / 0.72)` is a placeholder. | Measure from the services or team band. |
 | H3 size | 28px mobile and 40px desktop are assumed, from the card title. | Measure the "Join Our Team" heading. |
 | Section bottom padding | Inconsistent in the reference because some items are hidden until revealed. | Use the top padding value; revisit once sections are built. |
-| Tablet and mobile section lists | Only the desktop section order was captured in full. | Capture 768px and 390px before building the mobile layouts. |
+| Tablet and mobile section lists | Captured at 1280px, 768px and 390px in the 2026-12-15 capture (REFERENCE-CAPTURE.md). | Use the 768px and 390px captures for the mobile layouts. |
 | Logo | Not supplied. The header uses the text "Bimgrafx" as a placeholder wordmark. | Supply the SVG asset (see section 10). |
 | Public route names | `/about`, `/what-we-offer`, `/blog`, `/contact`, `/portfolio` are taken from the reference or assumed. `/portfolio` is assumed. | Confirm the route names before the inner pages are built. |
 
@@ -326,30 +331,37 @@ Images from the CMS keep their existing paths and optimization through `next/ima
 
 ---
 
-## 11. Verification (this phase)
+## 11. Verification
+
+Foundation round (2026-12-15), run on the current tree:
 
 | Check | Result |
 | --- | --- |
-| `npm run typecheck` | Passes. Note: the first run failed on stale generated route types in `.next/types` and `.next/dev/types`. Both were regenerated (`next typegen`, and removing the stale validator). No source errors. |
-| `npm run lint` | Passes, no output |
-| `npm run build` (output in `.next-build`) | Passes. Public `/` is static with daily revalidation (from the cached footer year). |
-| Public `/` in the browser | Loads, title "Bimgrafx", no console errors |
-| Overflow at 320, 375, 390, 480, 768, 1024, 1280, 1440, 1920px | No horizontal overflow at any width |
+| `npm run typecheck` | Passes. Stale generated types in `.next/dev/types` were removed and the dev server was restarted. No source errors. |
+| `npm run lint` | Passes |
+| `npm run build` (output in `.next-build`) | Passes. `/` is static with daily revalidation (from the cached footer year). |
+| Production smoke test (`next start`, earlier round) | `/` and `/admin/login` 200, unknown route 404, `/cms-revalidate` 405 for GET |
+| Admin E2E (`npm run test:e2e`, ports 3100 and 5100) | 37 passed, 1 skipped (mobile-only navigation check, by design). Run after the font change. |
+| Public `/` in the browser | Loads, title "Bimgrafx", no console errors, no horizontal overflow at 390px, 1440px and the other widths checked in the foundation round |
 | Desktop nav and mobile toggle | Switch at 1200px. Mobile menu opens, sets `aria-expanded`, closes on Escape. |
-| Public CSS isolation | Public stylesheet 5.6 KB, no Tailwind variables. Admin stylesheet 97 KB, with Tailwind. |
-| Admin login (`/admin/login`) | Loads with admin styles only |
-| Admin E2E (`npm run test:e2e`, ports 3100 and 5100) | 37 passed, 1 skipped (mobile-only check, by design) |
-| Hydration errors | None from this app. A hydration warning is shown on the Framer reference site, which shares the browser session. It is not from this app. |
-| Public code uses Tailwind | No. Scan found no utility classes, `@apply`, `@utility`, or `cn()` in public code. |
+| Public CSS isolation | Public stylesheet has no Tailwind variables. Admin stylesheet has them. |
+| Admin font (fixed) | `html`, `body` and `.admin-root` compute to Inter. Before the fix, `body` computed to the serif fallback. |
+| Public font | `body` computes to Poppins |
+| Static content | Typed files type-check. Data sanity script: IDs unique, counts as captured (team 4, FAQs 8, process 4, services 4 with 5 capabilities each, offices 3, about counters 4, nav 5, footer building types 9). |
+| Public code uses Tailwind | No |
 
-Not run in this phase: backend unit and integration tests (the backend is unchanged), and a browser check of the production server (`next start` on the build output).
+Not run in this round: backend unit and integration tests (the backend is unchanged), and browser checks of the static content in the page (no section uses it yet).
 
 ---
 
 ## 12. Files
 
-Created: `src/styles/website/{tokens,reset,typography,layout,animations,website}.css`, `src/app/(website)/layout.tsx`, `src/components/animations/{Reveal,Parallax,SmoothScroll}/*`, `src/components/website/layout/{Header,Footer,MobileMenu,SkipLink}/*`, `src/components/website/layout/navigation.ts`, `src/components/website/shared/*` (10 primitives), `src/hooks/use-prefers-reduced-motion.ts`, `src/lib/animation/gsap.ts`, `src/lib/join-classes.ts`, `src/lib/website/current-year.ts`, `public/{images,icons,fonts,videos}/.gitkeep`.
+Foundation round: `src/styles/website/{tokens,reset,typography,layout,animations,website}.css`, `src/app/(website)/layout.tsx`, `src/components/animations/{Reveal,Parallax,SmoothScroll}/*`, `src/components/website/layout/{Header,Footer,MobileMenu,SkipLink}/*`, `src/components/website/shared/*` (10 primitives), `src/hooks/use-prefers-reduced-motion.ts`, `src/lib/animation/gsap.ts`, `src/lib/join-classes.ts`, `src/lib/website/current-year.ts`.
 
-Moved: `src/app/admin` → `src/app/(admin)/admin`; `src/app/globals.css` → `src/app/(admin)/globals.css`; `src/app/layout.tsx` → `src/app/(admin)/layout.tsx` (content unchanged except the `globals.css` path, which is relative and unchanged); `src/app/page.tsx` → `src/app/(website)/page.tsx` (replaced by the foundation placeholder).
+Static content round: `src/content/website/{types,navigation,section-copy,team,faqs,process,company,services,offices,index}.ts`. Navigation moved from `components/website/layout/navigation.ts`.
 
-Changed: `frontend/README.md` (file table), `docs/FRONTEND-INTEGRATION.md` (section 13 and one example path), `docs/API.md` (the public project list accepts `featured`).
+Admin font fix: `src/app/(admin)/layout.tsx`, `src/app/(admin)/admin/layout.tsx`, `src/app/(admin)/globals.css`.
+
+Cleanup: removed unused Create Next App SVGs from `frontend/public/` (`file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg`). None were referenced. `.gitignore` covers machine-specific Claude and editor settings (`.claude/*.local.*`, `.claude/worktrees/`, `.claude/projects/`, `.idea/`, `.vscode/*.local.*`).
+
+Docs: `docs/REFERENCE-CAPTURE.md` (new), `docs/PUBLIC-DESIGN-SYSTEM.md`, `docs/PUBLIC-FRONTEND-PLAN.md`, `docs/FRONTEND-INTEGRATION.md`, `docs/API.md`, `frontend/README.md`.

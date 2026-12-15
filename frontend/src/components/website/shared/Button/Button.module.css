@@ -14,7 +14,7 @@
 /* Button colours are placeholders: the reference button box was not fully captured (see docs/PUBLIC-DESIGN-SYSTEM.md). */
 
 .light {
-  background: var(--bgx-color-white);
+  background: var(--bgx-color-button);
   color: var(--bgx-color-secondary-brand);
 }
 
@@ -33,8 +33,8 @@
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 28px;
-  height: 28px;
+  width: var(--bgx-button-height);
+  align-self: stretch;
   transition: transform var(--bgx-duration-base) var(--bgx-ease-standard);
 }
 

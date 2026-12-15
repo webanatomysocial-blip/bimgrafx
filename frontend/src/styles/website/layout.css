@@ -5,6 +5,8 @@
   min-height: 100vh;
   min-height: 100dvh;
   background: var(--bgx-color-white);
+  /* Set on body (not only .website-root) so portals rendered into body also get the public font. */
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
 .website-root {

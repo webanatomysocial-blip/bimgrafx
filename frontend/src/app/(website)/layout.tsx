@@ -28,9 +28,9 @@ export const metadata: Metadata = {
 // Public root layout. Own <html> and <body>, so no admin CSS (Tailwind, shadcn) loads here.
 export default function WebsiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
       <body className="website-body">
-        <div className={`website-root ${poppins.variable} ${inter.variable}`}>
+        <div className="website-root">
           <SmoothScroll>
             <SkipLink />
             <Header />
