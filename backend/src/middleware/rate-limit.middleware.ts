@@ -6,7 +6,7 @@ const FIFTEEN_MINUTES = 15 * 60 * 1000;
 const ONE_MINUTE = 60 * 1000;
 
 /** Public read-only routes. Mounted under /api, so req.path has no /api prefix. */
-export const PUBLIC_READ_PATHS = ["/blogs", "/projects", "/services", "/settings"];
+export const PUBLIC_READ_PATHS = ["/blogs", "/projects", "/services", "/settings", "/seo"];
 
 export function isPublicRead(req: Request): boolean {
   return req.method === "GET" && PUBLIC_READ_PATHS.some((prefix) => req.path === prefix || req.path.startsWith(`${prefix}/`));

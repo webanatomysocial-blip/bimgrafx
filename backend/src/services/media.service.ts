@@ -313,6 +313,7 @@ export async function listMedia(query: MediaListQuery): Promise<{ items: (MediaD
         (SELECT COUNT(*) FROM blogs b WHERE b.featured_image_id = m.id OR b.social_image_id = m.id)
       + (SELECT COUNT(*) FROM projects p WHERE p.cover_image_id = m.id OR p.social_image_id = m.id)
       + (SELECT COUNT(*) FROM project_images pi WHERE pi.media_id = m.id)
+      + (SELECT COUNT(*) FROM page_seo ps WHERE ps.og_image_id = m.id OR ps.twitter_image_id = m.id)
       + (SELECT COUNT(*) FROM settings s WHERE s.setting_key IN ('default_social_image_id', 'default_logo_id') AND s.setting_value = CAST(m.id AS CHAR) COLLATE utf8mb4_unicode_ci) AS usage_count
        FROM media m
        ${whereSql}
@@ -341,14 +342,16 @@ export async function countReferences(id: number) {
         (SELECT COUNT(*) FROM blogs WHERE featured_image_id = ? OR social_image_id = ?) AS blogs,
         (SELECT COUNT(*) FROM projects WHERE cover_image_id = ? OR social_image_id = ?) AS projects,
         (SELECT COUNT(*) FROM project_images WHERE media_id = ?) AS galleries,
-        (SELECT COUNT(*) FROM settings WHERE setting_key IN ('default_social_image_id', 'default_logo_id') AND setting_value = ?) AS settings`,
-    [id, id, id, id, id, String(id)],
+        (SELECT COUNT(*) FROM settings WHERE setting_key IN ('default_social_image_id', 'default_logo_id') AND setting_value = ?) AS settings,
+        (SELECT COUNT(*) FROM page_seo WHERE og_image_id = ? OR twitter_image_id = ?) AS page_seo`,
+    [id, id, id, id, id, String(id), id, id],
   );
   return {
     blogs: Number(row.blogs),
     projects: Number(row.projects),
     galleries: Number(row.galleries),
     settings: Number(row.settings),
+    pageSeo: Number(row.page_seo),
   };
 }
 
@@ -369,7 +372,7 @@ export async function updateMedia(id: number, input: { altText?: string | null; 
   if (sets.length) {
     await db.query(`UPDATE media SET ${sets.join(", ")} WHERE id = ?`, [...params, id]);
   }
-  if (input.altText !== undefined) scheduleRevalidation(["blogs", "projects", "settings"]); // alt text appears in cached listings
+  if (input.altText !== undefined) scheduleRevalidation(["blogs", "projects", "settings", "seo"]); // alt text appears in cached listings
   await logActivity({ userId: actor.id, action: "media.updated", entityType: "media", entityId: id, summary: "Media details updated", ipAddress: actor.ip });
   return getMedia(id);
 }
@@ -380,7 +383,7 @@ export async function deleteMedia(id: number, actor: { id: number; ip: string | 
   if (!row) throw new ApiError(404, "Media not found");
 
   const refs = await countReferences(id);
-  const total = refs.blogs + refs.projects + refs.galleries + refs.settings;
+  const total = refs.blogs + refs.projects + refs.galleries + refs.settings + refs.pageSeo;
   if (total > 0) {
     throw new ApiError(409, `This file is used in ${total} place(s). Remove it from that content before deleting it.`);
   }

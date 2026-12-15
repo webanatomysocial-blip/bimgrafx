@@ -16,6 +16,12 @@ import type { MediaItem, SettingsValues } from "@/lib/api/types";
 import { applyServerErrors, ErrorState, Field, LoadingRows, PageHeader } from "./common";
 import { MediaPickerDialog } from "./media-picker";
 
+/** Only the token itself, as the search engine shows it. Blank means "no verification". */
+const verificationToken = z
+  .string()
+  .max(128)
+  .refine((v) => v.trim() === "" || /^[A-Za-z0-9_-]{8,128}$/.test(v.trim()), "Use only the token: 8 to 128 letters, numbers, hyphens or underscores");
+
 const schema = z.object({
   siteName: z.string().trim().min(1, "Enter a site name").max(150),
   siteDescription: z.string().max(500),
@@ -34,6 +40,8 @@ const schema = z.object({
   defaultSeoDescription: z.string().max(320),
   defaultSocialImageId: z.number().nullable(),
   defaultLogoId: z.number().nullable(),
+  googleSiteVerification: verificationToken,
+  bingSiteVerification: verificationToken,
   blogPageSize: z.number({ message: "Enter a number" }).int().min(3, "Between 3 and 50").max(50, "Between 3 and 50"),
   portfolioPageSize: z.number({ message: "Enter a number" }).int().min(3, "Between 3 and 50").max(50, "Between 3 and 50"),
 });
@@ -51,6 +59,8 @@ function toFormValues(s: SettingsValues): FormValues {
     defaultSeoDescription: s.defaultSeoDescription ?? "",
     defaultSocialImageId: s.defaultSocialImageId,
     defaultLogoId: s.defaultLogoId,
+    googleSiteVerification: s.googleSiteVerification ?? "",
+    bingSiteVerification: s.bingSiteVerification ?? "",
     blogPageSize: s.blogPageSize,
     portfolioPageSize: s.portfolioPageSize,
   };
@@ -113,6 +123,8 @@ function SettingsForm({ settings }: { settings: SettingsValues }) {
         defaultSeoDescription: text(values.defaultSeoDescription),
         defaultSocialImageId: values.defaultSocialImageId,
         defaultLogoId: values.defaultLogoId,
+        googleSiteVerification: text(values.googleSiteVerification),
+        bingSiteVerification: text(values.bingSiteVerification),
         blogPageSize: values.blogPageSize,
         portfolioPageSize: values.portfolioPageSize,
       });
@@ -200,6 +212,25 @@ function SettingsForm({ settings }: { settings: SettingsValues }) {
           </Field>
           <DefaultImage id={defaultSocialImageId} label="Default social share image" onChange={(id) => form.setValue("defaultSocialImageId", id, { shouldDirty: true })} />
           <DefaultImage id={defaultLogoId} label="Logo" onChange={(id) => form.setValue("defaultLogoId", id, { shouldDirty: true })} />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Search engine verification</CardTitle>
+        </CardHeader>
+        <CardContent className="grid gap-5 sm:grid-cols-2">
+          <Field
+            label="Google Search Console token"
+            htmlFor="google-verification"
+            error={errors.googleSiteVerification?.message}
+            hint="Only the content value from the verification meta tag, not the whole tag."
+          >
+            <Input id="google-verification" autoComplete="off" spellCheck={false} {...form.register("googleSiteVerification")} />
+          </Field>
+          <Field label="Bing token" htmlFor="bing-verification" error={errors.bingSiteVerification?.message} hint="Only the content value from the msvalidate.01 meta tag.">
+            <Input id="bing-verification" autoComplete="off" spellCheck={false} {...form.register("bingSiteVerification")} />
+          </Field>
         </CardContent>
       </Card>
 

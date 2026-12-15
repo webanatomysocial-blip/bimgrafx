@@ -22,6 +22,8 @@ const envSchema = z.object({
   PUBLIC_API_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(10).max(100000).default(3000),
   // Admin and auth API, per client IP per minute.
   ADMIN_API_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(10).max(100000).default(600),
+  // Canonical origin of the public website. Required before any SEO canonical override is accepted; canonicals must stay on this origin.
+  PUBLIC_SITE_URL: z.url().optional(),
   // Public website revalidation. Both must be set together, or neither.
   FRONTEND_REVALIDATE_URL: z.url().optional(),
   REVALIDATE_SECRET: z.string().min(32, "REVALIDATE_SECRET must be at least 32 characters").optional(),

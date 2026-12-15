@@ -8,7 +8,7 @@ import { log } from "../utils/logger";
  * Failures are logged and never thrown: the CMS write has already committed, and the public
  * site's time-based revalidation (60 to 300 seconds) is the fallback.
  */
-const TAG_PATTERN = /^(blogs|projects|services|settings|blog:[a-z0-9-]+|project:[a-z0-9-]+)$/;
+const TAG_PATTERN = /^(blogs|projects|services|settings|seo|blog:[a-z0-9-]+|project:[a-z0-9-]+|seo:[a-z0-9-]+)$/;
 const pending = new Set<Promise<void>>();
 
 export function scheduleRevalidation(tags: string[]): void {

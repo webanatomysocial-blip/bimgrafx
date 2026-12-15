@@ -48,7 +48,7 @@ export interface MediaItem {
 
 export interface MediaDetail extends MediaItem {
   originalSize: number | null;
-  references: { blogs: number; projects: number; galleries: number; settings: number };
+  references: { blogs: number; projects: number; galleries: number; settings: number; pageSeo: number };
 }
 
 export interface ImageRef {
@@ -181,8 +181,92 @@ export interface SettingsValues {
   defaultSeoDescription: string | null;
   defaultSocialImageId: number | null;
   defaultLogoId: number | null;
+  googleSiteVerification: string | null;
+  bingSiteVerification: string | null;
   blogPageSize: number;
   portfolioPageSize: number;
+}
+
+// ---------- Static page SEO ----------
+
+export type SeoPageStatus = "implemented" | "planned";
+export type TwitterCardType = "summary" | "summary_large_image";
+
+/** Resolved values after the fallback order: override, then code default, then global setting. */
+export interface SeoResolved {
+  title: string;
+  description: string | null;
+  canonicalUrl: string | null;
+  robots: { index: boolean; follow: boolean };
+  openGraph: { title: string; description: string | null; image: ImageRef | null };
+  twitter: { title: string; description: string | null; image: ImageRef | null; cardType: TwitterCardType };
+}
+
+/** Editor overrides. null means "use the default". */
+export interface SeoOverrides {
+  metaTitle: string | null;
+  metaDescription: string | null;
+  canonicalUrl: string | null;
+  robotsIndex: boolean | null;
+  robotsFollow: boolean | null;
+  ogTitle: string | null;
+  ogDescription: string | null;
+  ogImage: ImageRef | null;
+  twitterTitle: string | null;
+  twitterDescription: string | null;
+  twitterImage: ImageRef | null;
+  twitterCardType: TwitterCardType | null;
+}
+
+export interface SeoPageListItem {
+  pageKey: string;
+  name: string;
+  path: string;
+  status: SeoPageStatus;
+  title: string;
+  robotsIndex: boolean;
+  hasOverrides: boolean;
+  version: number;
+  updatedAt: string | null;
+}
+
+export interface SeoPageDetail {
+  pageKey: string;
+  name: string;
+  path: string;
+  status: SeoPageStatus;
+  version: number;
+  updatedAt: string | null;
+  hasOverrides: boolean;
+  defaults: { title: string; description: string | null; indexable: boolean; follow: boolean };
+  globals: {
+    siteName: string;
+    defaultSeoTitle: string | null;
+    defaultSeoDescription: string | null;
+    defaultSocialImage: ImageRef | null;
+  };
+  overrides: SeoOverrides;
+  effective: SeoResolved;
+}
+
+/** Public metadata for one static page: the values the public site may expose. */
+export interface SeoPublicPage {
+  pageKey: string;
+  path: string;
+  title: string;
+  description: string | null;
+  canonicalUrl: string | null;
+  robots: { index: boolean; follow: boolean };
+  openGraph: { title: string; description: string | null; image: ImageRef | null };
+  twitter: { title: string; description: string | null; image: ImageRef | null; cardType: TwitterCardType };
+  updatedAt: string | null;
+}
+
+export interface SeoPublicListItem {
+  pageKey: string;
+  path: string;
+  sitemapEligible: boolean;
+  updatedAt: string | null;
 }
 
 export interface ActivityItem {

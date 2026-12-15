@@ -3,15 +3,18 @@
 .menu {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   align-self: stretch;
 }
 
-.toggle {
+/* Two classes: the global reset sets "font: inherit" on every button, and these values must win. */
+/* Measured: the label is Inter 500 at -0.04em (14px from 1024px, 13px below). Its centre is 33.5px, the logo centre (the 44px hit area is offset by 11.5px). */
+.menu .toggle {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
+  margin-top: 11.5px;
   padding: 0;
   border: 0;
   background: none;
@@ -23,11 +26,13 @@
   cursor: pointer;
 }
 
-/* The reference menu icon is an exported SVG (black on the source). It is inverted to read white on the translucent header. */
-.toggle .icon {
+/* The reference menu icon is 12px, its right edge 3px inside the container. It is an exported SVG, inverted to read white. */
+.menu .toggle .icon {
   display: block;
-  width: 24px;
-  height: 24px;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-right: 3px;
   filter: invert(1);
 }
 
@@ -162,7 +167,7 @@
 }
 
 @media (min-width: 1024px) {
-  .toggle {
+  .menu .toggle {
     font-size: 14px;
   }
 }

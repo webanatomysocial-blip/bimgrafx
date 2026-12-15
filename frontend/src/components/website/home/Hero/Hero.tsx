@@ -63,7 +63,7 @@ export function Hero() {
       </div>
 
       <div className={styles.cta}>
-        <Button href={heroCopy.ctaHref}>{heroCopy.ctaLabel}</Button>
+        <Button href={heroCopy.ctaHref} className={styles.ctaButton}>{heroCopy.ctaLabel}</Button>
       </div>
     </section>
   );

@@ -705,3 +705,11 @@ Status: implemented in the public foundation phase. Details in [PUBLIC-DESIGN-SY
 - [ ] Caching choice made (section 10) and tested by saving a change in the admin.
 - [ ] Empty, loading, error and 404 states exist for blog, portfolio and their detail pages.
 - [x] Public layout is in its own route group, and the admin CSS does not change public text colours.
+
+## Static page SEO (added with the SEO module)
+
+- Metadata: call `getPageMetadata("<key>")` from `generateMetadata()` in the page. See [STATIC-PAGE-SEO.md](STATIC-PAGE-SEO.md).
+- Environment (frontend, server only): `SITE_URL` (canonical origin, https in production) and `SEO_INDEXING_ENABLED=true` on the live site only. `BACKEND_URL` is unchanged.
+- Cache tags added: `seo` and `seo:<pageKey>`. `TAG_PATTERN` in `src/lib/cms/tags.ts` matches the backend.
+- Routes added: `src/app/robots.ts`, `src/app/sitemap.ts`.
+

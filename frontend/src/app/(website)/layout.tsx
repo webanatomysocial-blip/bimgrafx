@@ -4,6 +4,7 @@ import { Header } from "@/components/website/layout/Header/Header";
 import { Footer } from "@/components/website/layout/Footer/Footer";
 import { OfficeLocations } from "@/components/website/shared/OfficeLocations/OfficeLocations";
 import { SkipLink } from "@/components/website/layout/SkipLink/SkipLink";
+import { SiteStructuredData } from "@/components/website/shared/SiteStructuredData/SiteStructuredData";
 import { SmoothScroll } from "@/components/animations/SmoothScroll/SmoothScroll";
 import "@/styles/website/website.css";
 
@@ -31,6 +32,7 @@ export default function WebsiteLayout({ children }: Readonly<{ children: React.R
   return (
     <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
       <body className="website-body">
+        <SiteStructuredData />
         <div className="website-root">
           <SmoothScroll>
             <SkipLink />

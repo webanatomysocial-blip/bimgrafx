@@ -14,6 +14,7 @@ export const PERMISSIONS = [
   "services:manage",
   "users:manage",
   "settings:manage",
+  "seo:manage",
   "activity:read",
 ] as const;
 

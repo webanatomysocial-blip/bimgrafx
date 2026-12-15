@@ -8,6 +8,7 @@ import { publicProjectRoutes, adminProjectRoutes } from "./projects.routes";
 import { adminMediaRoutes } from "./media.routes";
 import { adminBlogCategoryRoutes, adminProjectCategoryRoutes, adminTagRoutes } from "./categories.routes";
 import { publicServiceRoutes, adminServiceRoutes } from "./services.routes";
+import { publicSeoRoutes, adminSeoRoutes } from "./seo.routes";
 import { adminActivityRoutes, adminAuthorRoutes, adminDashboardRoutes, adminSettingsRoutes, adminUserRoutes } from "./admin.routes";
 
 export const apiRouter = Router();
@@ -26,6 +27,7 @@ apiRouter.get("/settings", getPublicSettingsHandler);
 apiRouter.use("/blogs", publicBlogRoutes);
 apiRouter.use("/projects", publicProjectRoutes);
 apiRouter.use("/services", publicServiceRoutes);
+apiRouter.use("/seo", publicSeoRoutes);
 
 // Everything under /admin requires a valid session and a CSRF token for state-changing requests.
 const admin = Router();
@@ -42,4 +44,5 @@ admin.use("/authors", adminAuthorRoutes);
 admin.use("/users", adminUserRoutes);
 admin.use("/settings", adminSettingsRoutes);
 admin.use("/activity", adminActivityRoutes);
+admin.use("/seo", adminSeoRoutes);
 apiRouter.use("/admin", admin);

@@ -814,3 +814,154 @@ describe("dashboard reflects real operations", () => {
     assert.ok(activity.some((item) => item.action === "blog.deleted" && item.entityId === String(id)), "deletion is listed");
   });
 });
+
+describe("static page SEO", () => {
+  let imageId = 0;
+  let imageUrl = "";
+  let homeVersion = 0;
+
+  it("lists the registered static pages, with planned pages marked", async () => {
+    const res = await call("GET", "/api/admin/seo/pages", { session: admin });
+    assert.equal(res.status, 200, JSON.stringify(res.body));
+    const pages = res.body!.data as { pageKey: string; status: string; path: string }[];
+    const home = pages.find((p) => p.pageKey === "home");
+    assert.ok(home, "homepage is registered");
+    assert.equal(home.status, "implemented");
+    assert.equal(home.path, "/");
+    assert.equal(pages.find((p) => p.pageKey === "about")?.status, "planned");
+  });
+
+  it("refuses anonymous users and editors", async () => {
+    assert.equal((await call("GET", "/api/admin/seo/pages")).status, 401);
+    assert.equal((await call("GET", "/api/admin/seo/pages", { session: editor })).status, 403);
+    assert.equal((await call("PATCH", "/api/admin/seo/pages/home", { session: editor, json: { expectedVersion: 0, metaTitle: "Nope" } })).status, 403);
+    assert.equal((await call("DELETE", "/api/admin/seo/pages/home?expectedVersion=0", { session: editor })).status, 403);
+  });
+
+  it("returns 404 for keys that are not in the registry", async () => {
+    assert.equal((await call("GET", "/api/admin/seo/pages/no-such-page", { session: admin })).status, 404);
+    assert.equal((await call("GET", "/api/seo/pages/no-such-page")).status, 404);
+  });
+
+  it("saves overrides with a version and rejects a stale save", async () => {
+    const res = await call("PATCH", "/api/admin/seo/pages/home", {
+      session: admin,
+      json: { expectedVersion: 0, metaTitle: `Home ${suffix}`, metaDescription: "Edited description", robotsIndex: false },
+    });
+    assert.equal(res.status, 200, JSON.stringify(res.body));
+    assert.equal(res.body!.data.version, 1);
+    assert.equal(res.body!.data.overrides.metaTitle, `Home ${suffix}`);
+    homeVersion = 1;
+
+    const stale = await call("PATCH", "/api/admin/seo/pages/home", { session: admin, json: { expectedVersion: 0, metaTitle: "Stale" } });
+    assert.equal(stale.status, 409);
+    assert.match(String(stale.body?.message), /changed in another session/);
+  });
+
+  it("serves saved metadata publicly, falling back to code defaults for empty fields", async () => {
+    const res = await call("GET", "/api/seo/pages/home");
+    assert.equal(res.status, 200, JSON.stringify(res.body));
+    const data = res.body!.data;
+    assert.equal(data.title, `Home ${suffix}`);
+    assert.equal(data.description, "Edited description");
+    assert.equal(data.robots.index, false, "noindex is served");
+    assert.equal(data.robots.follow, true, "follow falls back to the default");
+    assert.equal(data.openGraph.title, `Home ${suffix}`, "Open Graph title falls back to the page title");
+    assert.equal(data.twitter.cardType, "summary", "no image, so a small card");
+    assert.equal(data.canonicalUrl, null);
+    assert.doesNotMatch(JSON.stringify(data), /updatedBy|updated_by|email|password/i, "no internal user details");
+  });
+
+  it("does not serve planned pages publicly, nor list them for the sitemap", async () => {
+    assert.equal((await call("GET", "/api/seo/pages/about")).status, 404);
+    const list = await call("GET", "/api/seo/pages");
+    assert.equal(list.status, 200);
+    const keys = (list.body!.data as { pageKey: string }[]).map((p) => p.pageKey);
+    assert.deepEqual(keys, ["home"]);
+  });
+
+  it("refuses canonical overrides until the production origin is configured", async () => {
+    const res = await call("PATCH", "/api/admin/seo/pages/home", {
+      session: admin,
+      json: { expectedVersion: homeVersion, canonicalUrl: "https://example.test/" },
+    });
+    assert.equal(res.status, 422);
+    assert.match(JSON.stringify(res.body?.errors), /PUBLIC_SITE_URL/);
+  });
+
+  it("accepts only images that exist as social images", async () => {
+    const res = await call("PATCH", "/api/admin/seo/pages/home", { session: admin, json: { expectedVersion: homeVersion, ogImageId: 987654 } });
+    assert.equal(res.status, 422);
+  });
+
+  it("protects a social image that a page uses from deletion", async () => {
+    const png = await sharp({ create: { width: 48, height: 48, channels: 3, background: "#4a7d3c" } }).png().toBuffer();
+    const form = new FormData();
+    form.append("files", new Blob([new Uint8Array(png)], { type: "image/png" }), "social.png");
+    const up = await call("POST", "/api/admin/media/upload?purpose=portfolio", { session: admin, form });
+    assert.equal(up.status, 201, JSON.stringify(up.body));
+    imageId = Number(up.body!.data[0].id);
+    imageUrl = String(up.body!.data[0].url);
+
+    const set = await call("PATCH", "/api/admin/seo/pages/home", {
+      session: admin,
+      json: { expectedVersion: homeVersion, ogImageId: imageId, twitterCardType: "summary_large_image" },
+    });
+    assert.equal(set.status, 200, JSON.stringify(set.body));
+    homeVersion = set.body!.data.version;
+
+    const blocked = await call("DELETE", `/api/admin/media/${imageId}`, { session: admin });
+    assert.equal(blocked.status, 409);
+    assert.match(String(blocked.body?.message), /used in 1 place/);
+
+    const pub = await call("GET", "/api/seo/pages/home");
+    assert.equal(pub.body!.data.openGraph.image.url, imageUrl, "the public page serves the same image URL");
+    assert.equal(pub.body!.data.twitter.cardType, "summary_large_image");
+  });
+
+  it("resets to defaults with the current version and refuses a stale reset", async () => {
+    const stale = await call("DELETE", "/api/admin/seo/pages/home?expectedVersion=0", { session: admin });
+    assert.equal(stale.status, 409);
+
+    const reset = await call("DELETE", `/api/admin/seo/pages/home?expectedVersion=${homeVersion}`, { session: admin });
+    assert.equal(reset.status, 200, JSON.stringify(reset.body));
+    assert.equal(reset.body!.data.hasOverrides, false);
+    assert.equal(reset.body!.data.version, 0);
+
+    const pub = await call("GET", "/api/seo/pages/home");
+    assert.equal(pub.body!.data.title, "Bimgrafx", "back to the code default");
+    assert.equal(pub.body!.data.robots.index, true);
+    assert.equal(pub.body!.data.openGraph.image, null);
+
+    // The image is released, so it can now be deleted.
+    assert.equal((await call("DELETE", `/api/admin/media/${imageId}`, { session: admin })).status, 200);
+  });
+
+  it("records SEO saves and resets in the activity log without storing values", async () => {
+    const updated = await call("GET", "/api/admin/activity?action=seo.updated", { session: admin });
+    const reset = await call("GET", "/api/admin/activity?action=seo.reset", { session: admin });
+    const updatedItems = updated.body!.data as { entityId: string | null; summary: string | null }[];
+    const resetItems = reset.body!.data as { entityId: string | null }[];
+    assert.ok(updatedItems.some((i) => i.entityId === "home"), "save is logged");
+    assert.ok(resetItems.some((i) => i.entityId === "home"), "reset is logged");
+    // The summaries name the fields that changed. The values written in the earlier save must not appear.
+    assert.doesNotMatch(JSON.stringify(updatedItems), /Edited description/, "field values are not logged");
+    assert.doesNotMatch(JSON.stringify(updatedItems), new RegExp(`Home ${suffix}`), "field values are not logged");
+  });
+
+  it("validates the search-engine verification tokens and serves them publicly", async () => {
+    const bad = await call("PATCH", "/api/admin/settings", { session: admin, json: { googleSiteVerification: '<meta name="google-site-verification" content="x">' } });
+    assert.equal(bad.status, 422);
+
+    const good = await call("PATCH", "/api/admin/settings", {
+      session: admin,
+      json: { googleSiteVerification: "abcdefgh_ijklmnop-123", bingSiteVerification: "BING_CODE_12345678" },
+    });
+    assert.equal(good.status, 200, JSON.stringify(good.body));
+    const pub = await call("GET", "/api/settings");
+    assert.equal(pub.body!.data.googleSiteVerification, "abcdefgh_ijklmnop-123");
+    assert.equal(pub.body!.data.bingSiteVerification, "BING_CODE_12345678");
+
+    await call("PATCH", "/api/admin/settings", { session: admin, json: { googleSiteVerification: null, bingSiteVerification: null } });
+  });
+});

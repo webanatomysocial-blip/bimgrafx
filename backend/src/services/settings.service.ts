@@ -16,6 +16,8 @@ type SettingsInput = {
   defaultSeoDescription?: string | null;
   defaultSocialImageId?: number | null;
   defaultLogoId?: number | null;
+  googleSiteVerification?: string | null;
+  bingSiteVerification?: string | null;
   blogPageSize?: number;
   portfolioPageSize?: number;
 };
@@ -32,6 +34,8 @@ const KEYS: Record<keyof SettingsInput, string> = {
   defaultSeoDescription: "default_seo_description",
   defaultSocialImageId: "default_social_image_id",
   defaultLogoId: "default_logo_id",
+  googleSiteVerification: "google_site_verification",
+  bingSiteVerification: "bing_site_verification",
   blogPageSize: "blog_page_size",
   portfolioPageSize: "portfolio_page_size",
 };
@@ -47,6 +51,8 @@ const DEFAULTS = {
   defaultSeoDescription: null,
   defaultSocialImageId: null as number | null,
   defaultLogoId: null as number | null,
+  googleSiteVerification: null as string | null,
+  bingSiteVerification: null as string | null,
   blogPageSize: 9,
   portfolioPageSize: 12,
 };
@@ -90,6 +96,8 @@ function fromRaw(raw: Map<string, string>) {
     defaultSeoDescription: text("defaultSeoDescription") as string | null,
     defaultSocialImageId: id("defaultSocialImageId"),
     defaultLogoId: id("defaultLogoId"),
+    googleSiteVerification: text("googleSiteVerification") as string | null,
+    bingSiteVerification: text("bingSiteVerification") as string | null,
     blogPageSize: num("blogPageSize", DEFAULTS.blogPageSize),
     portfolioPageSize: num("portfolioPageSize", DEFAULTS.portfolioPageSize),
   };
@@ -155,6 +163,8 @@ export async function getPublicSettings() {
     defaultSeoDescription: s.defaultSeoDescription,
     defaultSocialImage: s.defaultSocialImageId ? byId.get(s.defaultSocialImageId) ?? null : null,
     defaultLogo: s.defaultLogoId ? byId.get(s.defaultLogoId) ?? null : null,
+    googleSiteVerification: s.googleSiteVerification,
+    bingSiteVerification: s.bingSiteVerification,
     blogPageSize: s.blogPageSize,
     portfolioPageSize: s.portfolioPageSize,
   };

@@ -14,9 +14,10 @@
   z-index: 0;
 }
 
+/* Measured on the reference (1200 to 1920px): the wordmark is half the container, 120px from the top. Below 1200px it is the full container, 100px from the top. */
 .content {
   position: absolute;
-  top: clamp(96px, 13.33vh, 120px);
+  top: 100px;
   left: var(--bgx-page-padding);
   z-index: 1;
   width: calc(100vw - 2 * var(--bgx-page-padding));
@@ -28,13 +29,14 @@
   height: auto;
 }
 
-.description {
-  max-width: 673px;
+/* Two classes: the global reset sets margin on every paragraph with the same specificity, and this must win. */
+.content .description {
+  max-width: 520px;
   margin-top: 6px;
   font-family: var(--bgx-font-body);
   font-size: 20px;
   line-height: 26px;
-  font-weight: var(--bgx-weight-regular);
+  font-weight: var(--bgx-weight-medium);
   letter-spacing: -0.03em;
 }
 
@@ -108,22 +110,30 @@
   z-index: 1;
 }
 
+.ctaButton {
+  width: 100%;
+}
+
 @media (min-width: 1200px) {
   .content {
-    width: min(46.7vw, 673px);
+    width: calc((100vw - 2 * var(--bgx-page-padding)) / 2);
+    top: 120px;
   }
 
-  /* Reference ticker box: x 351, width 738, height 49, centred on the CTA line (measured at 1425px). */
-  /* Width is capped by the CTA (right 96px, about 190px wide, 32px gap) so the row never runs under it between 1200 and 1425px. */
+  /* Reference CTA (measured at 1200, 1280, 1440 and 1920): a 299px button. Its label sits at 77.78% of the viewport plus 2px, */
+  /* within 2px at every measured width. The label starts 20px inside the button and the arrow block is the right-most 52px. */
+  .cta {
+    right: auto;
+    left: calc(100vw * 7 / 9 - 18px);
+    width: 299px;
+    bottom: 40px;
+  }
+
+  /* Reference ticker box: x 24.6%, width 738px at most, 12px short of the CTA (measured at 1425px). */
   .clients {
     right: auto;
     bottom: 40px;
     left: 24.6%;
-    width: min(738px, calc(100% - 24.6% - 318px));
-  }
-
-  .cta {
-    right: 96px;
-    bottom: 40px;
+    width: min(738px, calc(100vw * 7 / 9 - 32px - 24.6%));
   }
 }

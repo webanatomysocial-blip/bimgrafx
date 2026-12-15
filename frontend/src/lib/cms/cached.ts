@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
-import type { BlogDetail, BlogSummary, ProjectDetail, ProjectSummary, SettingsValues, TaxonomyItem } from "@/lib/api/types";
+import type { BlogDetail, BlogSummary, ProjectDetail, ProjectSummary, SeoPublicListItem, SeoPublicPage, SettingsValues, TaxonomyItem } from "@/lib/api/types";
 import { fetchPublic, toQuery, type PublicEnvelope } from "./public-api";
-import { blogTag, projectTag } from "./tags";
+import { blogTag, projectTag, seoTag } from "./tags";
 
 // Public reads. Each function sets its own cacheLife and cacheTag (Next requires them in the cached function).
 // Windows: blogs and projects 60 seconds, categories, services and settings 300 seconds. Tags let a CMS write
@@ -78,4 +78,20 @@ export async function getSettings(): Promise<PublicEnvelope<SettingsValues> | nu
   cacheLife({ revalidate: 300, expire: 3600 });
   cacheTag("settings");
   return fetchPublic<SettingsValues>("/settings");
+}
+
+// Static page SEO. Every save or reset sends the "seo" tag (and "seo:<key>"), so these refresh at once.
+// The sitemap reads getSeoPages, so it refreshes with the same tag.
+export async function getSeoPage(pageKey: string): Promise<PublicEnvelope<SeoPublicPage> | null> {
+  "use cache";
+  cacheLife({ revalidate: 300, expire: 3600 });
+  cacheTag("seo", seoTag(pageKey));
+  return fetchPublic<SeoPublicPage>(`/seo/pages/${encodeURIComponent(pageKey)}`);
+}
+
+export async function getSeoPages(): Promise<PublicEnvelope<SeoPublicListItem[]> | null> {
+  "use cache";
+  cacheLife({ revalidate: 300, expire: 3600 });
+  cacheTag("seo");
+  return fetchPublic<SeoPublicListItem[]>("/seo/pages");
 }

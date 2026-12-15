@@ -14,6 +14,8 @@ import type {
   ProjectDetail,
   ProjectSummary,
   SessionInfo,
+  SeoPageDetail,
+  SeoPageListItem,
   SettingsValues,
   TaxonomyItem,
   TaxonomyKind,
@@ -419,6 +421,67 @@ export function useSaveSettings() {
     mutationFn: async (input: Partial<SettingsValues>) =>
       (await apiRequest<SettingsValues>("/admin/settings", { method: "PATCH", body: input })).data,
     onSuccess: (settings) => qc.setQueryData(["settings"], settings),
+  });
+}
+
+// ---------- Static page SEO ----------
+
+export function useSeoPages() {
+  return useQuery({
+    queryKey: ["seo-pages"],
+    queryFn: async () => (await apiRequest<SeoPageListItem[]>("/admin/seo/pages")).data,
+  });
+}
+
+export function useSeoPage(pageKey: string) {
+  return useQuery({
+    queryKey: ["seo-page", pageKey],
+    queryFn: async () => (await apiRequest<SeoPageDetail>(`/admin/seo/pages/${encodeURIComponent(pageKey)}`)).data,
+  });
+}
+
+export type SeoPageInput = {
+  expectedVersion: number;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  canonicalUrl?: string | null;
+  robotsIndex?: boolean | null;
+  robotsFollow?: boolean | null;
+  ogTitle?: string | null;
+  ogDescription?: string | null;
+  ogImageId?: number | null;
+  twitterTitle?: string | null;
+  twitterDescription?: string | null;
+  twitterImageId?: number | null;
+  twitterCardType?: "summary" | "summary_large_image" | null;
+};
+
+export function useSaveSeoPage(pageKey: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: SeoPageInput) =>
+      (await apiRequest<SeoPageDetail>(`/admin/seo/pages/${encodeURIComponent(pageKey)}`, { method: "PATCH", body: input })).data,
+    onSuccess: (page) => {
+      qc.setQueryData(["seo-page", pageKey], page);
+      qc.invalidateQueries({ queryKey: ["seo-pages"] });
+    },
+  });
+}
+
+export function useResetSeoPage(pageKey: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (expectedVersion: number) =>
+      (
+        await apiRequest<SeoPageDetail>(`/admin/seo/pages/${encodeURIComponent(pageKey)}`, {
+          method: "DELETE",
+          query: { expectedVersion },
+        })
+      ).data,
+    onSuccess: (page) => {
+      qc.setQueryData(["seo-page", pageKey], page);
+      qc.invalidateQueries({ queryKey: ["seo-pages"] });
+    },
   });
 }
 

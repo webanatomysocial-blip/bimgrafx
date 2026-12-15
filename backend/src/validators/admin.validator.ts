@@ -42,6 +42,14 @@ const socialLink = z.object({
   url: z.string().trim().max(500).refine((v) => /^https?:\/\//i.test(v), "Must be an http(s) URL"),
 });
 
+const verificationToken = z.preprocess(
+  (v) => (typeof v === "string" && v.trim() === "" ? null : typeof v === "string" ? v.trim() : v),
+  z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{8,128}$/, "Use the verification code only, without the surrounding meta tag")
+    .nullish(),
+);
+
 export const settingsSchema = z
   .object({
     siteName: text(150),
@@ -54,6 +62,9 @@ export const settingsSchema = z
     defaultSeoDescription: text(320),
     defaultSocialImageId: nullableId,
     defaultLogoId: nullableId,
+    // Verification tokens are public by design (they sit in the page head). Only token characters are accepted.
+    googleSiteVerification: verificationToken,
+    bingSiteVerification: verificationToken,
     blogPageSize: z.coerce.number().int().min(3).max(50),
     portfolioPageSize: z.coerce.number().int().min(3).max(50),
   })
