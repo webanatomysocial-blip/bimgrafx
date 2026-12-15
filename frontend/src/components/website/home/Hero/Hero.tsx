@@ -3,6 +3,19 @@ import { Button } from "@/components/website/shared/Button/Button";
 import { heroClients, heroCopy } from "@/content/website/home-hero";
 import styles from "./Hero.module.css";
 
+function ClientLogo({ client, decorative = false }: { client: (typeof heroClients)[number]; decorative?: boolean }) {
+  return (
+    <Image
+      src={client.src}
+      alt={decorative ? "" : client.name}
+      width={client.width}
+      height={client.height}
+      className={styles.client}
+      style={{ width: client.box.width, height: client.box.height, objectFit: client.fit }}
+    />
+  );
+}
+
 // Server component. The wordmark carries data-intro-target: the intro measures it, so the hero layout must stay the single source of its position.
 export function Hero() {
   return (
@@ -29,13 +42,25 @@ export function Hero() {
         <p className={styles.description}>{heroCopy.description}</p>
       </div>
 
-      <ul className={styles.clients} aria-label="Clients">
-        {heroClients.map((client) => (
-          <li key={client.name}>
-            <Image src={client.src} alt={client.name} width={client.width} height={client.height} className={styles.client} />
-          </li>
-        ))}
-      </ul>
+      <div className={styles.clients}>
+        <div className={styles.track}>
+          <ul className={styles.set} aria-label="Clients">
+            {heroClients.map((client) => (
+              <li key={client.name}>
+                <ClientLogo client={client} />
+              </li>
+            ))}
+          </ul>
+          {/* Second copy makes the loop seamless. Decorative: hidden from assistive technology. */}
+          <ul className={styles.set} aria-hidden="true">
+            {heroClients.map((client) => (
+              <li key={client.name}>
+                <ClientLogo client={client} decorative />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
       <div className={styles.cta}>
         <Button href={heroCopy.ctaHref}>{heroCopy.ctaLabel}</Button>

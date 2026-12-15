@@ -38,25 +38,67 @@
   letter-spacing: -0.03em;
 }
 
-/* Client row near the bottom. Static, not a marquee: the reference ticker loop was not verified. */
+/* Client ticker: the reference loops the logos to the left at 20px/s, linear, with no pause on hover (measured). */
+/* One loop = 546px of logo boxes + 6 x 40px gaps = 786px (5 gaps inside a set, plus the 40px gap between sets). 786 / 20px/s = 39.3s. */
 .clients {
   position: absolute;
   right: var(--bgx-page-padding);
   bottom: 120px; /* below 1200px the CTA takes the bottom row */
   left: var(--bgx-page-padding);
   z-index: 1;
+  height: 52px;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 32px;
+  user-select: none;
+}
+
+.track {
+  display: flex;
+  gap: 40px;
+  width: max-content;
+  animation: ticker-loop 39.3s linear infinite;
+  will-change: transform;
+}
+
+.track .set {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 40px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .clients .client {
-  width: auto;
-  height: 36px;
+  display: block;
+  flex: none;
+  max-width: none;
+}
+
+@keyframes ticker-loop {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-786px, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+
+  /* Static row: the duplicate set is removed and the row can be scrolled by hand. */
+  .clients {
+    overflow-x: auto;
+  }
+
+  .track .set[aria-hidden="true"] {
+    display: none;
+  }
+
+  .track .set {
+    gap: 32px;
+  }
 }
 
 .cta {
@@ -71,12 +113,13 @@
     width: min(46.7vw, 673px);
   }
 
+  /* Reference ticker box: x 351, width 738, height 49, centred on the CTA line (measured at 1425px). */
+  /* Width is capped by the CTA (right 96px, about 190px wide, 32px gap) so the row never runs under it between 1200 and 1425px. */
   .clients {
     right: auto;
     bottom: 40px;
-    left: 24%;
-    flex-wrap: nowrap;
-    gap: 32px;
+    left: 24.6%;
+    width: min(738px, calc(100% - 24.6% - 318px));
   }
 
   .cta {

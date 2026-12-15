@@ -47,6 +47,8 @@
   --bgx-color-grey-300: #bfbfbf;         /* step labels on dark */
   --bgx-color-grey-400: #8a8a8a;         /* muted text on dark */
   --bgx-color-text-on-dark-soft: rgb(255 255 255 / 0.5);
+  --bgx-color-border-on-dark: rgb(255 255 255 / 0.25); /* measured: back-to-top square border on the footer */
+  --bgx-color-footer-brands: #eeeeee; /* measured: brand strip background on the reference footer */
 
   /* Typefaces (loaded with next/font in src/app/(website)/layout.tsx) */
   --bgx-font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;

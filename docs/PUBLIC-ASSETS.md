@@ -63,6 +63,8 @@ The landmark-to-office mapping is inferred. Confirm it against the office copy i
 | Local path | Original | Format | Usage | Notes |
 | --- | --- | --- | --- | --- |
 | `icons/menu-toggle.svg` | Reference sprite symbol (id `465907804`), inline SVG, not a file URL | SVG, `currentColor` | Menu toggle (plus) | Exported from the reference DOM with its colour variable replaced by `currentColor`. Shown white on the header. |
+| `icons/cta-arrow.svg` | Reference sprite symbol `2047441354` (right arrow, stroke 2, round caps) | SVG, stroke `#222a35` | CTA arrow block (`Button`) | Original vector path, colour sampled from the reference CTA (`#222a35`). Rendered at 18 x 18. |
+| `icons/back-to-top.svg` | Reference sprite symbol `1247979269` (up arrow with stem, stroke 2) | SVG, stroke `#ffffff` | Footer back-to-top square | Original vector paths. Rendered at 18 x 18 inside the 48px square. |
 | `icons/social/instagram.svg` | Reference sprite symbol `942143898` | SVG | Social link, when the CMS URL or label contains "instagram" | The reference's own link for this glyph was a placeholder, so the platform is matched by shape. |
 | `icons/social/youtube.svg` | Reference sprite symbol `3761207643` | SVG | Social link, "youtube" | As above |
 | `icons/social/facebook.svg` | Reference sprite symbol `4033599021` | SVG | Social link, "facebook" | As above |
@@ -83,5 +85,5 @@ Social platforms that have no glyph (X, LinkedIn, and any other) show their CMS 
 
 - X and LinkedIn glyphs (no reference glyph).
 - A reference SVG for the header logo. Only the PNG exists.
-- The reference footer back-to-top icon and its hover, and the CTA arrow and its hover.
+- Hover states for the CTA and back-to-top: measured, no change on the reference (background, label colour, arrow transform, running animations). Treated as static.
 - Reference footer brand-logo motion. Not verified, so the strip is static.

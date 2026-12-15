@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { joinClasses } from "@/lib/join-classes";
@@ -21,9 +22,8 @@ export function Button({ href, arrow = true, onClick, className, children }: But
       <span className={styles.label}>{children}</span>
       {arrow ? (
         <span className={styles.arrow} aria-hidden="true">
-          <svg className={styles.arrowIcon} viewBox="0 0 16 16" focusable="false">
-            <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          </svg>
+          {/* Original reference vector (sprite symbol 2047441354), stroke #222a35. */}
+          <Image src="/assets/icons/cta-arrow.svg" alt="" width={18} height={18} unoptimized className={styles.arrowIcon} />
         </span>
       ) : null}
     </>

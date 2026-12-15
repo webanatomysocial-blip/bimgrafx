@@ -89,24 +89,48 @@
   filter: invert(1);
 }
 
+/* Services band: one row of centred cells under the nav columns (reference: four equal cells on the grid lines at 1440px). */
 .services {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
-  margin: 40px 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
   padding: 0;
   list-style: none;
   font-family: var(--bgx-font-ui);
   font-size: var(--bgx-text-small);
 }
 
+.services li {
+  padding: 16px 24px;
+  text-align: center;
+}
+
+/* All four service items are grey in the reference, linked or not. The :is() selector outranks the global link colour. */
+.services li :is(a, span) {
+  color: var(--bgx-color-text-on-dark-soft);
+}
+
+@media (min-width: 768px) {
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .services {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Measured on the reference footer at 1440px: 48px outlined square (1px rgba(255,255,255,0.25) border), 14px gap, Inter 16px 400 white label. Hover: no change measured. */
 .backToTop {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 14px;
   color: var(--bgx-color-text-inverse);
   font-family: var(--bgx-font-ui);
   font-size: var(--bgx-text-body);
+  font-weight: var(--bgx-weight-regular);
 }
 
 .backToTop:focus-visible {
@@ -115,20 +139,32 @@
 }
 
 .backIcon {
-  display: inline-flex;
-  width: 16px;
-  height: 16px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
 }
 
-.backIcon svg {
-  width: 100%;
-  height: 100%;
+.backIcon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--bgx-color-border-on-dark);
+  pointer-events: none;
+}
+
+.backIcon .backArrow {
+  display: block;
+  width: 18px;
+  height: 18px;
 }
 
 /* 3. Light brand strip. Four logos, one per column on desktop. */
 .brands {
   padding-block: 48px;
-  background: var(--bgx-color-footer-brands, #efefef);
+  background: var(--bgx-color-footer-brands);
 }
 
 .brandList {
@@ -170,14 +206,13 @@
   color: var(--bgx-color-text-on-dark-soft);
 }
 
-.legal {
-  display: flex;
-  gap: 24px;
+.copyright {
   margin: 0;
 }
 
-.copyright,
 .legal {
+  display: flex;
+  gap: 24px;
   margin: 0;
 }
 

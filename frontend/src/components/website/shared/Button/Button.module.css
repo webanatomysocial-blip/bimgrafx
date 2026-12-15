@@ -31,16 +31,11 @@
   flex: 0 0 auto;
   width: var(--bgx-button-height);
   align-self: stretch;
-  transition: transform var(--bgx-duration-base) var(--bgx-ease-standard);
 }
 
-/* Hover movement is not measured on the reference (it was still animating in). Placeholder, to be checked. */
-.button:hover .arrow,
-.button:focus-visible .arrow {
-  transform: translateX(4px);
-}
-
-.arrowIcon {
-  width: 16px;
-  height: 16px;
+/* Hover: measured on the reference (background, label colour, arrow transform, running animations): no change. Static. */
+.arrow .arrowIcon {
+  display: block;
+  width: 18px;
+  height: 18px;
 }

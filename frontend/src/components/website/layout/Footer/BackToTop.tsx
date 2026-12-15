@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import styles from "./Footer.module.css";
 
 // href="#" scrolls to the top without JavaScript. With JavaScript the page scrolls through the Lenis instance (see SmoothScroll).
@@ -14,9 +15,8 @@ export function BackToTop() {
       }}
     >
       <span className={styles.backIcon} aria-hidden="true">
-        <svg viewBox="0 0 16 16" focusable="false">
-          <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
+        {/* Original reference vector (sprite symbol 1247979269), stroke #ffffff. */}
+        <Image src="/assets/icons/back-to-top.svg" alt="" width={18} height={18} unoptimized className={styles.backArrow} />
       </span>
       Back to top
     </a>

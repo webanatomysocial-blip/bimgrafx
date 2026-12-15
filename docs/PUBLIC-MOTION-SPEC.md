@@ -39,8 +39,8 @@ One GSAP timeline, one set of values, in `introTiming`. The source is the file i
 ## 2. Hero
 
 - Photo fills the hero (`object-fit: cover`), with no motion.
-- The client row and CTA do not move. The reference ticker loop is not built (unverified).
-- The CTA uses the existing `Button`. Its hover movement is a placeholder (4 px arrow shift, 400 ms): unverified.
+- The hero client ticker moves. Verified on the reference: 20px/s to the left, linear, no pause on hover, seamless loop. Here: two identical sets, 786px loop, 39.3s, `translate3d`. Reduced motion stops it and shows a static row that can be scrolled.
+- The CTA uses the existing `Button`. Hover is static: measured on the reference (no background, label colour, arrow transform or running animation change).
 
 ## 3. Menu panel (`SiteMenu`)
 
@@ -76,10 +76,10 @@ Unverified: the reference open and close timing, and whether it uses height, cli
 | Grid line colours | Provisional |
 | Menu open and close duration | Provisional |
 | Footer divider colour `rgb(255 255 255 / 0.16)` | Provisional |
-| Brand strip background `#efefef` | Provisional |
+| Brand strip background `#eeeeee` | Verified (sampled from the reference footer; was `#efefef`) |
 
 ## 7. Deviations from the brief
 
-- The reference's client ticker loop is not built, so the hero row is static.
+- The hero ticker is built from the verified values above. The width is capped at narrow desktop widths (1200 to 1425px) so the row never runs under the CTA.
 - The footer has no reveal or motion, because the reference's footer motion could not be verified.
 - The intro runs 5.0 s, plus the last frame. The brief's guidance (0 to 4.5 s) was a provisional sketch, and the stages follow it with the handoff at 4.5 s.
