@@ -32,7 +32,7 @@ Written for: developers building the public pages, and the client who confirms t
 | `faqs.ts` | FAQ intro and eight questions | 8 | — |
 | `process.ts` | Four process steps with sub-labels | 4 | Step illustrations are assets. |
 | `company.ts` | Company history (founded year, years of expertise), hero statistic, about counters | 1 history, 1 hero stat, 4 counters | **Conflicts:** 80+ vs 25+ clients; 1997 vs "10 years". |
-| `services.ts` | Four service descriptions with capabilities | 4 | Slugs are placeholders for the CMS services list. "As-built" title conflicts with the FAQ wording. |
+| `services.ts` | Four service descriptions with capabilities | 4 | Slugs match the CMS services seed. Display title "As-built Modelling"; the CMS name stays "As-built". |
 | `offices.ts` | Three offices: address, phone, email | 3 | Map links are not known. |
 | `index.ts` | Single import point (`@/content/website`) | — | — |
 
@@ -68,9 +68,9 @@ Order follows the reference. The data column names the source. "Static" means `s
 | --- | --- | --- | --- | --- |
 | 1 | Hero | `home/Hero`: subtitle as the page H1, stat, client logos, Button | Static: subtitle, CTA, `heroStatistic`. CMS or media: hero photo, client logos. | Parallax on the photo; mask reveal on the subtitle; fade on the CTA |
 | 2 | About | `home/About`: SectionHeading, four counters, TextLink | Static: `aboutCopy`, `aboutStatistics`, `companyHistory.intro` | Stagger on counters |
-| 3 | Events | `home/Events`: filters, event card | Not built. Event records need a content decision (§6). Section copy is static (`eventsCopy`). | Fade |
+| 3 | Events | `home/Events`: filters, event card | Not built. Events are static data (decided, §6); event records are added when the section is built. Section copy is static (`eventsCopy`). | Fade |
 | 4 | Featured projects | `home/FeaturedProjects`: heading, carousel, cards | CMS: `getProjects({ featured: true })`. Heading and link static (`featuredProjectsCopy`). | Clip reveal on images |
-| 5 | Services | `home/Services`: heading, four stacked cards with five capabilities each | Static: `servicesCopy`, `services`. Confirm slugs against `GET /api/services`. | Stagger on cards |
+| 5 | Services | `home/Services`: heading, four stacked cards with five capabilities each | Static: `servicesCopy`, `services`. Slugs match the CMS seed. | Stagger on cards |
 | 6 | Process | `home/Process`: heading, four steps, Button (blue band) | Static: `processCopy`, `processSteps` | Stagger on steps |
 | 7 | Team | `home/Team`: heading, four leader cards, TextLink | Static: `teamCopy`, `teamIntro`, `teamMembers` | Clip reveal on photos (once supplied) |
 | 8 | FAQ | `home/Faq`: heading, native `details`/`summary` accordion | Static: `faqCopy`, `faqIntro`, `faqs` | None |
@@ -86,7 +86,7 @@ Order follows the reference. The data column names the source. "Static" means `s
 3. Featured projects: CMS `getProjects` with `featured`, plus the carousel.
 4. Latest articles: CMS `getBlogs`.
 5. About, Process, Team, FAQ, Careers, Offices: static.
-6. Events: after the event content decision.
+6. Events: once the event records are supplied.
 
 Each section is built and checked at the nine widths (320, 375, 390, 480, 768, 1024, 1280, 1440, 1920), with no console errors and no horizontal overflow, before the next one starts.
 
@@ -102,7 +102,7 @@ Each section is built and checked at the nine widths (320, 375, 390, 480, 768, 1
 | `/portfolio/[slug]` (assumed) | Project detail with gallery | CMS: `getProject(slug)`, `getRelatedProjects(slug)` | Not started |
 | `/blog` | Article list with pagination, category and tag filters | CMS: `getBlogs(query)`, `getBlogCategories()` | Not started |
 | `/blog/[slug]` | Article detail, related articles, metadata from SEO fields | CMS: `getBlog(slug)`, `getRelatedBlogs(slug)` | Not started |
-| `/inner-events-page` (reference route) | Events list | Event content (§6) | Not started, needs content decision |
+| `/inner-events-page` (reference route) | Events list | Event content (§6) | Not started. Static event records (§6). |
 | `/contact` | Contact form and offices | Static: `offices`. Form destination still open (§6). | Not started |
 
 Each inner page needs a metadata function (title, description, canonical, Open Graph image from the CMS), an empty state, a loading state, a not-found state and an error state. A 404 from the public API returns `null` from the cached functions, so `notFound()` is the right response for a missing article or project.
@@ -136,14 +136,14 @@ Team members, FAQs, process steps, company history, statistics, service descript
 
 If the client later wants to edit them without a deploy, the change is to move one file's export to a fetch. Do that as its own task, with its own API contract and tests.
 
-### Still open
+### Decisions and open items
 
 | Content | Used by | Options |
 | --- | --- | --- |
-| Events (date, type, title, description, location, link) | Events section, `/inner-events-page` | A new content type, or static data. Decide before building the section. |
-| Service list source | Services section, `/what-we-offer` | Use the CMS `getServices()` for names and slugs, and keep the static descriptions keyed by slug. Confirm the slugs first. |
+| Events (date, type, title, description, location, link) | Events section, `/inner-events-page` | Decided: static data. No new CMS module or table. |
+| Service list source | Services section, `/what-we-offer` | Slugs confirmed against the CMS seed. Static descriptions are keyed by slug. Whether the section reads names from `getServices()` is still open. |
 | Contact form destination | `/contact` | The backend has no public contact endpoint. Options: email, a new endpoint, or a third-party form. |
-| Newsletter (footer) | Footer | No backend. Leave out until decided. |
+| Newsletter (footer) | Footer | Decided: not built at this stage. No backend functionality. |
 | Social links | Footer | CMS settings already have `socialLinks`. Use them. |
 
 ---
@@ -189,6 +189,6 @@ Phase 4 (hardening): axe scan of every public page, keyboard-only pass, a perfor
 1. Confirm the public route names: `/portfolio`, `/what-we-offer`, `/blog`, `/contact`, `/inner-events-page`, `/projects`.
 2. Supply the logo (SVG) and the hero photo, plus team photos and client logos.
 3. Confirm the contact form destination.
-4. Confirm the events content model.
+4. Supply the event records (static data, decided).
 5. Confirm each static item in `src/content/website/`, especially the conflicts in REFERENCE-CAPTURE §5.
 6. Whether the reference's "10th Year of BimgrafX" badge is a CMS setting.

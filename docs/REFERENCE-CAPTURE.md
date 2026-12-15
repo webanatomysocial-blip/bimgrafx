@@ -80,7 +80,7 @@ Every visible text element was counted by its computed font, size, weight, line 
 
 - **Poppins**: headings, body, eyebrows, lead text, event titles and dates, office titles, process titles. Weights 400, 500, 600, 700 (700 only for the orange sub-labels), and 300 for the process numerals on desktop.
 - **Inter**: stat counters, service card titles, buttons, navigation labels, office contact labels (on one occasion), small labels. Weights 400, 500, 600.
-- **Geist**: process step numbers at 390px (72px, weight 300, yellow), and a 15px label on an orange background at 1440px. Geist is loaded by the reference and used in two places, so it is not an accident. Decide whether to load it in the public layout (see §5).
+- **Geist**: process step numbers at 390px (72px, weight 300, yellow), and a 15px label on an orange background at 1440px. Geist is loaded by the reference and used in two places, so it is not an accident. Decided: not loaded. Poppins and Inter are the only public font families.
 - **Roboto Condensed**: one 13px run, colour `#151f26`, observed at 1440px and 390px. Probably a stray element. Not used.
 
 ### Type scale in use (desktop and mobile)
@@ -131,7 +131,7 @@ All copy is in `frontend/src/content/website/`. Each file cites this reference. 
 | --- | --- | --- |
 | Hero | Subtitle, "80+ Clients trust us…", CTA "Start a Project" → /contact | The hero image, client logos (assets) |
 | About | Eyebrow, H2, lead, four counters, "More about us" → /about | Team photos (assets) |
-| Events | Section copy (eyebrow, H2, lead, filter labels "All events / Upcoming / Past events", "FOLLOW US ON INSTAGRAM") | The event record (date 17 JUL 2026, "EXHIBITION · USA", title, description, location "Gaylord Palms Resort, Kissimmee, Florida", link "Event details") is not in static data. It needs a content decision. |
+| Events | Section copy (eyebrow, H2, lead, filter labels "All events / Upcoming / Past events", "FOLLOW US ON INSTAGRAM") | The event record (date 17 JUL 2026, "EXHIBITION · USA", title, description, location "Gaylord Palms Resort, Kissimmee, Florida", link "Event details") is not in static data yet. Decided: events are static data, and records are added when the section is built. |
 | Featured projects | Heading, "View More Projects" → /projects. Project names and years: Manjeera Trinity Corporate 2025, SKI Resort 2025, Luxury Hospital 2024, Amazon Data Center 2026, Deira Mall 2024 | These come from the CMS, not from static data. Use this list only to check the seed data. |
 | Services | Four cards: titles, summaries, five capabilities each, the "Read More" link (target "./") | Card images (none were visible) |
 | Process | Four steps: number, title, summary, sub-label | Process illustrations (assets; the reference shows isometric drawings) |
@@ -146,15 +146,15 @@ All copy is in `frontend/src/content/website/`. Each file cites this reference. 
 
 ## 5. Conflicts and open questions
 
-1. **Client count.** The hero says "80+ Clients", the About counter says "25+ Clients". (`company.ts`, `heroStatistic.note`)
-2. **Founding year and experience.** The team copy says "since 1997". The About copy says "10 years of BIM expertise". The reference also shows a "10th Year of BimgrafX" badge. (`company.ts`, `companyHistory.note`)
-3. **Careers copy.** The reference text reads "At , we're always looking … the future of  industry". The company name and one word are missing in the capture. The data file fills them with "Bimgrafx" and "the industry". Confirm. (`section-copy.ts`, `careersCopy.note`)
-4. **Service title.** The cards say "As-built" and the FAQ says "As-built Modelling". (`services.ts`)
-5. **Service slugs.** The four service slugs are placeholders. Match them to the CMS services list (`GET /api/services`) before wiring. (`services.ts`)
+1. **Client count.** The hero says "80+ Clients", the About counter says "25+ Clients". (`company.ts`, `heroStatistic.note`). Kept provisional until the client confirms.
+2. **Founding year and experience.** The team copy says "since 1997". The About copy says "10 years of BIM expertise". The reference also shows a "10th Year of BimgrafX" badge. (`company.ts`, `companyHistory.note`). Kept provisional until the client confirms.
+3. **Careers copy.** The reference text reads "At , we're always looking … the future of  industry". The company name and one word are missing in the capture. The data file fills them with "Bimgrafx" and "the industry". Kept provisional until the Careers page content is approved. (`section-copy.ts`, `careersCopy.note`)
+4. **Service title.** Resolved: the public display name is "As-built Modelling". The CMS name stays "As-built". (`services.ts`)
+5. **Service slugs.** Resolved: matched to the CMS seed (`cad`, `design-bim`, `construction-bim`, `as-built`). No services were created. (`services.ts`)
 6. **Footer social links.** The reference's YouTube and Facebook links go to behance.net, which looks like a placeholder. Not copied.
 7. **Route names.** The reference links "View More Projects" to `./projects`, "Our Portfolio" to `./`, and several CTAs to `./`. Confirmed routes: `/about`, `/contact`, `/what-we-offer`, `/blog`, `/about#team`, `/inner-events-page` (events). `/portfolio` and `/projects` are assumptions.
-8. **Events.** Need a content model (see the plan doc).
-9. **Newsletter.** Field and button exist in the footer. No backend. Not built.
+8. **Events.** Decided: static data. No CMS module or table.
+9. **Newsletter.** Field and button exist in the footer. Decided: not built at this stage (no backend).
 10. **Yellow `#ffdd00` and `Roboto Condensed`.** Each seen in one or two places. Role not confirmed.
 
 ---

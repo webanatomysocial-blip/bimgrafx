@@ -1,8 +1,8 @@
 import type { Service } from "./types";
 
 // Source: reference "Services" section ("What We Do"). Four cards, in order.
-// Slugs are placeholders for matching against the CMS services list (GET /api/services).
-// Confirm the slugs and the CMS names before the section is wired to CMS data.
+// Slugs match the CMS services seed (database/seed.sql). Do not add services or invent slugs here.
+// The CMS name for the fourth service stays "As-built"; the public display title is "As-built Modelling".
 export const services: readonly Service[] = [
   {
     id: "cad",
@@ -53,7 +53,7 @@ export const services: readonly Service[] = [
     id: "as-built",
     number: "04",
     slug: "as-built",
-    title: "As-built",
+    title: "As-built Modelling",
     summary:
       "Capturing buildings as they exist, we transform real-world conditions into accurate digital models that support renovation, refurbishment, asset management, and future development.",
     capabilities: [
@@ -63,6 +63,6 @@ export const services: readonly Service[] = [
       "As-built drawings & models",
       "Model verification & updates",
     ],
-    note: "The reference shows 'As-built' in the cards and 'As-built Modelling' in the FAQ. Confirm the title.",
+    note: "Approved public display name: 'As-built Modelling'. The CMS name and slug remain 'As-built' / 'as-built'.",
   },
 ];

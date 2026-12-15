@@ -99,7 +99,7 @@ The style census (REFERENCE-CAPTURE.md §2) found more colours. Those with a con
 - **Poppins** (`--bgx-font-heading`, `--bgx-font-body`): headings, body, eyebrows, lead text, event dates. Weights 400, 500, 600.
 - **Inter** (`--bgx-font-ui`): stat counters, card titles, buttons, navigation labels. Weights 500, 600.
 - Both load through `next/font/google` with `display: swap`, in the public layout only.
-- The reference also uses Geist (process numerals at 390px, and a 15px label at 1440px) and Roboto Condensed (one stray 13px run). Golos Text was not seen. Geist is not loaded yet: decide when the process section is built (REFERENCE-CAPTURE.md §2).
+- The reference also uses Geist (process numerals at 390px, and a 15px label at 1440px) and Roboto Condensed (one stray 13px run). Golos Text was not seen. Geist is not loaded and will not be introduced: Poppins and Inter are the only public font families (REFERENCE-CAPTURE.md §2).
 - Weights: `--bgx-weight-regular` 400, `--bgx-weight-medium` 500, `--bgx-weight-semibold` 600.
 
 ### Type scale
