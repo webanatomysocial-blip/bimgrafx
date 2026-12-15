@@ -9,7 +9,8 @@
 
 export interface NavItem {
   label: string;
-  href: string;
+  /** Null when the reference shows the item but no route is approved yet. Renders as text. */
+  href: string | null;
 }
 
 export interface TeamMember {

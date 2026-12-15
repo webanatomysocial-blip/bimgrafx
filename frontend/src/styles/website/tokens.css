@@ -28,7 +28,7 @@
   --bgx-color-surface-dark: #0f0f0f;   /* near-black band (services) */
   --bgx-color-surface-charcoal: #262626; /* "Open to new" band */
   --bgx-color-surface-ink: #151f26;    /* eyebrow ink on dark */
-  --bgx-color-header: rgb(0 0 0 / 0.7);
+  --bgx-color-header: rgb(0 0 0 / 0.4); /* measured on the reference header */
 
   /* Colour: text and borders */
   --bgx-color-text: #0a0a0a;

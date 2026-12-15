@@ -1,16 +1,21 @@
+/* The header background is translucent (rgb 0 0 0 / 0.4, measured) and does not change on scroll. */
 .header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  right: 0;
+  left: 0;
   z-index: var(--bgx-z-header);
+  height: var(--bgx-header-height);
   background: var(--bgx-color-header);
   color: var(--bgx-color-text-inverse);
 }
 
 .inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--bgx-header-height);
+  height: 100%;
 }
 
 .logo {
@@ -20,28 +25,22 @@
   letter-spacing: -0.03em;
 }
 
-.desktopNav {
+/* The reference shows this badge from 1200px up. It is hidden below that. */
+.badge {
   display: none;
 }
 
-.navList {
-  display: flex;
-  align-items: center;
-  gap: var(--bgx-grid-gap);
-}
-
-.navLink {
-  font-family: var(--bgx-font-ui);
-  font-size: var(--bgx-text-button);
-  font-weight: var(--bgx-weight-semibold);
-}
-
 @media (min-width: 1200px) {
-  .desktopNav {
+  .badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
     display: block;
-  }
-
-  .mobileMenu {
-    display: none;
+    transform: translate(-50%, -50%);
+    font-family: var(--bgx-font-ui);
+    font-size: 14px;
+    font-weight: var(--bgx-weight-medium);
+    letter-spacing: -0.04em;
+    white-space: nowrap;
   }
 }

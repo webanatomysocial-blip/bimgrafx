@@ -1,32 +1,24 @@
+/* Measured on the reference CTA at 1440px: background #f6f6f6, 52px tall, 20px side padding, Inter 16px 600, square arrow block. */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   min-height: var(--bgx-button-height);
-  padding-inline: 20px;
-  border: 1px solid transparent;
+  padding-inline: 20px 0;
+  border: 0;
   border-radius: var(--bgx-radius-none);
-  transition: background-color var(--bgx-duration-base) var(--bgx-ease-standard),
-    color var(--bgx-duration-base) var(--bgx-ease-standard);
-}
-
-/* Button colours are placeholders: the reference button box was not fully captured (see docs/PUBLIC-DESIGN-SYSTEM.md). */
-
-.light {
   background: var(--bgx-color-button);
   color: var(--bgx-color-secondary-brand);
+  font-family: var(--bgx-font-ui);
+  font-size: var(--bgx-text-button);
+  font-weight: var(--bgx-weight-semibold);
+  letter-spacing: -0.03em;
+  transition: background-color var(--bgx-duration-base) var(--bgx-ease-standard);
 }
 
-.dark {
-  background: var(--bgx-color-secondary-brand);
-  color: var(--bgx-color-text-inverse);
-}
-
-.outline {
-  background: transparent;
-  border-color: currentColor;
-  color: var(--bgx-color-text-inverse);
+.label {
+  white-space: nowrap;
 }
 
 .arrow {
@@ -38,6 +30,7 @@
   transition: transform var(--bgx-duration-base) var(--bgx-ease-standard);
 }
 
+/* Hover movement is not measured on the reference (it was still animating in). Placeholder, to be checked. */
 .button:hover .arrow,
 .button:focus-visible .arrow {
   transform: translateX(4px);
@@ -46,8 +39,4 @@
 .arrowIcon {
   width: 16px;
   height: 16px;
-}
-
-.label {
-  white-space: nowrap;
 }

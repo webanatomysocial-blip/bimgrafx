@@ -51,8 +51,8 @@ Rules for these files:
 | --- | --- | --- |
 | Root layout (`(website)/layout.tsx`) | Done | None |
 | Skip link | Done | None |
-| Header (desktop nav, mobile menu) | Done. Placeholder text logo. | Supply the logo. Confirm nav routes. Check the reference's menu overlay (not yet inspected). |
-| Footer | Structure done. Navigation from `navigation.ts`. | Use the headline and service links from the content files. Social links from CMS settings. Newsletter not built (no backend). Measure the footer's padding and colours. |
+| Header and menu panel | Done (Phase 2). Fixed header, "Menu" panel (two columns at 1200px and up, one column below). Placeholder text logo. | Supply the logo. Confirm the routes marked as text in `navigation.ts`. See [REFERENCE-GLOBAL-COMPONENTS.md](REFERENCE-GLOBAL-COMPONENTS.md). |
+| Footer | Done (Phase 2): headline, four columns, service row, copyright. Social links and contact from CMS settings. | Supply the client-logo strip (no assets). Newsletter not built (no backend, as approved). The mobile footer was not present in the reference DOM; the mobile layout is our own. |
 | Smooth scroll (Lenis) | Done | Confirm behaviour with the first sticky section |
 | SEO defaults | Not yet wired | Use `settings.defaultSeoTitle` and `defaultSeoDescription` in `generateMetadata` for each page |
 | 404 page | Default Next.js page | Build a public 404 inside `(website)` with the header and footer |

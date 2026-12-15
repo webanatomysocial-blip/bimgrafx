@@ -1,35 +1,139 @@
+/* Layout and type measured from the reference at 1440px (see docs/REFERENCE-GLOBAL-COMPONENTS.md). */
 .footer {
   background: var(--bgx-color-surface-dark);
   color: var(--bgx-color-text-inverse);
   padding-block: var(--bgx-section-padding-y);
 }
 
-/* Footer padding follows the section rhythm. The reference footer was not measured separately (see docs). */
-
 .inner {
   display: grid;
-  gap: 32px;
+  gap: 48px;
+}
+
+.headline {
+  font-weight: var(--bgx-weight-semibold);
+  color: var(--bgx-color-text-inverse);
+}
+
+.columns {
+  display: grid;
+  gap: 40px 0;
+}
+
+.column {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--bgx-color-grey-200);
+}
+
+.label {
+  font-family: var(--bgx-font-ui);
+  font-size: var(--bgx-text-body);
+  font-weight: var(--bgx-weight-regular);
+  color: var(--bgx-color-text-on-dark-soft);
 }
 
 .list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px var(--bgx-grid-gap);
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+
+.text,
+.link,
+.unlinked,
+.services a,
+.services span {
+  font-family: var(--bgx-font-ui);
+  font-size: var(--bgx-text-body);
+  font-weight: var(--bgx-weight-regular);
+  line-height: 19.2px;
 }
 
 .link {
+  color: var(--bgx-color-text-inverse);
+}
+
+.backToTop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  align-self: start;
+  padding-top: 24px;
+  border-top: 1px solid var(--bgx-color-grey-200);
   font-family: var(--bgx-font-ui);
-  font-size: var(--bgx-text-button);
-  font-weight: var(--bgx-weight-medium);
+  font-size: var(--bgx-text-body);
+  color: var(--bgx-color-text-inverse);
+}
+
+/* The reference box border colour was not measured. This is a placeholder. */
+.backIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--bgx-color-text-on-dark-soft);
+}
+
+.backIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.services {
+  display: grid;
+  gap: 16px;
+  padding-block: 24px;
+  border-top: 1px solid var(--bgx-color-grey-200);
+}
+
+.services a,
+.services span {
+  color: var(--bgx-color-text-on-dark-soft);
+}
+
+.unlinked {
+  display: inline-block;
 }
 
 .copyright {
-  color: rgb(255 255 255 / 0.7); /* placeholder: footer text colour not measured */
+  font-family: var(--bgx-font-ui);
+  font-size: var(--bgx-text-body);
+  font-weight: var(--bgx-weight-regular);
+  color: var(--bgx-color-text-on-dark-soft);
+}
+
+@media (min-width: 768px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 32px;
+  }
 }
 
 @media (min-width: 1200px) {
-  .inner {
-    grid-template-columns: 1fr auto;
-    align-items: end;
+  .columns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .column,
+  .backToTop {
+    padding-inline: 24px;
+    padding-bottom: 40px;
+  }
+
+  .column + .column,
+  .backToTop {
+    border-left: 1px solid var(--bgx-color-grey-200);
+  }
+
+  .services {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .services li {
+    padding-inline: 24px;
   }
 }

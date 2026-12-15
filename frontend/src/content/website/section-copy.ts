@@ -94,8 +94,14 @@ export const officesCopy: SectionCopy = {
   title: "Offices",
 };
 
+/** Header badge from the reference. Provisional: it repeats the "10 years" claim that conflicts with "since 1997". */
+export const headerCopy = {
+  badge: "10th Year of BimgrafX",
+  note: "Shown at 1200px and up. Confirm the wording with the client.",
+} as const;
+
 export const footerCopy = {
-  headline: "Open To New Projects And Collaboration.",
+  headline: "Open to new projects and collaboration.", // sentence case, as in the reference DOM
   ctaLabel: "Get in Touch",
   ctaHref: "/contact",
   copyrightHolder: "Bimgrafx",

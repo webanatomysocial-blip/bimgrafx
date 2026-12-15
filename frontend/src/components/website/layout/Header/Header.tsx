@@ -1,12 +1,15 @@
 import Link from "next/link";
-import { AnimatedLink } from "@/components/website/shared/AnimatedLink/AnimatedLink";
 import { Container } from "@/components/website/shared/Container/Container";
-import { MobileMenu } from "@/components/website/layout/MobileMenu/MobileMenu";
-import { siteNavigation } from "@/content/website/navigation";
+import { SiteMenu } from "@/components/website/layout/SiteMenu/SiteMenu";
+import { menuColumns, menuList } from "@/content/website/navigation";
+import { headerCopy } from "@/content/website/section-copy";
+import { getSiteSettings } from "@/lib/website/site-settings";
 import styles from "./Header.module.css";
 
-// Server component. The desktop nav renders in HTML. The mobile menu is a small client component.
-export function Header() {
+// Fixed over the page, as in the reference: it covers the first section and stays visible while scrolling.
+// The logo is a text placeholder until the approved logo asset is supplied (see docs/REFERENCE-GLOBAL-COMPONENTS.md).
+export async function Header() {
+  const settings = await getSiteSettings();
   return (
     <header className={styles.header}>
       <Container className={styles.inner}>
@@ -14,21 +17,14 @@ export function Header() {
           Bimgrafx
         </Link>
 
-        <nav aria-label="Primary" className={styles.desktopNav}>
-          <ul className={styles.navList}>
-            {siteNavigation.map((item) => (
-              <li key={item.href}>
-                <AnimatedLink href={item.href} className={styles.navLink}>
-                  {item.label}
-                </AnimatedLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <p className={styles.badge}>{headerCopy.badge}</p>
 
-        <div className={styles.mobileMenu}>
-          <MobileMenu items={siteNavigation} />
-        </div>
+        <SiteMenu
+          columns={menuColumns}
+          mobileItems={menuList}
+          contact={{ email: settings?.contactEmail ?? null, phone: settings?.contactPhone ?? null }}
+          socialLinks={settings?.socialLinks ?? []}
+        />
       </Container>
     </header>
   );

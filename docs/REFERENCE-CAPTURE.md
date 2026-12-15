@@ -11,7 +11,7 @@ Screenshots (full page, one per width) are kept locally in `.playwright-mcp/refe
 - `reference-768-full.png` (753 × 20417 px)
 - `reference-390-full.png` (375 × 18645 px)
 
-Copy for every section is in `frontend/src/content/website/` (typed, provisional). This file records the measurements and the open questions.
+Copy for every section is in `frontend/src/content/website/` (typed, provisional). This file records the measurements and the open questions. Header, menu panel, footer and button measurements are in [REFERENCE-GLOBAL-COMPONENTS.md](REFERENCE-GLOBAL-COMPONENTS.md).
 
 ---
 

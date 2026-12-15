@@ -1,0 +1,233 @@
+/* Menu panel geometry is measured from the Framer reference (see docs/REFERENCE-GLOBAL-COMPONENTS.md). */
+
+.menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--bgx-font-ui);
+  font-size: 13px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.04em;
+  cursor: pointer;
+}
+
+/* Plus sign in a 16px square; it turns into a cross while the panel is open. */
+.icon {
+  position: relative;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 1px;
+  background: currentColor;
+  transition: transform var(--bgx-duration-base) var(--bgx-ease-standard);
+}
+
+.icon::before {
+  transform: translate(-50%, -50%);
+}
+
+.icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.iconOpen::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.iconOpen::after {
+  transform: translate(-50%, -50%) rotate(135deg);
+}
+
+.panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: var(--bgx-z-menu);
+  width: 240px;
+  max-width: calc(100vw - 2 * var(--bgx-page-padding));
+  max-height: calc(100dvh - var(--bgx-header-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bgx-color-surface-dark);
+  color: var(--bgx-color-text-inverse);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity var(--bgx-duration-base) var(--bgx-ease-standard),
+    transform var(--bgx-duration-base) var(--bgx-ease-standard),
+    visibility 0s linear var(--bgx-duration-base);
+}
+
+.panelOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity var(--bgx-duration-base) var(--bgx-ease-standard),
+    transform var(--bgx-duration-base) var(--bgx-ease-standard),
+    visibility 0s;
+}
+
+.nav {
+  padding: 40px 24px 0;
+}
+
+/* Photo placeholder: hidden below 1200px. */
+.photo {
+  display: none;
+}
+
+/* Desktop: two columns. Hidden below 1200px, where the single list shows instead. */
+.columns {
+  display: none;
+}
+
+.mobileList {
+  display: grid;
+  align-content: start;
+}
+
+/* align-content: start keeps rows at their own height. Without it the shorter column stretches its rows. */
+.list {
+  display: grid;
+  align-content: start;
+}
+
+.list li,
+.mobileList li {
+  line-height: 26px;
+}
+
+.link,
+.unlinked {
+  font-family: var(--bgx-font-ui);
+  font-size: 15px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-text-inverse);
+}
+
+.unlinked {
+  display: inline-block;
+}
+
+.contact {
+  padding: 24px 24px 28px;
+}
+
+.email {
+  display: block;
+  font-family: var(--bgx-font-ui);
+  font-size: 20px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 26px;
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-text-inverse);
+  overflow-wrap: anywhere;
+}
+
+.phone {
+  margin-top: 3px;
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 22px;
+  letter-spacing: -0.04em;
+  color: var(--bgx-color-body);
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 18px;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.social a {
+  color: var(--bgx-color-text-on-dark-soft);
+}
+
+.social a:hover,
+.social a:focus-visible {
+  color: var(--bgx-color-text-inverse);
+}
+
+@media (min-width: 1024px) {
+  .toggle {
+    font-size: 14px;
+  }
+}
+
+/* Desktop panel: 613px, two link columns, and the contact block under them. The reference photo is not built (missing asset). */
+@media (min-width: 1200px) {
+  .panel {
+    width: 613px;
+    min-height: 360px;
+    overflow: hidden;
+  }
+
+  .nav {
+    padding: 0;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 200px 165px;
+    padding: 40px 0 0 24px; /* first row at 42px below the panel top, as measured */
+  }
+
+  .mobileList {
+    display: none;
+  }
+
+  .contact {
+    padding: 24px 24px 24px;
+  }
+
+  .photo {
+    display: block;
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 200px;
+    height: 312px;
+    background: var(--bgx-color-surface-charcoal);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon::before,
+  .icon::after,
+  .panel,
+  .panelOpen {
+    transition: none;
+  }
+
+  .panel {
+    transform: none;
+  }
+}
