@@ -18,6 +18,8 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
     const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
     lenisRef.current = lenis;
+    // The homepage intro may already be running (it starts before this effect in a fresh load).
+    if (document.documentElement.hasAttribute("data-intro-lock")) lenis.stop();
     const onScroll = () => ScrollTrigger.update();
     const unsubscribe = lenis.on("scroll", onScroll);
     const tick = (time: number) => lenis.raf(time * 1000);
@@ -31,6 +33,25 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       lenisRef.current = null;
     };
   }, [reduced]);
+
+  // The homepage intro stops and restarts scrolling. The footer's back-to-top scrolls through this instance.
+  // Without Lenis (reduced motion) it falls back to a native jump.
+  useEffect(() => {
+    const stop = () => lenisRef.current?.stop();
+    const start = () => lenisRef.current?.start();
+    const toTop = () => {
+      if (lenisRef.current) lenisRef.current.scrollTo(0);
+      else window.scrollTo({ top: 0 });
+    };
+    window.addEventListener("bgx:intro-start", stop);
+    window.addEventListener("bgx:intro-end", start);
+    window.addEventListener("bgx:scroll-top", toTop);
+    return () => {
+      window.removeEventListener("bgx:intro-start", stop);
+      window.removeEventListener("bgx:intro-end", start);
+      window.removeEventListener("bgx:scroll-top", toTop);
+    };
+  }, []);
 
   // On a new page, start at the top. Hash links are left to the browser.
   useEffect(() => {

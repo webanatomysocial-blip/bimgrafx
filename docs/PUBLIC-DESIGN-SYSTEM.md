@@ -305,7 +305,7 @@ Not yet verified: keyboard-only navigation through the full header, the mobile m
 | H3 size | 28px mobile and 40px desktop are assumed, from the card title. | Measure the "Join Our Team" heading. |
 | Section bottom padding | Inconsistent in the reference because some items are hidden until revealed. | Use the top padding value; revisit once sections are built. |
 | Tablet and mobile section lists | Captured at 1280px, 768px and 390px in the 2026-12-15 capture (REFERENCE-CAPTURE.md). | Use the 768px and 390px captures for the mobile layouts. |
-| Logo | Not supplied. The header uses the text "Bimgrafx" as a placeholder wordmark. | Supply the SVG asset (see section 10). |
+| Logo | Supplied: the original PNG from the reference (`public/assets/brand/`). The reference has no SVG logo. | Supply an SVG logo if one exists. |
 | Public route names | `/about`, `/what-we-offer`, `/blog`, `/contact`, `/portfolio` are taken from the reference or assumed. `/portfolio` is assumed. | Confirm the route names before the inner pages are built. |
 
 ### Not copied from the reference
@@ -318,9 +318,9 @@ Copy text (headlines, body paragraphs, FAQ answers, addresses, phone numbers, te
 
 | Asset | Where it goes | Notes |
 | --- | --- | --- |
-| Logo (SVG preferred) | `public/icons/` or `public/images/` | Header and footer. Replace the text wordmark. |
-| Hero photo | `public/images/` or the media library | Full-bleed photo. It cannot be copied from the reference. |
-| Client logos | Media library | Logo row in the hero |
+| Logos (PNG, from the reference) | `public/assets/brand/` | Header, hero wordmark, footer brand strip. Listed in [PUBLIC-ASSETS.md](PUBLIC-ASSETS.md). |
+| Hero and menu photos | `public/assets/home/hero/`, `public/assets/navigation/` | Taken from the reference. The client must confirm reuse before launch. |
+| Client logos | `public/assets/clients/` | Hero row, from the reference. Reuse to be confirmed by the client. |
 | Team photos | Media library | Team section (CMS) |
 | Project images | Media library, via `/uploads/...` | Portfolio. Served through the API. |
 | Event images | Media library | If events are added |
@@ -365,3 +365,14 @@ Admin font fix: `src/app/(admin)/layout.tsx`, `src/app/(admin)/admin/layout.tsx`
 Cleanup: removed unused Create Next App SVGs from `frontend/public/` (`file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg`). None were referenced. `.gitignore` covers machine-specific Claude and editor settings (`.claude/*.local.*`, `.claude/worktrees/`, `.claude/projects/`, `.idea/`, `.vscode/*.local.*`).
 
 Docs: `docs/REFERENCE-CAPTURE.md` (new), `docs/PUBLIC-DESIGN-SYSTEM.md`, `docs/PUBLIC-FRONTEND-PLAN.md`, `docs/FRONTEND-INTEGRATION.md`, `docs/API.md`, `frontend/README.md`.
+
+## 11. Grid and intro tokens (refinement round)
+
+| Token | Value | Status |
+| --- | --- | --- |
+| `--bgx-grid-columns` | 4 (documentation; the lines are written out in `ArchitecturalGrid`) | Confirmed (reference footer dividers) |
+| `--bgx-grid-line-light` | `rgb(0 0 0 / 0.06)` | Provisional |
+| `--bgx-grid-line-dark` | `rgb(255 255 255 / 0.06)` | Provisional |
+| `--bgx-grid-line-width` | 1px | Confirmed (reference dividers) |
+| `--bgx-z-intro` | 80 | Layer for the homepage intro |
+| `--bgx-intro-ease` | `power2.inOut` | Provisional (timeline values in the motion spec) |

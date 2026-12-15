@@ -1,0 +1,50 @@
+/* Full-viewport intro. Rendered by the server so the first paint is the white layer, not the page.
+   The fallback below hides it after 8 seconds even if JavaScript never runs, so it can never block the page for good. */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--bgx-z-intro);
+  animation: intro-fallback 0s linear 8s forwards;
+}
+
+@keyframes intro-fallback {
+  to {
+    visibility: hidden;
+  }
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  background: var(--bgx-color-white);
+  will-change: transform;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+}
+
+/* The wordmark sits above the layer, so the layer can retract without moving it. */
+.mark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.mark .markImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    display: none;
+  }
+}

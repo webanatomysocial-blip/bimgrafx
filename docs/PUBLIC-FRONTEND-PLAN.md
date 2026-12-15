@@ -51,8 +51,8 @@ Rules for these files:
 | --- | --- | --- |
 | Root layout (`(website)/layout.tsx`) | Done | None |
 | Skip link | Done | None |
-| Header and menu panel | Done (Phase 2). Fixed header, "Menu" panel (two columns at 1200px and up, one column below). Placeholder text logo. | Supply the logo. Confirm the routes marked as text in `navigation.ts`. See [REFERENCE-GLOBAL-COMPONENTS.md](REFERENCE-GLOBAL-COMPONENTS.md). |
-| Footer | Done (Phase 2): headline, four columns, service row, copyright. Social links and contact from CMS settings. | Supply the client-logo strip (no assets). Newsletter not built (no backend, as approved). The mobile footer was not present in the reference DOM; the mobile layout is our own. |
+| Header and menu panel | Done (refinement round). Fixed header with the original logo, "Menu" panel (two columns at 1200px and up, one column below) with the original photo and the reference menu icon. Social glyphs for Instagram, YouTube, Facebook and WhatsApp. | Confirm the routes marked as text in `navigation.ts`. X and LinkedIn glyphs are missing. See [REFERENCE-GLOBAL-COMPONENTS.md](REFERENCE-GLOBAL-COMPONENTS.md) and [PUBLIC-ASSETS.md](PUBLIC-ASSETS.md). |
+| Footer | Done (refinement round): dark CTA with "Get in Touch", dark navigation with back to top (through Lenis), light brand strip with the four original logos, dark bottom bar. Social links and contact from CMS settings. | Newsletter not built (no backend, as approved). Legal labels are text until the pages exist. The mobile footer was not present in the reference DOM; the mobile layout is our own. |
 | Smooth scroll (Lenis) | Done | Confirm behaviour with the first sticky section |
 | SEO defaults | Not yet wired | Use `settings.defaultSeoTitle` and `defaultSeoDescription` in `generateMetadata` for each page |
 | 404 page | Default Next.js page | Build a public 404 inside `(website)` with the header and footer |
@@ -66,7 +66,7 @@ Order follows the reference. The data column names the source. "Static" means `s
 
 | # | Section | Components | Data | Animation |
 | --- | --- | --- | --- | --- |
-| 1 | Hero | `home/Hero`: subtitle as the page H1, stat, client logos, Button | Static: subtitle, CTA, `heroStatistic`. CMS or media: hero photo, client logos. | Parallax on the photo; mask reveal on the subtitle; fade on the CTA |
+| 1 | Hero (built as the minimum for the intro) | `home/Hero`: wordmark (intro target), description, static client row, Button. The stat is left out until the client count is confirmed | Static: subtitle, CTA, `heroStatistic`. CMS or media: hero photo, client logos. | Parallax on the photo; mask reveal on the subtitle; fade on the CTA |
 | 2 | About | `home/About`: SectionHeading, four counters, TextLink | Static: `aboutCopy`, `aboutStatistics`, `companyHistory.intro` | Stagger on counters |
 | 3 | Events | `home/Events`: filters, event card | Not built. Events are static data (decided, §6); event records are added when the section is built. Section copy is static (`eventsCopy`). | Fade |
 | 4 | Featured projects | `home/FeaturedProjects`: heading, carousel, cards | CMS: `getProjects({ featured: true })`. Heading and link static (`featuredProjectsCopy`). | Clip reveal on images |
@@ -77,7 +77,7 @@ Order follows the reference. The data column names the source. "Static" means `s
 | 9 | Careers | `home/Careers`: mint card, heading, body, Button | Static: `careersCopy` | Fade |
 | 10 | Blog | `home/Latest`: heading, four article cards | CMS: `getBlogs({ featured: true, limit: 4 })`, falling back to `getBlogs({ limit: 4 })`. Heading static (`blogCopy`). | Stagger on cards |
 | 11 | Offices | `home/Offices`: three office columns (stacked below 1200px) | Static: `officesCopy`, `offices` | None |
-| 12 | Footer | `layout/Footer` | Static: `footerCopy`, `footerBuildingTypes`, `footerServiceLinks`. CMS settings: social links, contact. | None |
+| 12 | Footer | `layout/Footer` (CTA, navigation, brand strip, bottom bar) and `shared/OfficeLocations` above it | Static: `footerCopy`, `footerBuildingTypes`, `footerServiceLinks`, `footerBrands`, `offices`. CMS settings: social links, contact. | None (see [PUBLIC-MOTION-SPEC.md](PUBLIC-MOTION-SPEC.md)) |
 
 ### Build order
 
@@ -192,3 +192,11 @@ Phase 4 (hardening): axe scan of every public page, keyboard-only pass, a perfor
 4. Supply the event records (static data, decided).
 5. Confirm each static item in `src/content/website/`, especially the conflicts in REFERENCE-CAPTURE §5.
 6. Whether the reference's "10th Year of BimgrafX" badge is a CMS setting.
+
+## 13. Refinement round status
+
+- Original assets are in `frontend/public/assets` and listed in [PUBLIC-ASSETS.md](PUBLIC-ASSETS.md).
+- The homepage intro and the minimum hero are built. Timing and behaviour are in [PUBLIC-MOTION-SPEC.md](PUBLIC-MOTION-SPEC.md).
+- The architectural grid is a reusable component (`shared/ArchitecturalGrid`), used only on solid sections.
+- The office section (`shared/OfficeLocations`) is mounted in the website layout, above the footer.
+- Homepage sections 2 to 12 are not started, as approved.

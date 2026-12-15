@@ -1,139 +1,210 @@
-/* Layout and type measured from the reference at 1440px (see docs/REFERENCE-GLOBAL-COMPONENTS.md). */
+/* Footer bands. Colours: the dark bands use the measured near-black surface (not sampled from the reference footer, see docs).
+   The light strip colour is a placeholder. */
 .footer {
-  background: var(--bgx-color-surface-dark);
   color: var(--bgx-color-text-inverse);
+  background: var(--bgx-color-surface-dark);
+}
+
+/* 1. Dark CTA */
+.cta {
+  position: relative;
   padding-block: var(--bgx-section-padding-y);
 }
 
-.inner {
-  display: grid;
-  gap: 48px;
+.ctaInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
 }
 
 .headline {
-  font-weight: var(--bgx-weight-semibold);
+  margin: 0;
   color: var(--bgx-color-text-inverse);
+  text-align: left;
+}
+
+/* 2. Dark navigation and contact */
+.navigation {
+  position: relative;
+  padding-block: 64px;
+}
+
+.navInner {
+  position: relative;
+  z-index: 1;
 }
 
 .columns {
   display: grid;
-  gap: 40px 0;
+  grid-template-columns: 1fr;
+  gap: 40px;
 }
 
 .column {
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  padding-top: 24px;
-  border-top: 1px solid var(--bgx-color-grey-200);
+  padding-bottom: 8px;
 }
 
 .label {
+  margin: 0 0 16px;
   font-family: var(--bgx-font-ui);
   font-size: var(--bgx-text-body);
   font-weight: var(--bgx-weight-regular);
   color: var(--bgx-color-text-on-dark-soft);
 }
 
-.list {
-  display: grid;
-  align-content: start;
-  gap: 4px;
+.list,
+.social {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--bgx-font-ui);
+  font-size: var(--bgx-text-body);
+}
+
+.social {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
 }
 
 .text,
-.link,
-.unlinked,
-.services a,
-.services span {
-  font-family: var(--bgx-font-ui);
-  font-size: var(--bgx-text-body);
-  font-weight: var(--bgx-weight-regular);
-  line-height: 19.2px;
+.unlinked {
+  color: var(--bgx-color-text-on-dark-soft);
 }
 
 .link {
   color: var(--bgx-color-text-inverse);
 }
 
-.backToTop {
+.social .socialIcon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  filter: invert(1);
+}
+
+.services {
   display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--bgx-font-ui);
+  font-size: var(--bgx-text-small);
+}
+
+.backToTop {
+  display: inline-flex;
   align-items: center;
-  gap: 16px;
-  align-self: start;
-  padding-top: 24px;
-  border-top: 1px solid var(--bgx-color-grey-200);
+  gap: 8px;
+  color: var(--bgx-color-text-inverse);
   font-family: var(--bgx-font-ui);
   font-size: var(--bgx-text-body);
-  color: var(--bgx-color-text-inverse);
 }
 
-/* The reference box border colour was not measured. This is a placeholder. */
+.backToTop:focus-visible {
+  outline: 2px solid var(--bgx-color-text-inverse);
+  outline-offset: 4px;
+}
+
 .backIcon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--bgx-color-text-on-dark-soft);
-}
-
-.backIcon svg {
+  display: inline-flex;
   width: 16px;
   height: 16px;
 }
 
-.services {
+.backIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 3. Light brand strip. Four logos, one per column on desktop. */
+.brands {
+  padding-block: 48px;
+  background: var(--bgx-color-footer-brands, #efefef);
+}
+
+.brandList {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brandBox {
+  position: relative;
+  height: 76px;
+}
+
+.brandBox .brandImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 4. Dark bottom bar */
+.bottom {
+  padding-block: 32px;
+  background: var(--bgx-color-surface-dark);
+}
+
+.bottomInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 16px;
-  padding-block: 24px;
-  border-top: 1px solid var(--bgx-color-grey-200);
-}
-
-.services a,
-.services span {
-  color: var(--bgx-color-text-on-dark-soft);
-}
-
-.unlinked {
-  display: inline-block;
-}
-
-.copyright {
   font-family: var(--bgx-font-ui);
-  font-size: var(--bgx-text-body);
-  font-weight: var(--bgx-weight-regular);
+  font-size: var(--bgx-text-small);
   color: var(--bgx-color-text-on-dark-soft);
+}
+
+.legal {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+}
+
+.copyright,
+.legal {
+  margin: 0;
 }
 
 @media (min-width: 768px) {
   .columns {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px 32px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brandList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
+/* Desktop: four columns on the architectural grid, with visible dividers on the black band. */
 @media (min-width: 1200px) {
   .columns {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
   }
 
-  .column,
-  .backToTop {
-    padding-inline: 24px;
-    padding-bottom: 40px;
+  .column {
+    padding: 0 24px 8px;
+    border-left: 1px solid rgb(255 255 255 / 0.16); /* provisional divider colour */
   }
 
-  .column + .column,
-  .backToTop {
-    border-left: 1px solid var(--bgx-color-grey-200);
-  }
-
-  .services {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .services li {
-    padding-inline: 24px;
+  .brandBox {
+    width: 100%;
+    max-width: 285px;
   }
 }

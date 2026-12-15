@@ -21,7 +21,7 @@ Scope: the fixed header, the Menu panel, the footer, and the button and link tre
 - The header is `position: fixed` at the top of the page. The background is `rgba(0, 0, 0, 0.4)` at every width and does not change on scroll. Over white content it reads as mid grey.
 - The reference has two header variants in the DOM. One is off screen (y -53) and the other shows, switching at scroll positions between 700 and 900px. Both look the same. **Hide-on-scroll is not present**, so none was built.
 - Padding: 40px at desktop widths, 20px below 1200px (matches the page padding token).
-- The logo is an image. The asset was not obtainable, so the code uses a text placeholder ("Bimgrafx"). See section 7.
+- The logo is an image. It is now the original PNG from the reference (`/assets/brand/bimgrafx-logo-header.png`, 260 x 61, shown at 124 x 29). See `docs/PUBLIC-ASSETS.md`.
 - The badge's threshold lies between 1100px and 1200px. The exact value was not measured. We use 1200px, the desktop breakpoint.
 
 ## 2. Menu panel
@@ -104,7 +104,7 @@ The reference has one button style: a light CTA ("Start a Project") with an arro
 - Height 52px. Padding 20px at the left. The arrow block is square, 52px wide, with the arrow centred.
 - Placed at x 1090, y 808 on the hero at 1440.
 
-The Button component now supports only this style. The unused `dark` and `outline` variants were removed. `Button` is not yet used by any global component, because the reference's header and footer have no CTA.
+The Button component supports only this style. It is used by the hero ("Start a Project") and the footer ("Get in Touch"). Its arrow is a placeholder glyph: the reference arrow was not captured, so the arrow icon and its hover movement are unverified.
 
 ## 6. Decisions and deviations from the reference
 
@@ -112,28 +112,29 @@ The Button component now supports only this style. The unused `dark` and `outlin
 2. **Menu panel is a disclosure, not a modal.** The reference panel is a flyout. Scroll is not locked, so no Lenis pause is needed. Escape and a press outside close it. Focus returns to the button after Escape. Tabbing out closes it. A click on plain panel text keeps it open.
 3. **Items without a route are text.** See section 2.
 4. **Contact and social values come from CMS settings** (`contactEmail`, `contactPhone`, `socialLinks`), using the existing cached `getSettings()`. A failed read returns null, so the layout still renders and the values are left out. Nothing is hardcoded. In the current database these settings are empty, so the contact block and the Follow column do not show. The populated path was **not verified in the browser** and should be checked once the client supplies values.
-5. **Social links are text, not icons.** The reference uses icons for five platforms. Icons were not drawn, because no approved icon assets exist. The CMS labels are shown as text.
+5. **Social links use icons where the reference has a glyph** (Instagram, YouTube, Facebook, WhatsApp; exported from the reference sprite). Other links (X, LinkedIn, or any platform without a glyph) show their CMS label as text. No account URLs are invented, and a link without a URL is not rendered.
 6. **Header badge** "10th Year of BimgrafX" is shown from 1200px, as in the reference. It is provisional. The "10 years" claim conflicts with "since 1997" (see REFERENCE-CAPTURE.md §5).
 7. **Copyright line** reads "© {year} Bimgrafx", the approved brand name. The reference reads "BimgrafX.India", which we did not copy.
 8. **Legal links** ("Privacy Policy", "Terms of use") are not built. No pages exist, and the reference's targets were not confirmed.
 9. **"Designed by" credit** is not copied (as approved earlier).
 10. **Newsletter** is not built (no backend, as approved).
-11. **Client-logo strip** is not built (no assets). See section 7.
-12. **Photo in the menu** is a neutral block (`#262626`, 200 x 312). It is a placeholder for the missing image asset. It is not a replacement photo. The reference's caption "© 2014 - 2026" on the photo is not copied: 2014 conflicts with the founding year (1997) and with "10 years".
+11. **Client logos** appear in the hero as a static row (the reference loops them as a ticker; the loop was not verified, so it is not built). The footer brand strip shows the four original logos. Both use the original assets.
+12. **Photo in the menu** is the reference image (`/assets/navigation/menu-photo.webp`), cropped to 200 x 312. The reference's caption "© 2014 - 2026" on the photo is not copied: 2014 conflicts with the founding year (1997).
 13. **Route revalidation changes.** The homepage now reads cached CMS settings in the layout, so it revalidates every 5 minutes instead of daily. The change is inside the existing settings cache window. CMS changes refresh through the existing `settings` tag.
 14. **Footer headline case** follows the reference DOM (sentence case).
 15. **Mobile footer** is a single column with dividers. Tablet (768px and up) is two columns. Desktop (1200px and up) is four columns. These are our layout, not measured from the reference.
 
 ## 7. Missing assets
 
-These could not be obtained, or their use could not be confirmed. Nothing was replaced with an inaccurate stand-in.
+Assets now in place are listed in `docs/PUBLIC-ASSETS.md`. These are still missing, or unverified:
 
-| Asset | Used at | Current stand-in |
+| Item | Used at | Current state |
 | --- | --- | --- |
-| Bimgrafx logo (SVG or PNG, 124 x 29 at header size) | Header, footer | Text "Bimgrafx" in Poppins 600 |
-| Menu photo (200 x 312) | Menu panel, desktop | Neutral block `#262626` |
-| Client logos (four, on light grey) | Footer strip | Not built |
-| Social icons (YouTube, LinkedIn, Instagram, Facebook, WhatsApp) | Menu contact block | Text labels from CMS |
+| X and LinkedIn icons | Menu contact block, footer Follow | No glyph in the reference sprite. Shown as text labels. |
+| Footer back-to-top icon and label | Footer navigation | Arrow glyph and label kept from the earlier build. The reference footer icon was not captured. |
+| Button arrow and hover movement | Hero and footer CTA | Placeholder arrow. The reference arrow and its hover were not captured. |
+| Menu open-state icon | Menu toggle | The reference open state was not verified. The plus icon stays the same. |
+| Mobile footer | Below 768px | Not in the reference DOM at 390px. Our own layout. |
 
 ## 8. Verification
 
@@ -161,8 +162,36 @@ Not verified:
 ## 9. Open items for the client
 
 1. Confirm the routes for Project Delivery, Careers, Design, Academy and Automation, and the Portfolio route (`/portfolio` or `/projects`).
-2. Supply the logo, the menu photo, the client logos, and the social icons if icons are wanted.
+2. Supply an X and a LinkedIn icon if they are wanted (the reference has no glyph for them), and confirm the social platform for each CMS link.
 3. Supply the contact email, phone and social links in the CMS settings.
 4. Confirm the badge wording, "10th Year of BimgrafX", against the founding-year conflict.
 5. Decide whether the legal pages are built, and whether they appear in the footer.
 6. Confirm the founding year. The menu caption (2014), the team copy (1997) and the About copy (10 years) disagree.
+
+## 10. Refinement round (assets, homepage intro, grid, footer)
+
+What changed in this round, and what it verified:
+
+- **Original assets** replace the text logo, the neutral menu photo and the placeholder social labels. The full inventory is in `docs/PUBLIC-ASSETS.md`.
+- **Homepage intro** (`HomepageIntro`): one GSAP timeline over the hero wordmark, which is measured at run time (`data-intro-target`). Final position measured at 40 px, 119.97 px (1440 px viewport), matching the hero wordmark rect exactly. Timing and easing are in `docs/PUBLIC-MOTION-SPEC.md`.
+- **Architectural grid** (`ArchitecturalGrid`): four columns, lines at 0, 25, 50, 75 and 100% of the content width. The lines match the reference footer dividers at 40, 376, 712, 1048 and 1384 px (1440 px viewport). Used on the intro layer, the office section, and the two dark footer bands. Not used over the hero photo.
+- **Footer** now has four bands in the reference order: dark CTA, dark navigation, light brand strip with the four original logos, dark bottom bar. Legal labels are text, not links.
+- **Office section** (`OfficeLocations`) is mounted once in the website layout, above the footer.
+- **Scroll**: the intro stops and restarts the Lenis instance. Back to top goes through the same instance (`bgx:scroll-top`), with a native jump when Lenis is off (reduced motion).
+
+Measured after this round (production build, `next start`):
+
+- Hero wordmark 673 px wide at 1440 px. Client logos 36 px high. CTA 52 px high, with no overlap with the client row.
+- Header logo 124 px wide at 1440 and 390 px.
+- No horizontal overflow at 1440 and 390.
+- Reduced motion: the intro is not rendered, no scroll lock is set, and the hero is visible at once.
+- The intro finishes about 5.2 s after load, and the scroll lock is released with it.
+- `npm run test:e2e` (root): 37 passed, 1 skipped (same as before).
+
+Deviations and unverified items in this round:
+
+- The client row in the hero is static. The reference ticker loops; the loop was not verified.
+- The reference's footer colour and light-strip colour were not sampled. The near-black band uses the measured `#0f0f0f`. The strip uses a placeholder `#efefef`.
+- The hero CTA routes to `/contact`. The reference target was not confirmed.
+- Office icon-to-office mapping (India Gate, Burj Khalifa, Statue of Liberty) is inferred from the landmarks and the INDIA | UAE | USA line in the footer logo.
+- Hero copy omits the "80+" stat, because the client count is still provisional (80+ vs 25+).

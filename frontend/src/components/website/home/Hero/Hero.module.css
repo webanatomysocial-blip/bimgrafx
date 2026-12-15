@@ -1,0 +1,86 @@
+/* Hero sizes follow the measured reference at 1425 x 900 (desktop). Other widths are adapted, see docs/REFERENCE-GLOBAL-COMPONENTS.md. */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: var(--bgx-color-secondary-brand);
+  color: var(--bgx-color-text-inverse);
+}
+
+.photo {
+  object-fit: cover;
+  z-index: 0;
+}
+
+.content {
+  position: absolute;
+  top: clamp(96px, 13.33vh, 120px);
+  left: var(--bgx-page-padding);
+  z-index: 1;
+  width: calc(100vw - 2 * var(--bgx-page-padding));
+}
+
+.wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.description {
+  max-width: 673px;
+  margin-top: 6px;
+  font-family: var(--bgx-font-body);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: var(--bgx-weight-regular);
+  letter-spacing: -0.03em;
+}
+
+/* Client row near the bottom. Static, not a marquee: the reference ticker loop was not verified. */
+.clients {
+  position: absolute;
+  right: var(--bgx-page-padding);
+  bottom: 120px; /* below 1200px the CTA takes the bottom row */
+  left: var(--bgx-page-padding);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clients .client {
+  width: auto;
+  height: 36px;
+}
+
+.cta {
+  position: absolute;
+  right: var(--bgx-page-padding);
+  bottom: 40px;
+  z-index: 1;
+}
+
+@media (min-width: 1200px) {
+  .content {
+    width: min(46.7vw, 673px);
+  }
+
+  .clients {
+    right: auto;
+    bottom: 40px;
+    left: 24%;
+    flex-wrap: nowrap;
+    gap: 32px;
+  }
+
+  .cta {
+    right: 96px;
+    bottom: 40px;
+  }
+}

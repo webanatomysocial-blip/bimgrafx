@@ -19,10 +19,18 @@
 }
 
 .logo {
-  font-family: var(--bgx-font-heading);
-  font-size: 20px;
-  font-weight: var(--bgx-weight-semibold);
-  letter-spacing: -0.03em;
+  display: block;
+  flex: none;
+  align-self: flex-start;
+  width: 124px;
+  height: 29px;
+  margin-top: 19px; /* measured: the reference logo sits 19px from the top of the header */
+}
+
+.logo .logoImage {
+  display: block;
+  width: 124px;
+  height: 29px;
 }
 
 /* The reference shows this badge from 1200px up. It is hidden below that. */
@@ -33,10 +41,11 @@
 @media (min-width: 1200px) {
   .badge {
     position: absolute;
-    top: 50%;
+    top: 24px; /* measured: the reference badge text starts at y 24 */
     left: 50%;
     display: block;
-    transform: translate(-50%, -50%);
+    transform: translateX(-50%);
+    line-height: 20px;
     font-family: var(--bgx-font-ui);
     font-size: 14px;
     font-weight: var(--bgx-weight-medium);

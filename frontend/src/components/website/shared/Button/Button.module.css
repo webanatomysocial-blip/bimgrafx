@@ -9,12 +9,16 @@
   border: 0;
   border-radius: var(--bgx-radius-none);
   background: var(--bgx-color-button);
-  color: var(--bgx-color-secondary-brand);
   font-family: var(--bgx-font-ui);
   font-size: var(--bgx-text-button);
   font-weight: var(--bgx-weight-semibold);
   letter-spacing: -0.03em;
   transition: background-color var(--bgx-duration-base) var(--bgx-ease-standard);
+}
+
+/* :is() raises the specificity above the global .website-root a rule, which would otherwise set the label to inherited white. */
+.button:is(a, button) {
+  color: var(--bgx-color-secondary-brand);
 }
 
 .label {

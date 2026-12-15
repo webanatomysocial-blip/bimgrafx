@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
 import { Header } from "@/components/website/layout/Header/Header";
 import { Footer } from "@/components/website/layout/Footer/Footer";
+import { OfficeLocations } from "@/components/website/shared/OfficeLocations/OfficeLocations";
 import { SkipLink } from "@/components/website/layout/SkipLink/SkipLink";
 import { SmoothScroll } from "@/components/animations/SmoothScroll/SmoothScroll";
 import "@/styles/website/website.css";
@@ -37,6 +38,7 @@ export default function WebsiteLayout({ children }: Readonly<{ children: React.R
             <main id="main" className="website-main">
               {children}
             </main>
+            <OfficeLocations />
             <Footer />
           </SmoothScroll>
         </div>

@@ -23,41 +23,12 @@
   cursor: pointer;
 }
 
-/* Plus sign in a 16px square; it turns into a cross while the panel is open. */
-.icon {
-  position: relative;
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  border: 1px solid currentColor;
-}
-
-.icon::before,
-.icon::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 8px;
-  height: 1px;
-  background: currentColor;
-  transition: transform var(--bgx-duration-base) var(--bgx-ease-standard);
-}
-
-.icon::before {
-  transform: translate(-50%, -50%);
-}
-
-.icon::after {
-  transform: translate(-50%, -50%) rotate(90deg);
-}
-
-.iconOpen::before {
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.iconOpen::after {
-  transform: translate(-50%, -50%) rotate(135deg);
+/* The reference menu icon is an exported SVG (black on the source). It is inverted to read white on the translucent header. */
+.toggle .icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  filter: invert(1);
 }
 
 .panel {
@@ -170,6 +141,20 @@
 .social a {
   color: var(--bgx-color-text-on-dark-soft);
 }
+.social .socialIcon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  filter: invert(1);
+  opacity: 0.5;
+}
+.social a:hover .socialIcon,
+.social a:focus-visible .socialIcon {
+  opacity: 1;
+}
+.photoImage {
+  object-fit: cover;
+}
 
 .social a:hover,
 .social a:focus-visible {
@@ -220,8 +205,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .icon::before,
-  .icon::after,
   .panel,
   .panelOpen {
     transition: none;

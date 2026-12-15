@@ -1,14 +1,12 @@
-import { Container } from "@/components/website/shared/Container/Container";
-import { Section } from "@/components/website/shared/Section/Section";
+import { Hero } from "@/components/website/home/Hero/Hero";
+import { HomepageIntro } from "@/components/website/home/HomepageIntro/HomepageIntro";
 
-// Foundation placeholder. Homepage sections are added in the next phase and read from the CMS.
+// Homepage: the intro overlay and the hero only. The other homepage sections are not built yet.
 export default function HomePage() {
   return (
-    <Section label="Website foundation">
-      <Container>
-        <h1 className="type-h2">Bimgrafx</h1>
-        <p className="type-lead">Public website foundation. Homepage sections are built in the next phase.</p>
-      </Container>
-    </Section>
+    <>
+      <HomepageIntro />
+      <Hero />
+    </>
   );
 }

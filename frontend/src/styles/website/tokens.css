@@ -115,6 +115,17 @@
   --bgx-z-header: 50;
   --bgx-z-menu: 60;
   --bgx-z-skip-link: 70;
+  --bgx-z-intro: 80;
+
+  /* Architectural grid. Four columns: the lines sit at 0, 25, 50, 75 and 100% of the content width.
+     Provisional colours (placeholder): the reference line colour was not sampled. Never used over images or video. */
+  --bgx-grid-columns: 4;
+  --bgx-grid-line-light: rgb(0 0 0 / 0.06);
+  --bgx-grid-line-dark: rgb(255 255 255 / 0.06);
+  --bgx-grid-line-width: 1px;
+
+  /* Homepage intro. Timing is provisional: see docs/PUBLIC-MOTION-SPEC.md. */
+  --bgx-intro-ease: power2.inOut;
 }
 
 @media (min-width: 1200px) {

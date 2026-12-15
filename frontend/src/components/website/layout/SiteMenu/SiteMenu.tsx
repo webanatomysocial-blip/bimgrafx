@@ -2,7 +2,9 @@
 
 import { useEffect, useId, useRef, useState, type FocusEvent } from "react";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { AnimatedLink } from "@/components/website/shared/AnimatedLink/AnimatedLink";
+import { socialIconFor, usableSocialLinks } from "@/content/website/social-icons";
 import type { NavItem } from "@/content/website/types";
 import { joinClasses } from "@/lib/join-classes";
 import styles from "./SiteMenu.module.css";
@@ -60,6 +62,8 @@ export function SiteMenu({ columns, mobileItems, contact, socialLinks }: SiteMen
     if (next && !event.currentTarget.contains(next)) setOpen(false);
   };
 
+  const links = usableSocialLinks(socialLinks);
+
   const renderItem = (item: NavItem) =>
     item.href ? (
       <AnimatedLink href={item.href} className={styles.link}>
@@ -80,7 +84,8 @@ export function SiteMenu({ columns, mobileItems, contact, socialLinks }: SiteMen
         onClick={() => setOpen((value) => !value)}
       >
         <span>Menu</span>
-        <span className={joinClasses(styles.icon, open && styles.iconOpen)} aria-hidden="true" />
+        {/* Original menu icon from the reference sprite. The open-state icon was not verified, so it stays the same. */}
+        <Image src="/assets/icons/menu-toggle.svg" alt="" width={24} height={24} unoptimized className={styles.icon} />
       </button>
 
       <div id={panelId} className={joinClasses(styles.panel, open && styles.panelOpen)} data-lenis-prevent>
@@ -101,7 +106,7 @@ export function SiteMenu({ columns, mobileItems, contact, socialLinks }: SiteMen
           </ul>
         </nav>
 
-        {contact.email || contact.phone || socialLinks.length > 0 ? (
+        {contact.email || contact.phone || links.length > 0 ? (
           <div className={styles.contact}>
             {contact.email ? (
               <a href={`mailto:${contact.email}`} className={styles.email}>
@@ -109,22 +114,31 @@ export function SiteMenu({ columns, mobileItems, contact, socialLinks }: SiteMen
               </a>
             ) : null}
             {contact.phone ? <p className={styles.phone}>{contact.phone}</p> : null}
-            {socialLinks.length > 0 ? (
+            {links.length > 0 ? (
               <ul className={styles.social}>
-                {socialLinks.map((link) => (
-                  <li key={link.url}>
-                    <a href={link.url} target="_blank" rel="noopener noreferrer">
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
+                {links.map((link) => {
+                  const icon = socialIconFor(link);
+                  return (
+                    <li key={link.url}>
+                      <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
+                        {icon ? (
+                          <Image src={icon} alt="" width={16} height={16} unoptimized className={styles.socialIcon} />
+                        ) : (
+                          link.label
+                        )}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             ) : null}
           </div>
         ) : null}
 
-        {/* Placeholder for the reference photo. The image asset is not available (see docs/REFERENCE-GLOBAL-COMPONENTS.md). */}
-        <div className={styles.photo} aria-hidden="true" />
+        {/* Decorative photo from the reference: the tall building from below. Shown from 1200px only, as in the reference. */}
+        <div className={styles.photo} aria-hidden="true">
+          <Image src="/assets/navigation/menu-photo.webp" alt="" fill sizes="200px" className={styles.photoImage} />
+        </div>
       </div>
     </div>
   );
