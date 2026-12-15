@@ -1,0 +1,14 @@
+/* Placeholder styling. No badge appears in the reference captures; keep usage to content that needs it. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 12px;
+  border: 1px solid var(--bgx-color-border);
+  color: var(--bgx-color-text);
+}
+
+.inverse {
+  border-color: rgb(255 255 255 / 0.4);
+  color: var(--bgx-color-text-inverse);
+}

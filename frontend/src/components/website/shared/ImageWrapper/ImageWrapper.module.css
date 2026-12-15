@@ -1,0 +1,10 @@
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bgx-color-placeholder);
+}
+
+.frame > img {
+  object-fit: cover;
+}

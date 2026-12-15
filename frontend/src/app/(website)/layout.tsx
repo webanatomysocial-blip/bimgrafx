@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import { Inter, Poppins } from "next/font/google";
+import { Header } from "@/components/website/layout/Header/Header";
+import { Footer } from "@/components/website/layout/Footer/Footer";
+import { SkipLink } from "@/components/website/layout/SkipLink/SkipLink";
+import { SmoothScroll } from "@/components/animations/SmoothScroll/SmoothScroll";
+import "@/styles/website/website.css";
+
+// Public typography. The admin loads its own fonts in src/app/(admin)/layout.tsx and admin/layout.tsx.
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: { default: "Bimgrafx", template: "%s · Bimgrafx" },
+};
+
+// Public root layout. Own <html> and <body>, so no admin CSS (Tailwind, shadcn) loads here.
+export default function WebsiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <body className="website-body">
+        <div className={`website-root ${poppins.variable} ${inter.variable}`}>
+          <SmoothScroll>
+            <SkipLink />
+            <Header />
+            <main id="main" className="website-main">
+              {children}
+            </main>
+            <Footer />
+          </SmoothScroll>
+        </div>
+      </body>
+    </html>
+  );
+}

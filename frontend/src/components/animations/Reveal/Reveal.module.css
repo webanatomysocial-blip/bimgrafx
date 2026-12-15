@@ -1,0 +1,8 @@
+/* Mask reveal: the text slides up from behind its own box. The root clips it. */
+.maskRoot {
+  overflow: hidden;
+}
+
+.maskInner {
+  will-change: transform;
+}

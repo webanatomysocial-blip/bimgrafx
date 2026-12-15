@@ -517,7 +517,7 @@ The full set of functions (`getBlogs`, `getBlog`, `getRelatedBlogs`, `getBlogCat
 **Blog detail page (dynamic route, Server Component):**
 
 ```tsx
-// src/app/(public)/blog/[slug]/page.tsx
+// src/app/(website)/blog/[slug]/page.tsx
 import { notFound } from "next/navigation";
 import { getBlog } from "@/lib/cms/cached";
 
@@ -688,22 +688,12 @@ The tests that cover these rules are `backend/tests/integration/rate-limit.test.
 
 ## 13. Layout isolation: public site and admin
 
-Facts from the current code:
+Status: implemented in the public foundation phase. Details in [PUBLIC-DESIGN-SYSTEM.md](PUBLIC-DESIGN-SYSTEM.md).
 
-- `frontend/src/app/layout.tsx` is the **root layout**. It loads `globals.css` and the Geist fonts for every route, including admin. Tailwind's base styles and the shadcn colour tokens in `:root` therefore apply to every page.
-- The admin layout (`src/app/admin/layout.tsx`) sets the admin title and `robots: noindex`. Its typography (Inter) is scoped to `.admin-root`, so it does not change public text.
-- The admin UI is built from shared components under `src/components/ui` and `src/components/admin`. The public site should not import anything from `src/components/admin`.
-
-Recommended setup before the public design starts:
-
-1. Put public pages in a route group: `src/app/(public)/…` with its **own** `layout.tsx` (and its own `<html>` and `<body>` if it needs a separate root).
-2. Keep `globals.css` for the admin only, or split it: admin tokens under `.admin-root`, public tokens under `.public-root`. Then a change to an admin colour cannot affect the public site.
-3. Load the admin font only in `src/app/admin/layout.tsx` (already true). Move Geist into the public layout once the public typography is chosen.
-4. Never style plain element selectors (`h1`, `a`, `body`) in shared CSS. The admin depends on Tailwind's preflight; the public site should own its element styles.
-
-*Status: the admin's `--muted-foreground` token was darkened for WCAG contrast (`globals.css`). That token is shared, so the public site will inherit the change unless it defines its own tokens. Verify the public colour contrast when the design is set.*
-
----
+- `frontend/src/app/(admin)/layout.tsx` is the admin root layout. It loads `globals.css` (Tailwind, Preflight, shadcn tokens) and the Geist fonts. Only admin routes use it.
+- `frontend/src/app/(website)/layout.tsx` is the public root layout. It has its own `<html>` and `<body>`, loads Poppins and Inter, and imports only `src/styles/website/website.css`. No Tailwind or shadcn CSS reaches public pages.
+- Public styles are custom CSS and CSS Modules, scoped to `.website-root` with `--bgx-` tokens. The public site uses no Tailwind utilities.
+- The admin's `--muted-foreground` token (darkened for contrast in `globals.css`) affects only admin pages. The public site defines its own colours.
 
 ## 14. Checklist before the first public page
 
@@ -714,4 +704,4 @@ Recommended setup before the public design starts:
 - [ ] Metadata uses `seo` with fallbacks; canonical set where provided.
 - [ ] Caching choice made (section 10) and tested by saving a change in the admin.
 - [ ] Empty, loading, error and 404 states exist for blog, portfolio and their detail pages.
-- [ ] Public layout is in its own route group, and the admin CSS does not change public text colours.
+- [x] Public layout is in its own route group, and the admin CSS does not change public text colours.

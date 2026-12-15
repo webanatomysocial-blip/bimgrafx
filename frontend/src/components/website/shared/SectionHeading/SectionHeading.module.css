@@ -1,0 +1,22 @@
+.heading {
+  display: grid;
+  gap: 20px;
+  max-width: 100%;
+}
+
+.eyebrow {
+  color: var(--bgx-color-text);
+}
+
+.onDark,
+.titleOnDark {
+  color: var(--bgx-color-text-inverse);
+}
+
+.description {
+  max-width: 640px;
+}
+
+.descriptionOnDark {
+  color: rgb(255 255 255 / 0.72); /* placeholder: dark-section description colour not measured */
+}

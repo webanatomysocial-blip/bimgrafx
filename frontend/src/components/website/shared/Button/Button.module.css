@@ -1,0 +1,53 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--bgx-button-height);
+  padding-inline: 20px;
+  border: 1px solid transparent;
+  border-radius: var(--bgx-radius-none);
+  transition: background-color var(--bgx-duration-base) var(--bgx-ease-standard),
+    color var(--bgx-duration-base) var(--bgx-ease-standard);
+}
+
+/* Button colours are placeholders: the reference button box was not fully captured (see docs/PUBLIC-DESIGN-SYSTEM.md). */
+
+.light {
+  background: var(--bgx-color-white);
+  color: var(--bgx-color-secondary-brand);
+}
+
+.dark {
+  background: var(--bgx-color-secondary-brand);
+  color: var(--bgx-color-text-inverse);
+}
+
+.outline {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--bgx-color-text-inverse);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  transition: transform var(--bgx-duration-base) var(--bgx-ease-standard);
+}
+
+.button:hover .arrow,
+.button:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
+.arrowIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.label {
+  white-space: nowrap;
+}

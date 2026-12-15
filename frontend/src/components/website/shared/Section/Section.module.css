@@ -1,0 +1,12 @@
+.section {
+  position: relative;
+  width: 100%;
+  padding-block: var(--bgx-section-padding-y);
+  background: var(--bgx-color-surface);
+  color: var(--bgx-color-text);
+}
+
+.section[data-tone="dark"] {
+  background: var(--bgx-color-surface-dark);
+  color: var(--bgx-color-text-inverse);
+}

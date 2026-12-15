@@ -1,0 +1,10 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  inset: -10% 0;
+  will-change: transform;
+}

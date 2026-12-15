@@ -39,11 +39,13 @@ Do not add `NEXT_PUBLIC_` variables for the API. Every browser request goes thro
 | Path | What is there |
 | --- | --- |
 | `src/proxy.ts` | Sends signed-out visitors from `/admin/*` to the login page. It checks the cookie only. The API checks the session |
-| `src/app/admin/` | Admin routes. `(dashboard)/` holds the signed-in pages, `login/` the sign-in form |
+| `src/app/(admin)/admin/` | Admin routes (URLs stay `/admin/...`). `(dashboard)/` holds the signed-in pages, `login/` the sign-in form |
 | `src/components/admin/` | Admin pages, forms, the media library, the rich-text editor and shared controls |
 | `src/components/ui/` | shadcn/Base UI primitives |
 | `src/lib/api/` | Fetch client, TanStack Query hooks and API types |
-| `src/app/globals.css` | Admin styles, including the `.rte-content` styles for blog and project HTML |
+| `src/app/(admin)/globals.css` | Admin styles (Tailwind, shadcn tokens, `.rte-content`). Loaded only by the admin root layout |
+| `src/app/(website)/layout.tsx` | Public root layout (own `<html>`/`<body>`, Poppins and Inter). Loads `src/styles/website/website.css` |
+| `src/styles/website/` | Public design tokens (`--bgx-*`, scoped to `.website-root`), reset, typography roles, layout and animation CSS. Custom CSS, no Tailwind |
 
 Admin pages are not prerendered (`export const instant = false`) because the session check runs in the browser.
 

@@ -1,0 +1,16 @@
+.skipLink {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: var(--bgx-z-skip-link);
+  padding: 12px 16px;
+  background: var(--bgx-color-white);
+  color: var(--bgx-color-ink);
+  font-family: var(--bgx-font-ui);
+  font-weight: var(--bgx-weight-semibold);
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+}

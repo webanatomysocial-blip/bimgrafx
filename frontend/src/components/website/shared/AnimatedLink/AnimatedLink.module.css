@@ -1,0 +1,28 @@
+.link {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.face,
+.faceRolled {
+  display: block;
+  transition: transform var(--bgx-duration-base) var(--bgx-ease-standard);
+}
+
+.faceRolled {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+}
+
+.link:hover .face,
+.link:focus-visible .face {
+  transform: translateY(-100%);
+}
+
+.link:hover .faceRolled,
+.link:focus-visible .faceRolled {
+  transform: translateY(0);
+}

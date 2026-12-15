@@ -1,0 +1,44 @@
+.menu {
+  position: relative;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: inherit;
+}
+
+.panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: min(320px, 100vw - 2 * var(--bgx-page-padding));
+  max-height: calc(100dvh - var(--bgx-header-height));
+  overflow-y: auto;
+  background: var(--bgx-color-surface-dark);
+}
+
+/* [hidden] must win over the display set above, or the closed panel stays visible. */
+.panel[hidden] {
+  display: none;
+}
+
+.list {
+  display: grid;
+  padding: 8px 0;
+}
+
+.item {
+  display: block;
+  padding: 14px var(--bgx-page-padding);
+  color: var(--bgx-color-text-inverse);
+  font-family: var(--bgx-font-ui);
+  font-size: 18px;
+  font-weight: var(--bgx-weight-medium);
+}
+
+.item:hover,
+.item:focus-visible {
+  background: var(--bgx-color-surface-charcoal);
+}

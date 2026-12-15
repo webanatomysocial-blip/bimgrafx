@@ -1,0 +1,35 @@
+.footer {
+  background: var(--bgx-color-surface-dark);
+  color: var(--bgx-color-text-inverse);
+  padding-block: var(--bgx-section-padding-y);
+}
+
+/* Footer padding follows the section rhythm. The reference footer was not measured separately (see docs). */
+
+.inner {
+  display: grid;
+  gap: 32px;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px var(--bgx-grid-gap);
+}
+
+.link {
+  font-family: var(--bgx-font-ui);
+  font-size: var(--bgx-text-button);
+  font-weight: var(--bgx-weight-medium);
+}
+
+.copyright {
+  color: rgb(255 255 255 / 0.7); /* placeholder: footer text colour not measured */
+}
+
+@media (min-width: 1200px) {
+  .inner {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}

@@ -1,0 +1,61 @@
+/*
+ * Public reset. Replaces Tailwind Preflight for the public site only; the admin keeps Preflight.
+ * Every rule is scoped to .website-root, and :where() keeps specificity at zero so component
+ * CSS Modules can override these defaults.
+ */
+
+.website-root,
+.website-root *,
+.website-root *::before,
+.website-root *::after {
+  box-sizing: border-box;
+}
+
+.website-root :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd) {
+  margin: 0;
+}
+
+.website-root :where(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.website-root :where(img, picture, svg, video) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.website-root :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+.website-root :where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.website-root :where(a) {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.website-root :where(h1, h2, h3, h4) {
+  overflow-wrap: break-word;
+}
+
+.website-root :where(hr) {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--bgx-color-border);
+}
+
+.website-root :where(:focus-visible) {
+  outline: 2px solid var(--bgx-color-primary);
+  outline-offset: 3px;
+}

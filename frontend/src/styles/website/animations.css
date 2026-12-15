@@ -1,0 +1,31 @@
+/*
+ * CSS animations for simple, one-off effects. Scroll-driven and sequenced motion lives in GSAP
+ * (src/components/animations). Every motion rule here is scoped to .website-root.
+ */
+
+@keyframes bgx-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.website-root .motion-fade-in {
+  animation: bgx-fade-in var(--bgx-duration-slow) var(--bgx-ease-standard) both;
+}
+
+/*
+ * Reduced motion: stop every CSS animation and transition in the public site. !important is
+ * needed here because component CSS Modules set their own transitions with equal specificity.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .website-root,
+  .website-root *,
+  .website-root *::before,
+  .website-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

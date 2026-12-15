@@ -1,0 +1,27 @@
+/* Page shell for the public site. Shared by the root layout only. */
+
+.website-body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bgx-color-white);
+}
+
+.website-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--bgx-color-surface);
+  color: var(--bgx-color-text);
+  font-family: var(--bgx-font-body);
+  font-size: var(--bgx-text-body);
+  line-height: var(--bgx-leading-body);
+  -webkit-font-smoothing: antialiased;
+  /* clip (unlike hidden) does not create a scroll container, so sticky sections keep working. */
+  overflow-x: clip;
+}
+
+.website-main {
+  flex: 1 0 auto;
+  min-width: 0;
+}

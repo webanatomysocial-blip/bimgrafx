@@ -26,7 +26,7 @@ Media URLs in responses are same-origin paths such as `/uploads/blogs/….webp`.
 | GET | `/api/blogs/categories` | Blog categories with published-post counts |
 | GET | `/api/blogs/:slug` | One published post with SEO fields. 404 if not published or scheduled for later |
 | GET | `/api/blogs/:slug/related` | Up to `limit` (1–10, default 3) related posts (same category or tag) |
-| GET | `/api/projects` | Published projects. Query: `page`, `limit`, `q`, `category`, `country`, `year`, `service` (slug), `sort`, `order` |
+| GET | `/api/projects` | Published projects. Query: `page`, `limit`, `q`, `category`, `country`, `year`, `service` (slug), `featured` (`true`/`false`), `sort`, `order` |
 | GET | `/api/projects/categories` | Portfolio categories with counts |
 | GET | `/api/projects/filters` | Distinct countries and years for filter controls |
 | GET | `/api/projects/:slug` | One published project with gallery and services |

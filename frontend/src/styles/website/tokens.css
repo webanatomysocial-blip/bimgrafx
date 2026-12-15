@@ -1,0 +1,115 @@
+/*
+ * Public website design tokens.
+ *
+ * Scoped to .website-root (never :root) and prefixed --bgx- so they cannot collide with the
+ * admin's shadcn variables. Values are taken from the Framer reference
+ * (https://bimgrafxv2.framer.website/version-2). Where the reference was not measured, the
+ * value is marked "placeholder" and listed in docs/PUBLIC-DESIGN-SYSTEM.md.
+ *
+ * Media queries cannot read custom properties, so breakpoints appear as literal values.
+ * The breakpoints in use are 768px (tablet) and 1200px (desktop). Keep them in step with
+ * docs/PUBLIC-DESIGN-SYSTEM.md.
+ */
+
+.website-root {
+  /* Colour: neutrals */
+  --bgx-color-white: #ffffff;
+  --bgx-color-ink: #0a0a0a;
+  --bgx-color-body: #757575;
+  --bgx-color-secondary: #4d4d4d;
+
+  /* Colour: brand and accents */
+  --bgx-color-primary: #1b75bb;        /* brand blue: event dates, eyebrow accent */
+  --bgx-color-secondary-brand: #222a35; /* dark ink: hero base, button text */
+  --bgx-color-accent: #89d495;         /* mint card, measured 500 x 477 */
+
+  /* Colour: surfaces */
+  --bgx-color-surface: #ffffff;
+  --bgx-color-surface-dark: #0f0f0f;   /* near-black band (services) */
+  --bgx-color-surface-charcoal: #262626; /* "Open to new" band */
+  --bgx-color-surface-ink: #151f26;    /* eyebrow ink on dark */
+  --bgx-color-header: rgb(0 0 0 / 0.7);
+
+  /* Colour: text and borders */
+  --bgx-color-text: #0a0a0a;
+  --bgx-color-text-muted: #757575;
+  --bgx-color-text-inverse: #ffffff;
+  --bgx-color-border: rgb(10 10 10 / 0.12); /* placeholder: border colour not measured */
+  --bgx-color-placeholder: #e9e9e9; /* placeholder: image loading background */
+
+  /* Typefaces (loaded with next/font in src/app/(website)/layout.tsx) */
+  --bgx-font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --bgx-font-body: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --bgx-font-ui: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Font weights */
+  --bgx-weight-regular: 400;
+  --bgx-weight-medium: 500;
+  --bgx-weight-semibold: 600;
+
+  /* Type scale. Sizes that change with the viewport switch at 1200px (see below). */
+  --bgx-text-display: clamp(2.5rem, 5.6533vw, 5.088rem); /* 81.4px at 1440px */
+  --bgx-text-h2: 40px;
+  --bgx-text-h3: 28px;
+  --bgx-text-card-title: 28px;
+  --bgx-text-lead: 20px;
+  --bgx-text-body: 16px;
+  --bgx-text-small: 14px;
+  --bgx-text-stat: 40px;
+  --bgx-text-button: 16px;
+
+  /* Line heights */
+  --bgx-leading-display: 1;
+  --bgx-leading-h2: 1;
+  --bgx-leading-card-title: 1.2;
+  --bgx-leading-lead: 26px;
+  --bgx-leading-body: 24px;
+  --bgx-leading-small: 19.6px;
+  --bgx-leading-stat: 48px;
+
+  /* Letter spacing (em, as measured) */
+  --bgx-tracking-display: -0.05em;
+  --bgx-tracking-h2: -0.03em;
+  --bgx-tracking-lead: -0.03em;
+  --bgx-tracking-small: -0.04em;
+  --bgx-tracking-stat: -0.05em;
+  --bgx-tracking-card-title: -0.04em;
+
+  /* Layout: containers and page padding */
+  --bgx-container-max: 1920px;
+  --bgx-page-padding: 20px;            /* below 1200px */
+  --bgx-section-padding-y: 60px;       /* below 1200px */
+  --bgx-grid-gap: 40px;                /* column gap */
+  --bgx-card-gap: 24px;
+  --bgx-card-padding: 32px;
+  --bgx-header-height: 56px;
+  --bgx-button-height: 52px;
+
+  /* Radius and shadow: the reference uses square corners everywhere */
+  --bgx-radius-none: 0;
+  --bgx-shadow-none: none;
+
+  /* Motion. Durations and easing are placeholders: the reference motion was not measured. */
+  --bgx-duration-fast: 200ms;
+  --bgx-duration-base: 400ms;
+  --bgx-duration-slow: 900ms;
+  --bgx-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --bgx-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Z-index layers */
+  --bgx-z-base: 0;
+  --bgx-z-header: 50;
+  --bgx-z-menu: 60;
+  --bgx-z-skip-link: 70;
+}
+
+@media (min-width: 1200px) {
+  .website-root {
+    --bgx-page-padding: 40px;
+    --bgx-section-padding-y: 120px;
+    --bgx-text-h2: 64px;
+    --bgx-text-card-title: 40px;
+    --bgx-text-h3: 40px;
+    --bgx-text-stat: 40px;
+  }
+}
