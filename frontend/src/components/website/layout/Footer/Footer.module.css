@@ -206,6 +206,20 @@
   }
 }
 
+/* Reference (measured at 1440 and 1920): the strip is capped at 1744px, centred, so it has an 88px inset at 1920.
+   Each logo box is its column less 52px: 288 of 340 at 1440, 384 of 436 at 1920. */
+/* Two classes: the global list and image resets would otherwise override these margins. */
+@media (min-width: 1200px) {
+  .brands .brandList {
+    width: min(1744px, 100%);
+    margin-inline: auto;
+  }
+
+  .brands .brandBox {
+    width: calc(100% - 52px);
+  }
+}
+
 /* Desktop (1200px and up): the cell geometry of the reference. Below this the footer stacks. */
 @media (min-width: 1200px) {
   .cta {
@@ -222,8 +236,9 @@
     letter-spacing: -1.92px;
   }
 
+  /* Reference (measured): heading 666px below the footer top at 1200 and 1280 (1440 is 670, not matched), services 1264 at every width. */
   .navigation {
-    padding: 63px 0 145px;
+    padding: 70px 0 139px;
   }
 
   .grid,

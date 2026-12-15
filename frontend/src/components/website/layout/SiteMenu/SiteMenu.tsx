@@ -93,55 +93,58 @@ export function SiteMenu({ columns, mobileItems, contact, socialLinks }: SiteMen
       </button>
 
       <div id={panelId} className={joinClasses(styles.panel, open && styles.panelOpen)} data-lenis-prevent>
-        <nav aria-label="Primary" className={styles.nav}>
-          <div className={styles.columns}>
-            {columns.map((column, index) => (
-              <ul key={index} className={styles.list}>
-                {column.map((item) => (
-                  <li key={item.label}>{renderItem(item)}</li>
-                ))}
-              </ul>
-            ))}
-          </div>
-          <ul className={styles.mobileList}>
-            {mobileItems.map((item) => (
-              <li key={item.label}>{renderItem(item)}</li>
-            ))}
-          </ul>
-        </nav>
+        {/* The content rolls in from the right (measured on the reference: about 240px over 600ms). The panel itself stays put. */}
+        <div className={styles.roll}>
+          <nav aria-label="Primary" className={styles.nav}>
+            <div className={styles.columns}>
+              {columns.map((column, index) => (
+                <ul key={index} className={styles.list}>
+                  {column.map((item) => (
+                    <li key={item.label}>{renderItem(item)}</li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+            <ul className={styles.mobileList}>
+              {mobileItems.map((item) => (
+                <li key={item.label}>{renderItem(item)}</li>
+              ))}
+            </ul>
+          </nav>
 
-        {contact.email || contact.phone || links.length > 0 ? (
-          <div className={styles.contact}>
-            {contact.email ? (
-              <a href={`mailto:${contact.email}`} className={styles.email}>
-                {contact.email}
-              </a>
-            ) : null}
-            {contact.phone ? <p className={styles.phone}>{contact.phone}</p> : null}
-            {links.length > 0 ? (
-              <ul className={styles.social}>
-                {links.map((link) => {
-                  const icon = socialIconFor(link);
-                  return (
-                    <li key={link.url}>
-                      <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
-                        {icon ? (
-                          <Image src={icon} alt="" width={16} height={16} unoptimized className={styles.socialIcon} />
-                        ) : (
-                          link.label
-                        )}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : null}
-          </div>
-        ) : null}
+          {contact.email || contact.phone || links.length > 0 ? (
+            <div className={styles.contact}>
+              {contact.email ? (
+                <a href={`mailto:${contact.email}`} className={styles.email}>
+                  {contact.email}
+                </a>
+              ) : null}
+              {contact.phone ? <p className={styles.phone}>{contact.phone}</p> : null}
+              {links.length > 0 ? (
+                <ul className={styles.social}>
+                  {links.map((link) => {
+                    const icon = socialIconFor(link);
+                    return (
+                      <li key={link.url}>
+                        <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
+                          {icon ? (
+                            <Image src={icon} alt="" width={16} height={16} unoptimized className={styles.socialIcon} />
+                          ) : (
+                            link.label
+                          )}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : null}
+            </div>
+          ) : null}
 
-        {/* Decorative photo from the reference: the tall building from below. Shown from 1200px only, as in the reference. */}
-        <div className={styles.photo} aria-hidden="true">
-          <Image src="/assets/navigation/menu-photo.webp" alt="" fill sizes="200px" className={styles.photoImage} />
+          {/* Decorative photo from the reference: the tall building from below. Shown from 1200px only, as in the reference. */}
+          <div className={styles.photo} aria-hidden="true">
+            <Image src="/assets/navigation/menu-photo.webp" alt="" fill sizes="200px" className={styles.photoImage} />
+          </div>
         </div>
       </div>
     </div>

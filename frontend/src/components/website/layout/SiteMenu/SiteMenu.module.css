@@ -48,33 +48,38 @@
   transform: rotate(-45deg);
 }
 
+/* Reference: the flyout starts 54px below the top of the header (the header is 56px here). */
 .panel {
   position: absolute;
-  top: 100%;
+  top: calc(100% - 2px);
   right: 0;
   z-index: var(--bgx-z-menu);
   width: 240px;
   max-width: calc(100vw - 2 * var(--bgx-page-padding));
   max-height: calc(100dvh - var(--bgx-header-height));
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--bgx-color-surface-dark);
   color: var(--bgx-color-text-inverse);
-  opacity: 0;
   visibility: hidden;
-  transform: translateY(-8px);
-  transition: opacity var(--bgx-duration-base) var(--bgx-ease-standard),
-    transform var(--bgx-duration-base) var(--bgx-ease-standard),
-    visibility 0s linear var(--bgx-duration-base);
+  transition: visibility 0s linear var(--bgx-roll-duration);
 }
 
 .panelOpen {
-  opacity: 1;
   visibility: visible;
+  transition: visibility 0s;
+}
+
+/* Measured on the reference (1440px): the content slides about 240px from the right, ease-out, about 600ms, and
+   runs the same way back on close. Opacity stays at 1. The panel edge stays put, and overflow clips the slide. */
+.roll {
+  transform: translateX(240px);
+  transition: transform var(--bgx-roll-duration) var(--bgx-ease-standard);
+}
+
+.panelOpen .roll {
   transform: none;
-  transition: opacity var(--bgx-duration-base) var(--bgx-ease-standard),
-    transform var(--bgx-duration-base) var(--bgx-ease-standard),
-    visibility 0s;
 }
 
 .nav {
@@ -228,8 +233,10 @@
     transition: none;
   }
 
-  .panel {
+  .roll,
+  .panelOpen .roll {
     transform: none;
+    transition: none;
   }
 
   .plus {
