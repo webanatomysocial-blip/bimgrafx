@@ -2,49 +2,80 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Pencil, Search } from "lucide-react";
+import { ExternalLink, Pencil, RefreshCw, Search } from "lucide-react";
+import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { useSeoPages } from "@/lib/api/hooks";
+import { useSeoPages, useSyncSeoPages } from "@/lib/api/hooks";
 import { formatDate } from "@/lib/format";
-import type { SeoPageListItem } from "@/lib/api/types";
+import type { SeoPageListItem, SeoPageStatus } from "@/lib/api/types";
 import { EmptyState, ErrorState, LoadingRows, PageHeader } from "./common";
 
-type Filter = "all" | "implemented" | "planned" | "custom" | "defaults";
+type Filter = "all" | SeoPageStatus | "custom" | "defaults" | "not-connected";
 
 const FILTER_LABEL: Record<Filter, string> = {
   all: "All pages",
-  implemented: "Implemented",
+  active: "Active",
   planned: "Planned",
+  retired: "Retired",
   custom: "Custom SEO",
   defaults: "Using defaults",
+  "not-connected": "Not connected to SEO",
+};
+
+const STATUS_LABEL: Record<SeoPageStatus, string> = {
+  active: "Active",
+  planned: "Planned",
+  retired: "Retired",
 };
 
 function matches(page: SeoPageListItem, filter: Filter, query: string): boolean {
-  if (filter === "implemented" && page.status !== "implemented") return false;
-  if (filter === "planned" && page.status !== "planned") return false;
+  if (filter === "active" || filter === "planned" || filter === "retired") {
+    if (page.status !== filter) return false;
+  }
   if (filter === "custom" && !page.hasOverrides) return false;
   if (filter === "defaults" && page.hasOverrides) return false;
+  if (filter === "not-connected" && !(page.status === "active" && !page.seoIntegrated)) return false;
   if (!query) return true;
   const q = query.toLowerCase();
   return [page.name, page.path, page.title].some((value) => value.toLowerCase().includes(q));
 }
 
-/** Lists the static pages. Adding a page to the registry adds it here; this never creates a route. */
+/**
+ * Lists the static pages. The list comes from the page manifest, which is generated from the Next.js routes.
+ * Sync Pages re-reads that manifest. Adding a page in code and syncing adds it here; this never creates a route.
+ */
 export function SeoPagesList() {
   const pages = useSeoPages();
+  const sync = useSyncSeoPages();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const visible = useMemo(() => (pages.data ?? []).filter((p) => matches(p, filter, query.trim())), [pages.data, filter, query]);
+
+  const runSync = async () => {
+    try {
+      const result = await sync.mutateAsync();
+      const { added, removed, total } = result.summary;
+      const changes = [...added.map((key) => `added ${key}`), ...removed.map((key) => `removed ${key}`)];
+      toast.success(`Pages synced: ${total} in the manifest${changes.length ? `, ${changes.join(", ")}` : ", no changes"}`);
+    } catch {
+      toast.error("Could not sync the pages. Check that the page manifest was generated.");
+    }
+  };
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         title="SEO Management"
-        description="Search and social settings for the static pages. Changes take effect on the public site without a new deployment. These pages are built in code: this only edits their metadata."
+        description="Search and social settings for the public pages. Changes take effect without a new deployment. Pages are built in code; this edits their metadata."
+        actions={
+          <Button variant="outline" onClick={runSync} disabled={sync.isPending}>
+            <RefreshCw className={sync.isPending ? "animate-spin" : undefined} /> {sync.isPending ? "Syncing..." : "Sync pages"}
+          </Button>
+        }
       />
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -60,7 +91,7 @@ export function SeoPagesList() {
           />
         </div>
         <Select value={filter} onValueChange={(value) => setFilter(value as Filter)}>
-          <SelectTrigger aria-label="Filter pages" className="w-full sm:w-56">
+          <SelectTrigger aria-label="Filter pages" className="w-full sm:w-64">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -86,11 +117,11 @@ export function SeoPagesList() {
             <TableHeader>
               <TableRow>
                 <TableHead>Page</TableHead>
-                <TableHead>Route</TableHead>
+                <TableHead>URL</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>SEO title</TableHead>
+                <TableHead>SEO settings</TableHead>
                 <TableHead>Indexing</TableHead>
-                <TableHead>Source</TableHead>
                 <TableHead>Last updated</TableHead>
                 <TableHead className="text-right">
                   <span className="sr-only">Actions</span>
@@ -100,16 +131,40 @@ export function SeoPagesList() {
             <TableBody>
               {visible.map((page) => (
                 <TableRow key={page.pageKey}>
-                  <TableCell className="font-medium">{page.name}</TableCell>
-                  <TableCell className="font-mono text-xs">{page.path}</TableCell>
+                  <TableCell className="font-medium">
+                    <span className="flex flex-col gap-1">
+                      {page.name}
+                      {page.status === "active" && !page.seoIntegrated ? (
+                        <Badge variant="outline" className="w-fit">
+                          Not connected to SEO
+                        </Badge>
+                      ) : null}
+                    </span>
+                  </TableCell>
+                  <TableCell className="font-mono text-xs">
+                    <span className="flex items-center gap-2">
+                      {page.path}
+                      {page.status === "active" ? (
+                        <a
+                          href={page.path}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${page.name} (opens in a new tab)`}
+                          className="text-muted-foreground hover:text-foreground"
+                        >
+                          <ExternalLink className="size-3.5" aria-hidden="true" />
+                        </a>
+                      ) : null}
+                    </span>
+                  </TableCell>
                   <TableCell>
-                    <Badge variant={page.status === "implemented" ? "secondary" : "outline"}>{page.status === "implemented" ? "Implemented" : "Planned"}</Badge>
+                    <Badge variant={page.status === "active" ? "secondary" : "outline"}>{STATUS_LABEL[page.status]}</Badge>
                   </TableCell>
                   <TableCell className="max-w-xs truncate">{page.title}</TableCell>
-                  <TableCell>{page.robotsIndex ? "Indexed" : "Noindex"}</TableCell>
                   <TableCell>
                     <span className="text-xs text-muted-foreground">{page.hasOverrides ? "Custom" : "Defaults"}</span>
                   </TableCell>
+                  <TableCell>{page.robotsIndex ? "Indexed" : "Noindex"}</TableCell>
                   <TableCell className="whitespace-nowrap text-muted-foreground">{page.updatedAt ? formatDate(page.updatedAt) : "Never"}</TableCell>
                   <TableCell className="text-right">
                     <Button variant="ghost" size="sm" aria-label={`Edit SEO for ${page.name}`} render={<Link href={`/admin/seo/${page.pageKey}`} />}>

@@ -16,6 +16,7 @@ import type {
   SessionInfo,
   SeoPageDetail,
   SeoPageListItem,
+  SeoPagesSyncResult,
   SettingsValues,
   TaxonomyItem,
   TaxonomyKind,
@@ -430,6 +431,18 @@ export function useSeoPages() {
   return useQuery({
     queryKey: ["seo-pages"],
     queryFn: async () => (await apiRequest<SeoPageListItem[]>("/admin/seo/pages")).data,
+  });
+}
+
+/** Re-reads the static page manifest on the server. Saved SEO settings are kept. */
+export function useSyncSeoPages() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async () => (await apiRequest<SeoPagesSyncResult>("/admin/seo/pages/sync", { method: "POST" })).data,
+    onSuccess: (result) => {
+      qc.setQueryData(["seo-pages"], result.pages);
+      qc.invalidateQueries({ queryKey: ["seo-pages"] });
+    },
   });
 }
 

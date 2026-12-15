@@ -708,7 +708,8 @@ Status: implemented in the public foundation phase. Details in [PUBLIC-DESIGN-SY
 
 ## Static page SEO (added with the SEO module)
 
-- Metadata: call `getPageMetadata("<key>")` from `generateMetadata()` in the page. See [STATIC-PAGE-SEO.md](STATIC-PAGE-SEO.md).
+- Metadata: each page has a sibling `seo.ts` exporting `pageSeo` (stable key, name, default title and description). `generateMetadata()` in `page.tsx` returns `getPageMetadata(pageSeo.key)`. Route files cannot export `pageSeo` themselves, so keep it in `seo.ts`. See [STATIC-PAGE-SEO.md](STATIC-PAGE-SEO.md), section 11.
+- Page list: generated from the routes by `frontend/scripts/sync-public-pages.mjs` into `src/generated/public-pages.json`. It runs before `npm run dev`; `npm run build` runs its `--check` mode and fails on a stale manifest or an active page without SEO integration. Run `npm run seo:sync-pages` after adding a route, and commit the manifest.
 - Environment (frontend, server only): `SITE_URL` (canonical origin, https in production) and `SEO_INDEXING_ENABLED=true` on the live site only. `BACKEND_URL` is unchanged.
 - Cache tags added: `seo` and `seo:<pageKey>`. `TAG_PATTERN` in `src/lib/cms/tags.ts` matches the backend.
 - Routes added: `src/app/robots.ts`, `src/app/sitemap.ts`.

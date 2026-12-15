@@ -12,6 +12,8 @@
     "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
     "test": "npm --prefix backend run test",
     "test:integration": "npm --prefix backend run test:integration",
+    "seo:sync-pages": "npm --prefix frontend run seo:sync-pages",
+    "seo:check-pages": "npm --prefix frontend run seo:check-pages",
     "db:migrate": "npm --prefix backend run migrate --",
     "db:reset-test": "npm --prefix backend run db:reset-test",
     "create-admin": "npm --prefix backend run create-admin",

@@ -136,3 +136,19 @@ Header and menu at 1440 (page coordinates):
 - `npm run lint` (frontend): passed.
 - `NEXT_DIST_DIR=.next-build npm run build` (frontend): completed; route table printed.
 - `npm run test:e2e` (root): 40 passed, 1 skipped (the skip predates this change).
+
+## Round 2 corrections (2026-12-15)
+
+Changed:
+
+- Menu flyout starts 54px below the header top (reference). Checked at 320, 390, 768, 1024, 1280, 1440 and 1920: no page overflow, no console errors.
+- Menu content rolls in from the right: about 240px, 600ms, standard ease-out; the close runs the same way back and then hides. Opacity stays at 1 (the reference does not fade). Measured by sampling the reference's link positions per frame at 1440.
+- Footer brand strip: capped at 1744px and centred, so it has an 88px inset at 1920; each logo box is its column less 52px. Matches the reference exactly at 1440 and 1920 (x 114–498, 550–934, 986–1370, 1422–1806 at 1920).
+- Footer navigation padding: 70px top and 139px bottom from 1200px. Heading 666 and services 1264 match the reference at 1200 and 1280.
+
+Remaining differences:
+
+- Menu roll: the reference's panel edge moves a few pixels during the roll, which is not reproduced. The mobile distance (same 240px) has not been compared with a mobile reference.
+- Footer brand strip at 1280: the reference strip is 1232px wide (24px inset); the local strip is 40px inset, the same as the header logo, which matches the reference at 1280. This is a global padding question and has not been changed.
+- Footer navigation heading at 1440: reference 670, local 666 (4px). Services and legal rows match.
+- Contact email and phone were filled in the local development database (`connect@bimgrafx.org`, `+91 40 2970 9867`). They need the client's confirmation before launch.

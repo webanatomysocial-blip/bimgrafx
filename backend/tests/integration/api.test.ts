@@ -826,7 +826,7 @@ describe("static page SEO", () => {
     const pages = res.body!.data as { pageKey: string; status: string; path: string }[];
     const home = pages.find((p) => p.pageKey === "home");
     assert.ok(home, "homepage is registered");
-    assert.equal(home.status, "implemented");
+    assert.equal(home.status, "active");
     assert.equal(home.path, "/");
     assert.equal(pages.find((p) => p.pageKey === "about")?.status, "planned");
   });
@@ -836,6 +836,18 @@ describe("static page SEO", () => {
     assert.equal((await call("GET", "/api/admin/seo/pages", { session: editor })).status, 403);
     assert.equal((await call("PATCH", "/api/admin/seo/pages/home", { session: editor, json: { expectedVersion: 0, metaTitle: "Nope" } })).status, 403);
     assert.equal((await call("DELETE", "/api/admin/seo/pages/home?expectedVersion=0", { session: editor })).status, 403);
+  });
+
+  it("syncs the page manifest for seo:manage only, and reports what changed", async () => {
+    assert.equal((await call("POST", "/api/admin/seo/pages/sync")).status, 401);
+    assert.equal((await call("POST", "/api/admin/seo/pages/sync", { session: editor })).status, 403);
+
+    const res = await call("POST", "/api/admin/seo/pages/sync", { session: admin });
+    assert.equal(res.status, 200, JSON.stringify(res.body));
+    const data = res.body!.data as { summary: { active: number; added: string[]; removed: string[] }; pages: { pageKey: string }[] };
+    assert.equal(data.summary.active, 1, "only the homepage is active");
+    assert.deepEqual(data.summary.removed, [], "nothing disappeared from the manifest");
+    assert.ok(data.pages.some((p) => p.pageKey === "home"), "the list still has the homepage");
   });
 
   it("returns 404 for keys that are not in the registry", async () => {

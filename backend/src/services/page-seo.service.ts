@@ -1,7 +1,13 @@
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import { db } from "../config/database";
 import { env } from "../config/env";
-import { STATIC_PAGES, findStaticPage, type StaticPageDefinition } from "../config/static-pages";
+import {
+  findStaticPage,
+  getStaticPages,
+  reloadStaticPages,
+  type StaticPageDefinition,
+  type StaticPageSyncSummary,
+} from "../config/static-pages";
 import type { AuthContext } from "../models";
 import { ApiError } from "../utils/http";
 import type { UpdateSeoPageInput } from "../validators/seo.validator";
@@ -108,7 +114,7 @@ function resolveFor(page: StaticPageDefinition, stored: StoredPageSeo | undefine
 
 export async function listAdminPages() {
   const [globals, stored] = await Promise.all([loadGlobals(), readAll()]);
-  return STATIC_PAGES.map((page) => {
+  return getStaticPages().map((page) => {
     const row = stored.get(page.key);
     const effective = resolveFor(page, row, globals);
     return {
@@ -116,6 +122,7 @@ export async function listAdminPages() {
       name: page.name,
       path: page.path,
       status: page.status,
+      seoIntegrated: page.seoIntegrated,
       title: effective.title,
       robotsIndex: effective.robots.index,
       hasOverrides: row ? !isEmptyOverride(row.override) : false,
@@ -133,6 +140,7 @@ export async function getAdminPage(pageKey: string) {
     name: page.name,
     path: page.path,
     status: page.status,
+    seoIntegrated: page.seoIntegrated,
     version: stored?.version ?? 0,
     updatedAt: stored?.updatedAt ?? null,
     hasOverrides: stored ? !isEmptyOverride(stored.override) : false,
@@ -277,12 +285,29 @@ export async function resetAdminPage(pageKey: string, expectedVersion: number, a
   return getAdminPage(page.key);
 }
 
+/**
+ * Re-reads the page manifest (written from the frontend routes by `npm run seo:sync-pages`). Saved overrides are
+ * keyed by page key and are never touched here. Pages that disappear from the manifest become "retired" in it.
+ */
+export async function syncAdminPages(auth: AuthContext, ip: string | null): Promise<{ summary: StaticPageSyncSummary; pages: Awaited<ReturnType<typeof listAdminPages>> }> {
+  const summary = reloadStaticPages();
+  scheduleRevalidation(["seo"]);
+  await logActivity({
+    userId: auth.user.id,
+    action: "seo.pages_synced",
+    entityType: "page_seo",
+    summary: `Static pages synced: ${summary.total} total, ${summary.active} active, ${summary.planned} planned, ${summary.retired} retired`,
+    ipAddress: ip,
+  });
+  return { summary, pages: await listAdminPages() };
+}
+
 // ---------- Public ----------
 
-/** Public metadata for one implemented page. Planned pages are not served. */
+/** Public metadata for one active page. Planned and retired pages are not served. */
 export async function getPublicPage(pageKey: string) {
   const page = requirePage(pageKey);
-  if (page.status !== "implemented") throw new ApiError(404, NOT_FOUND);
+  if (page.status !== "active") throw new ApiError(404, NOT_FOUND);
   const [globals, stored] = await Promise.all([loadGlobals(), readOne(page.key)]);
   const resolved = resolveFor(page, stored ?? undefined, globals);
   return {
@@ -298,10 +323,10 @@ export async function getPublicPage(pageKey: string) {
   };
 }
 
-/** Implemented pages with their sitemap eligibility, for the Next.js sitemap. */
+/** Active pages with their sitemap eligibility, for the Next.js sitemap. */
 export async function listPublicPages() {
   const [globals, stored] = await Promise.all([loadGlobals(), readAll()]);
-  return STATIC_PAGES.filter((page) => page.status === "implemented").map((page) => {
+  return getStaticPages().filter((page) => page.status === "active").map((page) => {
     const row = stored.get(page.key);
     const resolved = resolveFor(page, row, globals);
     return {

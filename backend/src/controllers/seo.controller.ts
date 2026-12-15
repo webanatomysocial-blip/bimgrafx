@@ -1,7 +1,15 @@
 import type { Request, Response } from "express";
 import type { z } from "zod";
 import { valid } from "../middleware/validate.middleware";
-import { getAdminPage, getPublicPage, listAdminPages, listPublicPages, resetAdminPage, updateAdminPage } from "../services/page-seo.service";
+import {
+  getAdminPage,
+  getPublicPage,
+  listAdminPages,
+  listPublicPages,
+  resetAdminPage,
+  syncAdminPages,
+  updateAdminPage,
+} from "../services/page-seo.service";
 import { sendSuccess } from "../utils/http";
 import { pageKeyParams, resetSeoPageQuery, updateSeoPageSchema } from "../validators/seo.validator";
 import { requestMeta } from "./auth.controller";
@@ -10,6 +18,10 @@ const pageKey = (req: Request) => valid<z.infer<typeof pageKeyParams>>(req, "par
 
 export async function listAdminSeoHandler(_req: Request, res: Response) {
   sendSuccess(res, await listAdminPages(), "SEO pages");
+}
+
+export async function syncAdminSeoPagesHandler(req: Request, res: Response) {
+  sendSuccess(res, await syncAdminPages(req.auth!, requestMeta(req).ip), "Static pages synced");
 }
 
 export async function getAdminSeoHandler(req: Request, res: Response) {

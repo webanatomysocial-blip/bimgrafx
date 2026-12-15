@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-12-15T12:18:00.584Z",
+  "pages": [
+    {
+      "key": "home",
+      "name": "Homepage",
+      "path": "/",
+      "status": "active",
+      "seoIntegrated": true,
+      "defaults": {
+        "title": "Bimgrafx",
+        "description": "Delivering BIM, digital engineering, and visualization solutions across the entire building lifecycle.",
+        "indexable": true,
+        "follow": true
+      }
+    },
+    {
+      "key": "about",
+      "name": "About us",
+      "path": "/about",
+      "status": "planned",
+      "seoIntegrated": false,
+      "defaults": {
+        "title": "About us",
+        "description": null,
+        "indexable": true,
+        "follow": true
+      }
+    },
+    {
+      "key": "blog",
+      "name": "Blog",
+      "path": "/blog",
+      "status": "planned",
+      "seoIntegrated": false,
+      "defaults": {
+        "title": "Blog",
+        "description": null,
+        "indexable": true,
+        "follow": true
+      }
+    },
+    {
+      "key": "contact",
+      "name": "Contact us",
+      "path": "/contact",
+      "status": "planned",
+      "seoIntegrated": false,
+      "defaults": {
+        "title": "Contact us",
+        "description": null,
+        "indexable": true,
+        "follow": true
+      }
+    },
+    {
+      "key": "portfolio",
+      "name": "Portfolio",
+      "path": "/portfolio",
+      "status": "planned",
+      "seoIntegrated": false,
+      "defaults": {
+        "title": "Portfolio",
+        "description": null,
+        "indexable": true,
+        "follow": true
+      }
+    },
+    {
+      "key": "services",
+      "name": "Services",
+      "path": "/what-we-offer",
+      "status": "planned",
+      "seoIntegrated": false,
+      "defaults": {
+        "title": "Services",
+        "description": null,
+        "indexable": true,
+        "follow": true
+      }
+    }
+  ]
+}

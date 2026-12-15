@@ -12,6 +12,8 @@ publicSeoRoutes.get("/pages/:pageKey", validate(pageKeyParams, "params"), seo.ge
 /** Admin (mounted under /api/admin/seo after requireAuth + requireCsrf). Only seo:manage may change SEO. */
 export const adminSeoRoutes = Router();
 adminSeoRoutes.get("/pages", requirePermission("seo:manage"), seo.listAdminSeoHandler);
+// Before /pages/:pageKey so "sync" is not read as a page key.
+adminSeoRoutes.post("/pages/sync", requirePermission("seo:manage"), seo.syncAdminSeoPagesHandler);
 adminSeoRoutes.get("/pages/:pageKey", requirePermission("seo:manage"), validate(pageKeyParams, "params"), seo.getAdminSeoHandler);
 adminSeoRoutes.patch(
   "/pages/:pageKey",

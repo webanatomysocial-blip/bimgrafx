@@ -1,6 +1,15 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { findStaticPage, STATIC_PAGES } from "../../src/config/static-pages";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import {
+  findStaticPage,
+  getStaticPages,
+  PUBLIC_PAGES_MANIFEST,
+  readPublicPagesManifest,
+  reloadStaticPages,
+} from "../../src/config/static-pages";
 import { EMPTY_OVERRIDE, isEmptyOverride, resolvePageSeo, type SeoGlobals, type SeoImage } from "../../src/services/page-seo.resolve";
 import { pageKeyParams, updateSeoPageSchema } from "../../src/validators/seo.validator";
 
@@ -15,16 +24,52 @@ const image: SeoImage = { id: 7, url: "/uploads/portfolio/a.webp", thumbnailUrl:
 
 describe("static page registry", () => {
   it("has unique keys and an approved path for every page", () => {
-    const keys = STATIC_PAGES.map((p) => p.key);
+    const pages = getStaticPages();
+    const keys = pages.map((p) => p.key);
     assert.equal(new Set(keys).size, keys.length);
-    for (const page of STATIC_PAGES) assert.match(page.path, /^\/[a-z0-9/-]*$/, page.key);
+    for (const page of pages) assert.match(page.path, /^\/[a-z0-9/-]*$/, page.key);
   });
 
-  it("only the homepage is implemented at the moment", () => {
+  it("reads the generated manifest, where only the homepage is active and integrated", () => {
     assert.deepEqual(
-      STATIC_PAGES.filter((p) => p.status === "implemented").map((p) => p.key),
+      getStaticPages().filter((p) => p.status === "active").map((p) => p.key),
       ["home"],
     );
+    assert.equal(home.seoIntegrated, true);
+    assert.equal(findStaticPage("about")?.status, "planned");
+  });
+
+  it("rejects a manifest that is missing, invalid or has duplicates", () => {
+    const dir = mkdtempSync(join(tmpdir(), "bgx-manifest-"));
+    try {
+      assert.throws(() => readPublicPagesManifest(join(dir, "absent.json")), /missing or unreadable/);
+      const bad = join(dir, "bad.json");
+      writeFileSync(bad, JSON.stringify({ generatedAt: "x", pages: [{ key: "Home Page", name: "x", path: "/", status: "active", seoIntegrated: true, defaults: { title: "x", description: null, indexable: true, follow: true } }] }));
+      assert.throws(() => readPublicPagesManifest(bad), /invalid/);
+      const page = (key: string, path: string) => ({ key, name: key, path, status: "planned", seoIntegrated: false, defaults: { title: key, description: null, indexable: true, follow: true } });
+      const dup = join(dir, "dup.json");
+      writeFileSync(dup, JSON.stringify({ generatedAt: "x", pages: [page("about", "/about"), page("about", "/about-2")] }));
+      assert.throws(() => readPublicPagesManifest(dup), /duplicate/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("reload reports added and removed keys, then restores the real manifest", () => {
+    const dir = mkdtempSync(join(tmpdir(), "bgx-reload-"));
+    try {
+      const file = join(dir, "m.json");
+      const page = (key: string, path: string) => ({ key, name: key, path, status: "active", seoIntegrated: true, defaults: { title: key, description: null, indexable: true, follow: true } });
+      writeFileSync(file, JSON.stringify({ generatedAt: "x", pages: [page("home", "/"), page("news", "/news")] }));
+      const summary = reloadStaticPages(file);
+      assert.deepEqual(summary.added, ["news"]);
+      assert.deepEqual([...summary.removed].sort(), ["about", "blog", "contact", "portfolio", "services"]);
+      assert.equal(summary.active, 2);
+    } finally {
+      reloadStaticPages(PUBLIC_PAGES_MANIFEST);
+      rmSync(dir, { recursive: true, force: true });
+    }
+    assert.equal(findStaticPage("about")?.status, "planned");
   });
 });
 

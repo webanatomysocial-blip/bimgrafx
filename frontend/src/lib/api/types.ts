@@ -189,7 +189,7 @@ export interface SettingsValues {
 
 // ---------- Static page SEO ----------
 
-export type SeoPageStatus = "implemented" | "planned";
+export type SeoPageStatus = "active" | "planned" | "retired";
 export type TwitterCardType = "summary" | "summary_large_image";
 
 /** Resolved values after the fallback order: override, then code default, then global setting. */
@@ -223,11 +223,18 @@ export interface SeoPageListItem {
   name: string;
   path: string;
   status: SeoPageStatus;
+  /** The page calls the shared metadata helper. False means its SEO settings are saved but not yet used by the page. */
+  seoIntegrated: boolean;
   title: string;
   robotsIndex: boolean;
   hasOverrides: boolean;
   version: number;
   updatedAt: string | null;
+}
+
+export interface SeoPagesSyncResult {
+  summary: { total: number; active: number; planned: number; retired: number; added: string[]; removed: string[] };
+  pages: SeoPageListItem[];
 }
 
 export interface SeoPageDetail {

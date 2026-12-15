@@ -3,11 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/sync-public-pages.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/sync-public-pages.mjs --check",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seo:sync-pages": "node scripts/sync-public-pages.mjs",
+    "seo:check-pages": "node scripts/sync-public-pages.mjs --check",
+    "test:seo-pages": "node --test scripts/sync-public-pages.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
