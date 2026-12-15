@@ -1,0 +1,55 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+.DS_Store
+*.log
+
+# Secrets: never commit. backend/.env and frontend/.env.local stay local.
+.env
+.env.*
+!.env.example
+
+# Uploaded media lives outside the repo in production; keep any local copy out of git.
+storage/
+
+# Frontend build folders for E2E and smoke runs, Playwright output and local tooling.
+.next-*/
+test-results/
+playwright-report/
+blob-report/
+.playwright-mcp/
+# Signed-in browser sessions for the E2E suite. These are session cookies: never commit.
+e2e/.auth/
+
+# Keys and credential files, wherever they appear.
+*.pem
+*.key
+credentials*.json
+secrets/
+
+# Database backups and dumps. Backups are kept outside the repository (see docs/DATABASE.md).
+backups/
+*.bak
+*.dump
+*.sql.gz
+*-backup*.sql
+
+# Uploaded media and persistent storage.
+uploads/
+
+# Playwright and test output.
+playwright/.cache/
+reports/
+screenshots/
+*.har
+
+# TypeScript build info and local tool settings.
+*.tsbuildinfo
+.claude/settings.local.json
+
+# Temporary files.
+*.tmp
+tmp/
+.tmp/
