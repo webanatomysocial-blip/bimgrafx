@@ -4,19 +4,21 @@ import type { ReactNode } from "react";
 import { joinClasses } from "@/lib/join-classes";
 import styles from "./Button.module.css";
 
-// The one button style in the reference: a light block with the label and a square arrow. Not yet used by a global component.
+// The one button style in the reference: a light block with the label and a square arrow.
 type ButtonProps = {
   /** When set, renders a link. Otherwise renders a button of type "button". */
   href?: string;
   /** Shows the square arrow block, as in the reference CTA. */
   arrow?: boolean;
+  /** footer: the white block of the reference footer CTA (fixed label cell). */
+  tone?: "default" | "footer";
   onClick?: () => void;
   className?: string;
   children: ReactNode;
 };
 
-export function Button({ href, arrow = true, onClick, className, children }: ButtonProps) {
-  const classes = joinClasses("type-button", styles.button, className);
+export function Button({ href, arrow = true, tone = "default", onClick, className, children }: ButtonProps) {
+  const classes = joinClasses("type-button", styles.button, tone === "footer" && styles.footer, className);
   const content = (
     <>
       <span className={styles.label}>{children}</span>

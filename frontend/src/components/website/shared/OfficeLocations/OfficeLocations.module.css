@@ -1,8 +1,15 @@
+/* Office section, measured on the reference at 1440px: label cell at x 40 (text at 61), office cells at 380, 720, 1060
+   (content at 396, 736, 1076). Icon 36px, title Poppins 32/500, contacts Poppins 14/500. Grid lines use the page grid. */
 .section {
   position: relative;
-  padding-block: var(--bgx-section-padding-y);
+  padding-bottom: 110px;
   background: var(--bgx-color-white);
   color: var(--bgx-color-text);
+}
+
+/* The reference office lines are a little darker than the shared light token (rgb 227 on white). The intro keeps the token. */
+.section .gridLines {
+  --grid-line: rgb(0 0 0 / 0.11);
 }
 
 .inner {
@@ -19,46 +26,135 @@
   list-style: none;
 }
 
+.heading {
+  margin: 0;
+}
+
+.label {
+  position: relative;
+  margin: 0;
+  padding-left: 12px;
+  font-family: var(--bgx-font-heading);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+  text-transform: uppercase;
+  color: var(--bgx-color-text);
+}
+
+/* Grey square before the label (reference: 6 x 6, #bfbfbf, at x 49 with the text at 61). */
+.label::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: #bfbfbf;
+}
+
 .item {
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 
-.item .icon {
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* Two classes: a global img rule sets height auto, which would stretch the portrait USA icon to 54px. */
+.head .icon {
+  flex: none;
   width: 36px;
   height: 36px;
-  margin-bottom: 16px;
+  margin-top: 3px;
+  object-fit: contain;
 }
 
 .region {
   margin: 0;
   font-family: var(--bgx-font-heading);
-  font-size: var(--bgx-text-h3);
+  font-size: 32px;
   font-weight: var(--bgx-weight-medium);
-  letter-spacing: var(--bgx-tracking-h2);
-}
-
-.address,
-.line {
-  margin: 0;
-  font-family: var(--bgx-font-ui);
-  font-size: var(--bgx-text-body);
-  line-height: var(--bgx-leading-body);
-  color: var(--bgx-color-text-muted);
-}
-
-.line a {
+  line-height: 38.4px;
+  letter-spacing: -1.28px;
   color: var(--bgx-color-text);
 }
 
-@media (min-width: 768px) {
+/* Two classes for the margins: a global element rule resets p and h4 margins, which a single class loses to. */
+.item .address {
+  margin: 19px 0 18px;
+  font-family: var(--bgx-font-heading);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+  color: var(--bgx-color-text-muted);
+}
+
+.item .phone {
+  margin: 0 0 18px;
+  font-family: var(--bgx-font-heading);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 18.2px;
+  letter-spacing: -0.42px;
+  color: #121212;
+}
+
+.phone a {
+  color: inherit;
+}
+
+.email {
+  display: block;
+  font-family: var(--bgx-font-heading);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 18.2px;
+  letter-spacing: -0.42px;
+  color: var(--bgx-color-text);
+  overflow-wrap: anywhere;
+}
+
+.directions {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  margin-top: 20px;
+  font-family: var(--bgx-font-ui);
+  font-size: var(--bgx-text-button);
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 19.2px;
+  letter-spacing: -0.48px;
+  color: var(--bgx-color-text);
+}
+
+.arrow {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 1200px) {
+  .section {
+    padding-bottom: 110px;
+  }
+
   .list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
   }
 
+  .heading {
+    padding: 2px 0 0 9px;
+  }
+
   .item {
-    padding: 0 24px;
+    padding-left: 16px;
   }
 }

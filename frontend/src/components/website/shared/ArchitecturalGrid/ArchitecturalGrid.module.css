@@ -32,3 +32,25 @@
 
 .light { --grid-line: var(--bgx-grid-line-light); }
 .dark { --grid-line: var(--bgx-grid-line-dark); }
+
+/* Footer geometry. The reference sets the lines at 25%, 49% and 73% of the page width: 360, 706 and 1050 at 1440px,
+   and 480, 941 and 1402 at 1920px (both measured). Hidden below 1200px, where the footer stacks. */
+.footerColumns .line:nth-child(2) { left: 25%; }
+.footerColumns .line:nth-child(3) { left: 49%; }
+.footerColumns .line:nth-child(4) { left: 73%; }
+
+.footerColumns .line {
+  background: var(--bgx-grid-line-footer);
+}
+
+/* The reference has no lines on the outer frame edges (16px and 1424px). */
+.footerColumns .line:nth-child(1),
+.footerColumns .line:nth-child(5) {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+  .footerColumns {
+    display: none;
+  }
+}

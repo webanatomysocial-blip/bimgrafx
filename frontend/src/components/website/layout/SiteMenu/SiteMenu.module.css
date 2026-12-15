@@ -12,7 +12,7 @@
 .menu .toggle {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0;
   min-height: 44px;
   margin-top: 11.5px;
   padding: 0;
@@ -26,14 +26,26 @@
   cursor: pointer;
 }
 
-/* The reference menu icon is 12px, its right edge 3px inside the container. It is an exported SVG, inverted to read white. */
+/* Measured on the reference at 1440px: label ends, then a 6px gap to the square. The 24px box holds a 16.5px square
+   inset 3.75px, so the margins below place the square 6px after the label, with its right edge on the container edge. */
 .menu .toggle .icon {
   display: block;
   flex: none;
-  width: 12px;
-  height: 12px;
-  margin-right: 3px;
-  filter: invert(1);
+  width: 24px;
+  height: 24px;
+  margin: 0 -4px 0 2px;
+  overflow: visible;
+}
+
+/* Rotates about the centre of the 24px box (12, 12). The square does not rotate. */
+.plus {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform var(--bgx-duration-base) var(--bgx-ease-standard);
+}
+
+.menu .toggle[aria-expanded="true"] .plus {
+  transform: rotate(-45deg);
 }
 
 .panel {
@@ -187,15 +199,16 @@
   .columns {
     display: grid;
     grid-template-columns: 200px 165px;
-    padding: 40px 0 0 24px; /* first row at 42px below the panel top, as measured */
+    padding: 22px 0 0 24px; /* the first link's box starts 25px below the panel top (reference); its line box has 3.5px of leading */
   }
 
   .mobileList {
     display: none;
   }
 
+  /* Measured: the email box starts 251px below the panel top, the icons 320px below it. The contact text is not in the CMS yet. */
   .contact {
-    padding: 24px 24px 24px;
+    padding: 47px 24px 24px;
   }
 
   .photo {
@@ -217,5 +230,9 @@
 
   .panel {
     transform: none;
+  }
+
+  .plus {
+    transition: none;
   }
 }

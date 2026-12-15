@@ -1,14 +1,20 @@
-/* Footer bands. Colours: the dark bands use the measured near-black surface (not sampled from the reference footer, see docs).
-   The light strip colour is a placeholder. */
+/* Footer geometry, measured on the reference (see docs/FOOTER-RECONSTRUCTION.md). Cell edges are at 25%, 49% and 73% of
+   the page width, so the cells are 25%, 24%, 24% and the rest. Text sits 16px inside each cell (32px in the first). */
 .footer {
+  --footer-cols: 25% 24% 24% minmax(0, 1fr);
   color: var(--bgx-color-text-inverse);
   background: var(--bgx-color-surface-dark);
 }
 
-/* 1. Dark CTA */
+.frame {
+  position: relative;
+  z-index: 1;
+}
+
+/* 1. CTA. Heading top 147px, heading box 438 x 217, button top 416px, band height 596px. */
 .cta {
   position: relative;
-  padding-block: var(--bgx-section-padding-y);
+  padding: 60px 32px;
 }
 
 .ctaInner {
@@ -17,112 +23,76 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 40px;
 }
 
 .headline {
   margin: 0;
   color: var(--bgx-color-text-inverse);
   text-align: left;
+  text-transform: capitalize;
+  max-width: 100%;
 }
 
-/* 2. Dark navigation and contact */
+.ctaButton {
+  margin-top: 52px;
+}
+
+/* 2. Navigation. Heading top 659px from the footer top; the brand strip starts 145px after the last link. */
 .navigation {
   position: relative;
-  padding-block: 64px;
+  padding: 60px 0 96px;
 }
 
-.navInner {
-  position: relative;
-  z-index: 1;
-}
-
-.columns {
+.grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 40px;
 }
 
+/* Stacked (below 1200px): text sits 32px from the page edge. */
 .column {
-  padding-bottom: 8px;
+  padding-inline: 32px;
 }
 
-.label {
-  margin: 0 0 16px;
+/* Two classes: a global element rule resets margins on p, and a single class loses to it. */
+.navigation .label {
+  margin: 0 0 20px;
   font-family: var(--bgx-font-ui);
   font-size: var(--bgx-text-body);
   font-weight: var(--bgx-weight-regular);
+  line-height: 19.2px;
   color: var(--bgx-color-text-on-dark-soft);
 }
 
-.list,
-.social {
+.list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
   font-family: var(--bgx-font-ui);
   font-size: var(--bgx-text-body);
+  font-weight: var(--bgx-weight-regular);
+  line-height: 19.2px;
 }
 
-.social {
-  flex-direction: row;
-  align-items: center;
-  gap: 16px;
+/* Plain items (building types, unlinked follow platforms) are white on the reference footer. */
+.text {
+  color: var(--bgx-color-text-inverse);
 }
 
-.text,
-.unlinked {
-  color: var(--bgx-color-text-on-dark-soft);
+/* The reference CTA band shows only the 706px line. */
+.ctaLines .line:nth-child(2),
+.ctaLines .line:nth-child(4) {
+  display: none;
 }
 
 .link {
   color: var(--bgx-color-text-inverse);
 }
 
-.social .socialIcon {
-  display: block;
-  width: 16px;
-  height: 16px;
-  filter: invert(1);
-}
-
-/* Services band: one row of centred cells under the nav columns (reference: four equal cells on the grid lines at 1440px). */
-.services {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--bgx-font-ui);
-  font-size: var(--bgx-text-small);
-}
-
-.services li {
-  padding: 16px 24px;
-  text-align: center;
-}
-
-/* All four service items are grey in the reference, linked or not. The :is() selector outranks the global link colour. */
-.services li :is(a, span) {
-  color: var(--bgx-color-text-on-dark-soft);
-}
-
-@media (min-width: 768px) {
-  .services {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1200px) {
-  .services {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-/* Measured on the reference footer at 1440px: 48px outlined square (1px rgba(255,255,255,0.25) border), 14px gap, Inter 16px 400 white label. Hover: no change measured. */
+/* Measured on the reference footer at 1440px: 48px square with a 1px rgba(255,255,255,0.25) border, 14px gap, Inter 16px 400 white label. */
 .backToTop {
   display: inline-flex;
   align-items: center;
@@ -131,6 +101,7 @@
   font-family: var(--bgx-font-ui);
   font-size: var(--bgx-text-body);
   font-weight: var(--bgx-weight-regular);
+  line-height: 19.2px;
 }
 
 .backToTop:focus-visible {
@@ -161,9 +132,9 @@
   height: 18px;
 }
 
-/* 3. Light brand strip. Four logos, one per column on desktop. */
+/* 3. Light brand strip: 156px tall. Four logo boxes, 288 x 76, centred in 340px columns (the page grid). */
 .brands {
-  padding-block: 48px;
+  padding-block: 40px;
   background: var(--bgx-color-footer-brands);
 }
 
@@ -178,7 +149,10 @@
 
 .brandBox {
   position: relative;
+  width: 288px;
+  max-width: 100%;
   height: 76px;
+  margin-inline: auto;
 }
 
 .brandBox .brandImage {
@@ -189,57 +163,121 @@
   object-fit: contain;
 }
 
-/* 4. Dark bottom bar */
+/* 4. Bottom band. Services row 27px below the strip; legal row 59px below the services row. */
 .bottom {
-  padding-block: 32px;
+  position: relative;
+  padding: 27px 0 32px;
   background: var(--bgx-color-surface-dark);
 }
 
-.bottomInner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+.services,
+.legal {
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   font-family: var(--bgx-font-ui);
-  font-size: var(--bgx-text-small);
+  font-size: var(--bgx-text-body);
+  font-weight: var(--bgx-weight-regular);
+  line-height: 20px;
+  text-align: center;
   color: var(--bgx-color-text-on-dark-soft);
 }
 
-.copyright {
-  margin: 0;
+.legal {
+  margin-top: 40px;
 }
 
-.legal {
-  display: flex;
-  gap: 24px;
+.services li :is(a, span) {
+  color: var(--bgx-color-text-on-dark-soft);
+}
+
+.copyright,
+.legal span {
   margin: 0;
 }
 
 @media (min-width: 768px) {
-  .columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .brandList {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-/* Desktop: four columns on the architectural grid, with visible dividers on the black band. */
-@media (min-width: 1200px) {
-  .columns {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
   }
+}
 
-  .column {
-    padding: 0 24px 8px;
-    border-left: 1px solid rgb(255 255 255 / 0.16); /* provisional divider colour */
+/* Desktop (1200px and up): the cell geometry of the reference. Below this the footer stacks. */
+@media (min-width: 1200px) {
+  .cta {
+    padding: 147px 32px 128px;
   }
 
-  .brandBox {
-    width: 100%;
-    max-width: 285px;
+  .headline {
+    width: 438px;
+    height: 217px;
+    font-family: var(--bgx-font-heading);
+    font-size: var(--bgx-text-h2);
+    font-weight: 600;
+    line-height: 64px;
+    letter-spacing: -1.92px;
+  }
+
+  .navigation {
+    padding: 63px 0 145px;
+  }
+
+  .grid,
+  .services,
+  .legal {
+    grid-template-columns: var(--footer-cols);
+    gap: 0;
+  }
+
+  .grid {
+    align-items: start;
+  }
+
+  .legal {
+    margin-top: 59px;
+  }
+
+  .bottom {
+    padding-top: 27px;
+  }
+
+  /* Nav: text 16px inside each cell, 32px in the first. */
+  .column {
+    padding-inline: 16px;
+  }
+
+  .column:first-child {
+    padding-left: 32px;
+  }
+
+  /* Services and legal rows: each cell's text is centred in the cell (the first cell starts at the 16px frame). */
+  .services li,
+  .legal > * {
+    padding: 0;
+  }
+
+  .services li:first-child,
+  .legal > :first-child {
+    padding-left: 16px;
+  }
+}
+
+/* Wide screens: the heading wraps to two lines (measured on the reference at 1920px) and the CTA is shorter by one line. */
+@media (min-width: 1600px) {
+  .headline {
+    width: 700px;
+    height: 128px;
+  }
+
+  .ctaButton {
+    margin-top: 77px;
+  }
+
+  .navigation {
+    padding: 70px 0 139px;
   }
 }

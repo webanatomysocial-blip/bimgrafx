@@ -62,15 +62,17 @@ The landmark-to-office mapping is inferred. Confirm it against the office copy i
 
 | Local path | Original | Format | Usage | Notes |
 | --- | --- | --- | --- | --- |
-| `icons/menu-toggle.svg` | Reference sprite symbol (id `465907804`), inline SVG, not a file URL | SVG, `currentColor` | Menu toggle (plus) | Exported from the reference DOM with its colour variable replaced by `currentColor`. Shown white on the header. |
-| `icons/cta-arrow.svg` | Reference sprite symbol `2047441354` (right arrow, stroke 2, round caps) | SVG, stroke `#222a35` | CTA arrow block (`Button`) | Original vector path, colour sampled from the reference CTA (`#222a35`). Rendered at 18 x 18. |
+| `icons/cta-arrow.svg` | Reference sprite symbol `2047441354` (right arrow, stroke 2, round caps) | SVG, stroke `#222a35` | CTA arrow block (`Button`), and the "Get directions" arrow | Original vector path, colour sampled from the reference CTA (`#222a35`). Rendered at 18 x 18. |
 | `icons/back-to-top.svg` | Reference sprite symbol `1247979269` (up arrow with stem, stroke 2) | SVG, stroke `#ffffff` | Footer back-to-top square | Original vector paths. Rendered at 18 x 18 inside the 48px square. |
-| `icons/social/instagram.svg` | Reference sprite symbol `942143898` | SVG | Social link, when the CMS URL or label contains "instagram" | The reference's own link for this glyph was a placeholder, so the platform is matched by shape. |
-| `icons/social/youtube.svg` | Reference sprite symbol `3761207643` | SVG | Social link, "youtube" | As above |
-| `icons/social/facebook.svg` | Reference sprite symbol `4033599021` | SVG | Social link, "facebook" | As above |
-| `icons/social/whatsapp.svg` | Reference sprite symbol `207206324` | SVG | Social link, "whatsapp" | As above |
+| `icons/social/instagram.svg` | Reference sprite symbol `942143898` (rounded square with ring) | SVG, fill `#000` (inverted to white in CSS) | Social link, when the CMS URL or label contains "instagram" | Verified against the symbol paths. |
+| `icons/social/youtube.svg` | Reference sprite symbol `3761207643` (play in a rounded shape) | SVG | Social link, "youtube" | Verified against the symbol paths. |
+| `icons/social/linkedin.svg` | Reference sprite symbol `4033599021` (rounded square with "in") | SVG | Social link, "linkedin" | Added in this round. Before this, the LinkedIn artwork was wrongly saved as `facebook.svg`. |
+| `icons/social/facebook.svg` | Reference sprite symbol `1426455308` (a plain ring with a dot) | SVG | Social link, "facebook"; the reference's Facebook slot in the menu | Replaces the LinkedIn file that had this name. The reference's glyph here is a plain circle, not the Facebook "f". **Client to confirm** whether this is the intended Facebook icon. |
+| `icons/social/whatsapp.svg` | Reference sprite symbol `207206324` (speech bubble with handset) | SVG | Social link, "whatsapp" | Verified against the symbol paths. |
 
-Social platforms that have no glyph (X, LinkedIn, and any other) show their CMS label as text.
+The menu toggle square is not a file. It is drawn inline in `SiteMenu.tsx` from the reference symbol `465907804`, whose plus is exact (a 16.5 px square at 3.75, plus lines at 12, stroke 1.5). The symbol has no visible outline for the square, so its 1 px stroke is measured from the reference header. The former `icons/menu-toggle.svg` was removed because it only held the plus.
+
+Social platforms without a glyph (X and any other) show their CMS label as text. The footer "Follow" list shows the reference's four platform names as text; each becomes a link only when the CMS holds a URL for it.
 
 ## Not downloaded
 

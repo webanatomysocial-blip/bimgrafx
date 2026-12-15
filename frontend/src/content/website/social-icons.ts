@@ -1,11 +1,15 @@
-// Icon files for the CMS social links. Only platforms with an exported reference glyph have an icon (Instagram, YouTube, Facebook, WhatsApp).
-// Any other link shows its text label. X and LinkedIn have no reference glyph and are not drawn here.
+// Icon files for the CMS social links. Each glyph is the original reference artwork (sprite symbols, see docs/PUBLIC-ASSETS.md).
+// Any other link shows its text label.
 const socialIconFiles = [
   { match: /instagram/i, src: "/assets/icons/social/instagram.svg" },
   { match: /youtube/i, src: "/assets/icons/social/youtube.svg" },
+  { match: /linkedin/i, src: "/assets/icons/social/linkedin.svg" },
   { match: /facebook/i, src: "/assets/icons/social/facebook.svg" },
   { match: /whatsapp/i, src: "/assets/icons/social/whatsapp.svg" },
 ] as const;
+
+// The footer "Follow" list in the reference: four text links, in this order.
+export const footerFollowPlatforms = ["Instagram", "LinkedIn", "YouTube", "Facebook"] as const;
 
 type SocialLink = { label: string; url: string };
 
@@ -17,4 +21,14 @@ export function usableSocialLinks(links: readonly SocialLink[]): SocialLink[] {
 export function socialIconFor(link: SocialLink): string | null {
   const text = `${link.label} ${link.url}`;
   return socialIconFiles.find((icon) => icon.match.test(text))?.src ?? null;
+}
+
+// One row per footer platform. The URL comes only from the CMS; a platform with no CMS link is shown as plain text.
+export function followListFor(links: readonly SocialLink[]): { label: string; url: string | null }[] {
+  const usable = usableSocialLinks(links);
+  return footerFollowPlatforms.map((platform) => {
+    const needle = platform.toLowerCase();
+    const match = usable.find((link) => `${link.label} ${link.url}`.toLowerCase().includes(needle));
+    return { label: platform, url: match?.url ?? null };
+  });
 }

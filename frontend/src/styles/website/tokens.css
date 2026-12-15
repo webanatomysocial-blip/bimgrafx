@@ -124,6 +124,8 @@
   --bgx-grid-columns: 4;
   --bgx-grid-line-light: rgb(0 0 0 / 0.06);
   --bgx-grid-line-dark: rgb(255 255 255 / 0.06);
+  /* Footer dividers, measured on the reference footer (rgba 255 at 0.14 over #0f0f0f). The homepage intro keeps the light token above. */
+  --bgx-grid-line-footer: rgb(255 255 255 / 0.14);
   --bgx-grid-line-width: 1px;
 
   /* Homepage intro. Timing is provisional: see docs/PUBLIC-MOTION-SPEC.md. */

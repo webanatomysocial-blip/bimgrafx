@@ -25,6 +25,32 @@
   white-space: nowrap;
 }
 
+/* Footer tone, measured on the reference footer CTA (280px wide at x 32). Two white cells with a 4px dark gap:
+   the label cell is 224px (text starts 20px in, at x 52) and the arrow cell is 52px. Label colour #0a0a0a. */
+.button.footer {
+  gap: 4px;
+  align-items: stretch;
+  padding: 0;
+  background: none;
+}
+
+.button.footer:is(a, button) {
+  color: var(--bgx-color-text);
+}
+
+.button.footer .label {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 224px;
+  padding-left: 20px;
+  background: var(--bgx-color-white);
+}
+
+.button.footer .arrow {
+  background: var(--bgx-color-white);
+}
+
 .arrow {
   display: grid;
   place-items: center;

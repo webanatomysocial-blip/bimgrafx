@@ -84,8 +84,12 @@ export function SiteMenu({ columns, mobileItems, contact, socialLinks }: SiteMen
         onClick={() => setOpen((value) => !value)}
       >
         <span>Menu</span>
-        {/* Original menu icon from the reference sprite. The open-state icon was not verified, so it stays the same. */}
-        <Image src="/assets/icons/menu-toggle.svg" alt="" width={24} height={24} unoptimized className={styles.icon} />
+        {/* Reference artwork (sprite symbol 465907804): a 16.5px square outline with a centred plus. The square stays fixed;
+            the plus turns into a cross when the menu is open. Inline, so the two parts can move separately. */}
+        <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3.75" y="3.75" width="16.5" height="16.5" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1" />
+          <path className={styles.plus} d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
       </button>
 
       <div id={panelId} className={joinClasses(styles.panel, open && styles.panelOpen)} data-lenis-prevent>

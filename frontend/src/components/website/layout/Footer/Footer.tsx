@@ -9,17 +9,17 @@ import { Container } from "@/components/website/shared/Container/Container";
 import { footerBrands } from "@/content/website/brands";
 import { footerBuildingTypes, footerServiceLinks, siteNavigation } from "@/content/website/navigation";
 import { footerCopy } from "@/content/website/section-copy";
-import { socialIconFor, usableSocialLinks } from "@/content/website/social-icons";
+import { followListFor } from "@/content/website/social-icons";
 import type { NavItem } from "@/content/website/types";
 import { BackToTop } from "./BackToTop";
 import styles from "./Footer.module.css";
 
-// Server component, four bands top to bottom: dark CTA, dark navigation, light brand strip, dark bottom bar.
-// The architectural grid sits on the two dark bands only (never on the light strip). The office section is rendered by the layout above the footer.
-// Not built, as approved: the newsletter form and the "Designed by" credit.
+// Server component. Bands top to bottom, as on the reference: dark CTA, dark navigation, light brand strip, dark bottom band
+// (services row, then the legal row). The architectural grid sits on the three dark bands only. The office section is rendered
+// by the layout above the footer. Not built, as approved: the newsletter form (its space is kept) and the "Designed by" credit.
 export async function Footer() {
   const [year, settings] = await Promise.all([currentYear(), getSiteSettings()]);
-  const social = usableSocialLinks(settings?.socialLinks ?? []);
+  const follow = followListFor(settings?.socialLinks ?? []);
 
   const renderNavItem = (item: NavItem) =>
     item.href ? (
@@ -27,25 +27,27 @@ export async function Footer() {
         {item.label}
       </AnimatedLink>
     ) : (
-      <span className={styles.unlinked}>{item.label}</span>
+      <span className={styles.text}>{item.label}</span>
     );
 
   return (
     <footer className={styles.footer}>
       <section className={styles.cta} aria-labelledby="footer-cta-heading">
-        <ArchitecturalGrid variant="dark" />
-        <Container className={styles.ctaInner}>
+        <ArchitecturalGrid variant="dark" columns="footer" className={styles.ctaLines} />
+        <div className={styles.ctaInner}>
           <h2 id="footer-cta-heading" className={joinClasses("type-h2", styles.headline)}>
             {footerCopy.headline}
           </h2>
-          <Button href={footerCopy.ctaHref}>{footerCopy.ctaLabel}</Button>
-        </Container>
+          <Button href={footerCopy.ctaHref} tone="footer" className={styles.ctaButton}>
+            {footerCopy.ctaLabel}
+          </Button>
+        </div>
       </section>
 
       <div className={styles.navigation}>
-        <ArchitecturalGrid variant="dark" />
-        <Container className={styles.navInner}>
-          <div className={styles.columns}>
+        <ArchitecturalGrid variant="dark" columns="footer" />
+        <div className={styles.frame}>
+          <div className={styles.grid}>
             <nav aria-label="Footer" className={styles.column}>
               <p className={styles.label}>Explore</p>
               <ul className={styles.list}>
@@ -66,39 +68,28 @@ export async function Footer() {
               </ul>
             </div>
 
-            {social.length > 0 ? (
-              <div className={styles.column}>
-                <p className={styles.label}>Follow</p>
-                <ul className={styles.social}>
-                  {social.map((link) => {
-                    const icon = socialIconFor(link);
-                    return (
-                      <li key={link.url}>
-                        <a href={link.url} target="_blank" rel="noopener noreferrer" className={styles.link} aria-label={link.label}>
-                          {icon ? (
-                            <Image src={icon} alt="" width={16} height={16} unoptimized className={styles.socialIcon} />
-                          ) : (
-                            link.label
-                          )}
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ) : null}
+            <div className={styles.column}>
+              <p className={styles.label}>Follow</p>
+              <ul className={styles.list}>
+                {follow.map((item) => (
+                  <li key={item.label}>
+                    {item.url ? (
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                        {item.label}
+                      </a>
+                    ) : (
+                      <span className={styles.text}>{item.label}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             <div className={styles.column}>
               <BackToTop />
             </div>
           </div>
-
-          <ul className={styles.services}>
-            {footerServiceLinks.map((item) => (
-              <li key={item.label}>{renderNavItem(item)}</li>
-            ))}
-          </ul>
-        </Container>
+        </div>
       </div>
 
       <div className={styles.brands}>
@@ -120,16 +111,22 @@ export async function Footer() {
       </div>
 
       <div className={styles.bottom}>
-        <Container className={styles.bottomInner}>
-          <p className={styles.copyright}>
-            © {year} {footerCopy.copyrightHolder}
-          </p>
-          {/* Legal pages do not exist yet, so the labels are text, not links. */}
-          <p className={styles.legal}>
+        <ArchitecturalGrid variant="dark" columns="footer" />
+        <div className={styles.frame}>
+          <ul className={styles.services}>
+            {footerServiceLinks.map((item) => (
+              <li key={item.label}>{renderNavItem(item)}</li>
+            ))}
+          </ul>
+          {/* Legal pages do not exist yet, so the labels are text, not links. The fourth cell is empty (no "Designed by" credit). */}
+          <div className={styles.legal}>
+            <p className={styles.copyright}>
+              © {year} {footerCopy.copyrightHolder}
+            </p>
             <span>Privacy Policy</span>
             <span>Terms of use</span>
-          </p>
-        </Container>
+          </div>
+        </div>
       </div>
     </footer>
   );
