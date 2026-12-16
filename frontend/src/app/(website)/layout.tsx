@@ -6,6 +6,7 @@ import { OfficeLocations } from "@/components/website/shared/OfficeLocations/Off
 import { SkipLink } from "@/components/website/layout/SkipLink/SkipLink";
 import { SiteStructuredData } from "@/components/website/shared/SiteStructuredData/SiteStructuredData";
 import { SmoothScroll } from "@/components/animations/SmoothScroll/SmoothScroll";
+import { PageTransitionProvider } from "@/components/website/transitions/PageTransitionProvider";
 import "@/styles/website/website.css";
 
 // Public typography. The admin loads its own fonts in src/app/(admin)/layout.tsx and admin/layout.tsx.
@@ -35,13 +36,15 @@ export default function WebsiteLayout({ children }: Readonly<{ children: React.R
         <SiteStructuredData />
         <div className="website-root">
           <SmoothScroll>
-            <SkipLink />
-            <Header />
-            <main id="main" className="website-main">
-              {children}
-            </main>
-            <OfficeLocations />
-            <Footer />
+            <PageTransitionProvider>
+              <SkipLink />
+              <Header />
+              <main id="main" tabIndex={-1} className="website-main">
+                {children}
+              </main>
+              <OfficeLocations />
+              <Footer />
+            </PageTransitionProvider>
           </SmoothScroll>
         </div>
       </body>

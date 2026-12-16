@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { joinClasses } from "@/lib/join-classes";
+import { isUnbuiltRoute } from "@/lib/website/routes";
 import styles from "./Button.module.css";
 
 // The one button style in the reference: a light block with the label and a square arrow.
@@ -31,6 +32,14 @@ export function Button({ href, arrow = true, tone = "default", onClick, classNam
     </>
   );
 
+  // A planned page has no route yet. It keeps its look, but it is not clickable, so it cannot lead to a 404.
+  if (href && isUnbuiltRoute(href)) {
+    return (
+      <span className={classes} aria-disabled="true">
+        {content}
+      </span>
+    );
+  }
   if (href) {
     return (
       <Link href={href} prefetch={false} className={classes}>

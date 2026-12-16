@@ -1,0 +1,42 @@
+/* Near-black curtain with faint architectural lines every 25% of the width (dark background: light lines). */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--bgx-z-transition);
+  background-color: var(--bgx-color-surface-dark);
+  background-image: linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  background-size: 25% 100%;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Covers upward from the bottom edge. */
+.curtain[data-phase="covering"] {
+  visibility: visible;
+  pointer-events: auto;
+  transform: scaleY(1);
+  transition: transform var(--bgx-transition-cover) var(--bgx-ease-in-out);
+}
+
+/* Lifts upward: the bottom edge travels to the top. Starts from full cover, so there is no jump. */
+.curtain[data-phase="revealing"] {
+  visibility: visible;
+  pointer-events: auto;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--bgx-transition-reveal) var(--bgx-ease-standard);
+}
+
+/* Focus moves to the page content after a transition, so keyboard users start there. */
+:global(#main):focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain[data-phase="covering"],
+  .curtain[data-phase="revealing"] {
+    transition: none;
+  }
+}

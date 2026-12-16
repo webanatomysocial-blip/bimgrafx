@@ -53,6 +53,8 @@ The homepage identity lives in `frontend/src/app/(website)/seo.ts`. Route files 
 
 Only approved routes are listed. Careers and individual service pages are not listed because no route exists for them yet.
 
+The same manifest also gates navigation. `frontend/src/lib/website/routes.ts` reads `public-pages.json` and treats a route as live only when its status is `active`. Menu and footer links to a route that is not active render as plain text, so no navigation item leads to a 404. Route details are in [PUBLIC-ROUTES.md](PUBLIC-ROUTES.md).
+
 ## 3. API
 
 Admin endpoints require a signed-in user with `seo:manage` (admin role only; editors do not have it). They use the existing auth, CSRF, origin check and admin rate limit.

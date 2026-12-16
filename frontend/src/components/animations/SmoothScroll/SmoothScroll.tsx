@@ -45,10 +45,15 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     };
     window.addEventListener("bgx:intro-start", stop);
     window.addEventListener("bgx:intro-end", start);
+    // The page curtain pauses scrolling while it covers the page, like the intro does.
+    window.addEventListener("bgx:transition-start", stop);
+    window.addEventListener("bgx:transition-end", start);
     window.addEventListener("bgx:scroll-top", toTop);
     return () => {
       window.removeEventListener("bgx:intro-start", stop);
       window.removeEventListener("bgx:intro-end", start);
+      window.removeEventListener("bgx:transition-start", stop);
+      window.removeEventListener("bgx:transition-end", start);
       window.removeEventListener("bgx:scroll-top", toTop);
     };
   }, []);

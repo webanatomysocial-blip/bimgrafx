@@ -160,6 +160,7 @@ If the client later wants to edit them without a deploy, the change is to move o
 | Latest articles | Stagger on cards. Hover: image scale, CSS transition. | Visible, no scale |
 | Process, Team, Offices | Fade or clip on images | Visible |
 | Footer | None | Same |
+| Internal page navigation | Curtain: cover 350 ms, reveal 450 ms (proposed, not in the reference, see PUBLIC-MOTION-SPEC §3a) | No curtain; route change still happens in-app |
 
 Rules: animate transform and opacity only, use `Reveal`, do not add timelines unless a sequence needs them, and keep mobile motion to the basic fade. Whether the reference uses more motion on mobile is not known yet. Confirm from the 390px capture.
 

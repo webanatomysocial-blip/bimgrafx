@@ -1,5 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 import { execFileSync } from "node:child_process";
+import fs from "node:fs";
 import { randomBytes } from "node:crypto";
 import os from "node:os";
 import path from "node:path";
@@ -10,6 +11,9 @@ const root = path.resolve(__dirname, "..");
 const backendDir = path.join(root, "backend");
 const frontendDir = path.join(root, "frontend");
 const TEST_DB = "bimgrafx_test";
+// Temporary public route for the transition tests. Kept out of git (frontend/.gitignore) and removed after the run.
+const TRANSITION_PROBE = path.join(frontendDir, "src/app/(website)/e2e-transition-probe/page.tsx");
+const TRANSITION_PROBE_SOURCE = `export default function TransitionProbe() {\n  return <h1>Transition probe</h1>;\n}\n`;
 assertTestDatabase(TEST_DB, "Playwright E2E suite");
 // Every child process (seed, migrate, API server) inherits this and applies the same guard.
 process.env.BGX_TEST_RUN = "1";
@@ -31,6 +35,9 @@ process.env.TEST_DB_NAME = TEST_DB;
 // Workers load this file too; the flag they inherit stops them from resetting the database mid-run.
 if (!process.env.BGX_E2E_SEEDED) {
   execFileSync(process.execPath, ["--import", "tsx", "tests/e2e/seed.ts"], { cwd: backendDir, env: process.env, stdio: "inherit" });
+  // A second public route, so the page transition has a destination. Removed again by support/teardown.ts.
+  fs.mkdirSync(path.dirname(TRANSITION_PROBE), { recursive: true });
+  fs.writeFileSync(TRANSITION_PROBE, TRANSITION_PROBE_SOURCE);
   process.env.BGX_E2E_SEEDED = "1";
 }
 

@@ -44,11 +44,25 @@ One GSAP timeline, one set of values, in `introTiming`. The source is the file i
 
 ## 3. Menu panel (`SiteMenu`)
 
-- Opens and closes with an opacity and transform transition over `--bgx-duration-base` (400 ms, provisional) and `--bgx-ease-standard`.
-- Reduced motion disables the transition.
-- The toggle icon does not animate. The reference open state was not verified.
+- The panel sits 54 px below the header (`top: calc(100% - 2px)`). It shows and hides with a visibility transition only.
+- The link list (`.roll`) slides in from `translateX(240px)` to 0 over `--bgx-roll-duration` (600 ms, provisional) on open, and back on close. The panel has `overflow-x: hidden`, so the slide does not cause horizontal scroll.
+- Reduced motion disables the roll.
+- The toggle icon does not animate. The reference open state was not verified in detail, so the 600 ms duration is provisional.
 
-Unverified: the reference open and close timing, and whether it uses height, clip-path, scale or opacity. Headless recordings could not measure this reliably.
+## 3a. Page transition (proposed, not in the reference)
+
+The reference has no page transition. A Framer probe clicked "Who we are" at 1440 px. The URL changed in about 29 ms, and no overlay or curtain appeared in the sampled frames. The curtain below is a proposal for the client to approve or drop. It is labelled as such in the code.
+
+- Component: `components/website/transitions/PageTransitionProvider.tsx` and `PageTransition.module.css`. It is mounted in the website layout, inside `SmoothScroll`.
+- Trigger: a same-origin left click on an `<a>` with no modifier key, no `target` other than `_self`, no `download`, and no `data-no-transition`. Everything else keeps the browser's own behaviour.
+- Sequence: the curtain covers the page (`transitionTiming.cover` = 350 ms, ease-in-out, scaleY 0 to 1 from the bottom). The router pushes the new URL. The curtain lifts from the top (`transitionTiming.reveal` = 450 ms, ease-standard). Focus moves to `#main`.
+- Lenis stops while the curtain is shown (`bgx:transition-start` / `bgx:transition-end` events) and starts again after it lifts.
+- Rapid clicks: a second click while the curtain is busy does nothing.
+- Safety timer: if the route change never reports back, the curtain is cleared after `transitionTiming.recovery` = 8000 ms.
+- Reduced motion: no curtain. The click still navigates inside the app with `router.push`, so there is no full page reload.
+- Z-index: `--bgx-z-transition` (90), above the header (50), menu (60) and intro (80). The intro runs once on first load and does not replay on client navigation, so the two never overlap in practice.
+
+Tests: `e2e/tests/transitions.spec.ts`.
 
 ## 4. Footer
 
@@ -74,7 +88,8 @@ Unverified: the reference open and close timing, and whether it uses height, cli
 | Client row y about 811 to 860; CTA 808 to 860 (1440 px) | Confirmed (reference) |
 | Intro timing and easing | Provisional |
 | Grid line colours | Provisional |
-| Menu open and close duration | Provisional |
+| Menu roll duration (600 ms) | Provisional |
+| Page transition timings 350 / 450 / 8000 ms | Proposed, not in reference |
 | Footer divider colour `rgb(255 255 255 / 0.16)` | Provisional |
 | Brand strip background `#eeeeee` | Verified (sampled from the reference footer; was `#efefef`) |
 

@@ -145,6 +145,7 @@ Roles added from the census: `.type-h4` (24px / 1.2 / 500, process titles) and `
 | `--bgx-duration-slow` | 900ms | **Placeholder** (used by the CSS fade-in) |
 | `--bgx-ease-standard` | `cubic-bezier(0.22, 1, 0.36, 1)` | **Placeholder** |
 | `--bgx-ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | **Placeholder** |
+| `--bgx-roll-duration` | 600ms | Provisional. Menu link roll (SiteMenu) |
 
 The reference's transition durations and easing were not measured. These are starting points. Replace them after measuring the reference's motion.
 
@@ -375,4 +376,5 @@ Docs: `docs/REFERENCE-CAPTURE.md` (new), `docs/PUBLIC-DESIGN-SYSTEM.md`, `docs/P
 | `--bgx-grid-line-dark` | `rgb(255 255 255 / 0.06)` | Provisional |
 | `--bgx-grid-line-width` | 1px | Confirmed (reference dividers) |
 | `--bgx-z-intro` | 80 | Layer for the homepage intro |
+| `--bgx-z-transition` | 90 | Page curtain (proposed, see PUBLIC-MOTION-SPEC §3a) |
 | `--bgx-intro-ease` | `power2.inOut` | Provisional (timeline values in the motion spec) |

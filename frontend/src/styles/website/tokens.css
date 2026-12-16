@@ -109,7 +109,7 @@
   --bgx-duration-fast: 200ms;
   --bgx-duration-base: 400ms;
   --bgx-duration-slow: 900ms;
-  /* Menu roll in and out (measured on the reference: about 600ms). */
+  /* Menu roll in and out. Provisional: not measured precisely on the reference. */
   --bgx-roll-duration: 600ms;
   --bgx-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --bgx-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -120,6 +120,7 @@
   --bgx-z-menu: 60;
   --bgx-z-skip-link: 70;
   --bgx-z-intro: 80;
+  --bgx-z-transition: 90; /* page curtain: above the intro and the menu */
 
   /* Architectural grid. Four columns: the lines sit at 0, 25, 50, 75 and 100% of the content width.
      Provisional colours (placeholder): the reference line colour was not sampled. Never used over images or video. */

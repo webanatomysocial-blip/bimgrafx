@@ -46,7 +46,7 @@ Open and close behaviour:
 - The reference's button shows a plus sign in a square when closed and a cross in a square when open.
 - Opening with a real click was confirmed. Closing by a second click on the button is intercepted by an overlay element in the reference, so it was not re-checked.
 - A synthetic Escape event did **not** close the reference panel. A real key press was not tested. A synthetic press outside it did close it.
-- **Transition timing was not measured reliably** in this environment (synthetic events did not reproduce the open animation). The implementation uses 400ms for opacity and transform, labelled as a placeholder. Verify in a real browser before launch.
+- **Transition timing was not measured reliably** in this environment (synthetic events did not reproduce the open animation). The implementation uses a 600ms link roll (`--bgx-roll-duration`), labelled as provisional. Verify in a real browser before launch.
 
 ### Menu items
 
@@ -217,3 +217,16 @@ Provisional or unverified (not changed):
 
 Checks run in this round: typecheck, lint, production build, `npm run test:e2e` (37 passed, 1 skipped, same as before), axe-core on the public page with the menu closed and open (0 violations), keyboard (Enter opens menu, Escape closes it and returns focus to the toggle, CTA focus outline visible), back to top (scroll 1612 to 0), reduced motion (no ticker animation, duplicate set hidden), horizontal overflow 0 at 320, 375, 390, 480, 768, 1024, 1200, 1280, 1366, 1440 and 1920, and no CTA/ticker overlap at 1200 to 1920.
 
+## 12. Round 4: navigation, routes and page transitions
+
+Verified on the reference (Framer probe, 1440 px):
+- Nav links: "Who we are" goes to `./about`, "Portfolio" to `./projects`, "Contact" to `./contact`. The approved paths are `/about`, `/portfolio` and `/contact` (see `docs/PUBLIC-ROUTES.md`).
+- **No page transition.** Clicking "Who we are" changed the URL in about 29 ms. No full-viewport overlay or curtain appeared in the sampled frames. The curtain in the site is a proposal, labelled as such (`docs/PUBLIC-MOTION-SPEC.md` §3a).
+
+Built in this round:
+- Items with no approved route render as plain text. The homepage CTA and the footer CTA render as `aria-disabled` spans until their pages exist. Nothing links to a 404.
+- `aria-current="page"` on the current menu and footer link.
+- Back to top uses the `bgx:scroll-top` event through Lenis, with no reload. Read in the code, not clicked in the browser this round.
+- Social links with an empty URL are not clickable. Read in the code, not clicked in the browser this round.
+
+Not verified this round: Button and link hover against the reference at each width, social icon artwork, and footer link hover states. These keep the round-3 notes above.
