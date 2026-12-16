@@ -258,7 +258,7 @@ export function BlogForm({ blog }: { blog?: BlogDetail }) {
               <SeoFields
                 form={form}
                 slug={slug}
-                urlPrefix="/blog/"
+                urlPrefix="/insights/"
                 fallbackTitle={title}
                 fallbackDescription={excerpt}
               />

@@ -7,7 +7,7 @@ import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid
 import { Button } from "@/components/website/shared/Button/Button";
 import { Container } from "@/components/website/shared/Container/Container";
 import { footerBrands } from "@/content/website/brands";
-import { footerBuildingTypes, footerServiceLinks, siteNavigation } from "@/content/website/navigation";
+import { footerBuildingTypes, footerLegalLinks, footerServiceLinks, siteNavigation } from "@/content/website/navigation";
 import { footerCopy } from "@/content/website/section-copy";
 import { followListFor } from "@/content/website/social-icons";
 import type { NavItem } from "@/content/website/types";
@@ -118,13 +118,20 @@ export async function Footer() {
               <li key={item.label}>{renderNavItem(item)}</li>
             ))}
           </ul>
-          {/* Legal pages do not exist yet, so the labels are text, not links. The fourth cell is empty (no "Designed by" credit). */}
+          {/* Legal pages are planned, so their labels are text until approved. The fourth cell is empty (no "Designed by" credit). */}
           <div className={styles.legal}>
             <p className={styles.copyright}>
               © {year} {footerCopy.copyrightHolder}
             </p>
-            <span>Privacy Policy</span>
-            <span>Terms of use</span>
+            {footerLegalLinks.map((item) =>
+              item.href ? (
+                <AnimatedLink key={item.label} href={item.href} className={styles.legalLink} variant="underline">
+                  {item.label}
+                </AnimatedLink>
+              ) : (
+                <span key={item.label}>{item.label}</span>
+              ),
+            )}
           </div>
         </div>
       </div>

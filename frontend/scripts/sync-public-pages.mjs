@@ -16,12 +16,24 @@ export const MANIFEST_FILE = join(FRONTEND_ROOT, "src/generated/public-pages.jso
 
 // Pages that are designed but not built yet. They stay "planned" until a page.tsx exists at the same path.
 // Keys and paths are stable: saved SEO overrides are stored by key.
+// Canonical route structure (adopted). Keys are stored in the database: never rename a key when a path changes.
+// Old paths: what-we-offer -> services, portfolio -> projects, blog -> insights, inner-events-page -> events.
 export const PLANNED_PAGES = [
   { key: "about", name: "About us", path: "/about" },
-  { key: "services", name: "Services", path: "/what-we-offer" },
-  { key: "portfolio", name: "Portfolio", path: "/portfolio" },
-  { key: "blog", name: "Blog", path: "/blog" },
+  { key: "services", name: "Services", path: "/services" },
+  { key: "services-cad", name: "CAD", path: "/services/cad" },
+  { key: "services-design-bim", name: "Design BIM", path: "/services/design-bim" },
+  { key: "services-construction-bim", name: "Construction BIM", path: "/services/construction-bim" },
+  { key: "services-as-built", name: "As-built", path: "/services/as-built" },
+  { key: "project-delivery", name: "Project Delivery", path: "/project-delivery" },
+  { key: "portfolio", name: "Projects", path: "/projects" },
+  { key: "blog", name: "Insights", path: "/insights" },
+  { key: "careers", name: "Careers", path: "/careers" },
+  { key: "events", name: "Events", path: "/events" },
+  { key: "timeline", name: "Timeline", path: "/timeline" },
   { key: "contact", name: "Contact us", path: "/contact" },
+  { key: "privacy-policy", name: "Privacy Policy", path: "/privacy-policy" },
+  { key: "terms-of-use", name: "Terms of use", path: "/terms-of-use" },
 ];
 
 // Folders that never become public routes. Their page.tsx files are reported, not registered.

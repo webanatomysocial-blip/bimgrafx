@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T04:42:37.311Z",
+  "generatedAt": "2026-12-16T05:20:03.195Z",
   "pages": [
     {
       "key": "home",
@@ -41,13 +41,65 @@
       }
     },
     {
-      "key": "blog",
-      "name": "Blog",
-      "path": "/blog",
+      "key": "careers",
+      "name": "Careers",
+      "path": "/careers",
       "status": "planned",
       "seoIntegrated": false,
       "defaults": {
-        "title": "Blog",
+        "title": "Careers",
+        "description": null,
+        "indexable": true,
+        "follow": true
+      }
+    },
+    {
+      "key": "events",
+      "name": "Events",
+      "path": "/events",
+      "status": "planned",
+      "seoIntegrated": false,
+      "defaults": {
+        "title": "Events",
+        "description": null,
+        "indexable": true,
+        "follow": true
+      }
+    },
+    {
+      "key": "blog",
+      "name": "Insights",
+      "path": "/insights",
+      "status": "planned",
+      "seoIntegrated": false,
+      "defaults": {
+        "title": "Insights",
+        "description": null,
+        "indexable": true,
+        "follow": true
+      }
+    },
+    {
+      "key": "privacy-policy",
+      "name": "Privacy Policy",
+      "path": "/privacy-policy",
+      "status": "planned",
+      "seoIntegrated": false,
+      "defaults": {
+        "title": "Privacy Policy",
+        "description": null,
+        "indexable": true,
+        "follow": true
+      }
+    },
+    {
+      "key": "project-delivery",
+      "name": "Project Delivery",
+      "path": "/project-delivery",
+      "status": "planned",
+      "seoIntegrated": false,
+      "defaults": {
+        "title": "Project Delivery",
         "description": null,
         "indexable": true,
         "follow": true
@@ -55,12 +107,12 @@
     },
     {
       "key": "portfolio",
-      "name": "Portfolio",
-      "path": "/portfolio",
+      "name": "Projects",
+      "path": "/projects",
       "status": "planned",
       "seoIntegrated": false,
       "defaults": {
-        "title": "Portfolio",
+        "title": "Projects",
         "description": null,
         "indexable": true,
         "follow": true
@@ -69,11 +121,89 @@
     {
       "key": "services",
       "name": "Services",
-      "path": "/what-we-offer",
+      "path": "/services",
       "status": "planned",
       "seoIntegrated": false,
       "defaults": {
         "title": "Services",
+        "description": null,
+        "indexable": true,
+        "follow": true
+      }
+    },
+    {
+      "key": "services-as-built",
+      "name": "As-built",
+      "path": "/services/as-built",
+      "status": "planned",
+      "seoIntegrated": false,
+      "defaults": {
+        "title": "As-built",
+        "description": null,
+        "indexable": true,
+        "follow": true
+      }
+    },
+    {
+      "key": "services-cad",
+      "name": "CAD",
+      "path": "/services/cad",
+      "status": "planned",
+      "seoIntegrated": false,
+      "defaults": {
+        "title": "CAD",
+        "description": null,
+        "indexable": true,
+        "follow": true
+      }
+    },
+    {
+      "key": "services-construction-bim",
+      "name": "Construction BIM",
+      "path": "/services/construction-bim",
+      "status": "planned",
+      "seoIntegrated": false,
+      "defaults": {
+        "title": "Construction BIM",
+        "description": null,
+        "indexable": true,
+        "follow": true
+      }
+    },
+    {
+      "key": "services-design-bim",
+      "name": "Design BIM",
+      "path": "/services/design-bim",
+      "status": "planned",
+      "seoIntegrated": false,
+      "defaults": {
+        "title": "Design BIM",
+        "description": null,
+        "indexable": true,
+        "follow": true
+      }
+    },
+    {
+      "key": "terms-of-use",
+      "name": "Terms of use",
+      "path": "/terms-of-use",
+      "status": "planned",
+      "seoIntegrated": false,
+      "defaults": {
+        "title": "Terms of use",
+        "description": null,
+        "indexable": true,
+        "follow": true
+      }
+    },
+    {
+      "key": "timeline",
+      "name": "Timeline",
+      "path": "/timeline",
+      "status": "planned",
+      "seoIntegrated": false,
+      "defaults": {
+        "title": "Timeline",
         "description": null,
         "indexable": true,
         "follow": true

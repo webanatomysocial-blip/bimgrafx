@@ -55,6 +55,16 @@ Only approved routes are listed. Careers and individual service pages are not li
 
 The same manifest also gates navigation. `frontend/src/lib/website/routes.ts` reads `public-pages.json` and treats a route as live only when its status is `active`. Menu and footer links to a route that is not active render as plain text, so no navigation item leads to a 404. Route details are in [PUBLIC-ROUTES.md](PUBLIC-ROUTES.md).
 
+## Outage behaviour
+
+Metadata, site settings and the sitemap read the API during the build. If the API cannot be reached:
+
+- `next build` stops with the message `CMS API unreachable during the production build`. A build never stores fallback title, description, robots or settings as static pages. The helper is `frontend/src/lib/cms/fallback.ts`.
+- At request time, a page that falls back renders live (`connection()`), so the fallback is not stored as the static page.
+- Failed reads are not cached: `fetchPublic` throws, and Next never caches a thrown result.
+
+Verified in round 6: with the API down, the build fails with that message. With the API up, `/`, `/about` and `/contact` prerender as static (○) with their own metadata, and no `ECONNREFUSED` line appears in the build output.
+
 ## 3. API
 
 Admin endpoints require a signed-in user with `seo:manage` (admin role only; editors do not have it). They use the existing auth, CSRF, origin check and admin rate limit.

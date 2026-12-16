@@ -382,7 +382,7 @@ export function ProjectForm({ project }: { project?: ProjectDetail }) {
               <CardTitle className="text-base">Search & social</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col gap-6">
-              <SeoFields form={form} slug={slug} urlPrefix="/portfolio/" fallbackTitle={title} fallbackDescription={excerpt} />
+              <SeoFields form={form} slug={slug} urlPrefix="/projects/" fallbackTitle={title} fallbackDescription={excerpt} />
               <div className="flex flex-col gap-2">
                 <span className="text-sm font-medium">Social share image</span>
                 <ImageSlot image={social} onChoose={() => setPicker("social")} onRemove={() => { form.setValue("socialImageId", null, { shouldDirty: true }); setSocial(null); }} />

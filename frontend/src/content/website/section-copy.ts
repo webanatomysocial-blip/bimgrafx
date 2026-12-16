@@ -44,7 +44,7 @@ export const servicesCopy: SectionCopy = {
   description:
     "From design to construction and beyond, BimgrafX delivers integrated BIM, digital engineering, and technology-driven solutions across the entire building lifecycle.",
   ctaLabel: "View all services",
-  ctaHref: "/what-we-offer",
+  ctaHref: "/services",
 };
 
 export const processCopy: SectionCopy = {
@@ -86,7 +86,7 @@ export const blogCopy: SectionCopy = {
   description:
     "Expert perspectives on BIM, digital construction, and how we deliver smarter, more efficient project outcomes.",
   ctaLabel: "All articles",
-  ctaHref: "/blog",
+  ctaHref: "/insights",
 };
 
 export const officesCopy: SectionCopy = {

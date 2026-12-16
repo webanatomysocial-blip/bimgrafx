@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { renderLiveOrFailBuild } from "@/lib/cms/fallback";
 import { getSeoPage } from "@/lib/cms/cached";
 import type { ImageRef, SeoPublicPage } from "@/lib/api/types";
 import { getSiteSettings } from "@/lib/website/site-settings";
@@ -44,6 +45,8 @@ export async function getPageMetadata(pageKey: string): Promise<Metadata> {
   };
 
   if (read.status !== "ok") {
+    // A fallback must not be prerendered: an outage at build time would otherwise be stored as the page's metadata.
+    if (read.status === "unavailable") await renderLiveOrFailBuild(`SEO for "${pageKey}"`);
     const indexable = read.status === "unavailable" && indexingOn;
     return {
       title: { absolute: FALLBACK_TITLE },

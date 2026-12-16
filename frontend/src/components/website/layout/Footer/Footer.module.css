@@ -92,6 +92,11 @@
   color: var(--bgx-color-text-inverse);
 }
 
+/* Legal links keep the grey of the legal row (reference), and underline on hover. */
+.legalLink {
+  color: var(--bgx-color-text-on-dark-soft);
+}
+
 /* Social text links: underline on hover and focus, as the footer nav (reference). Inferred from the nav measurement. */
 .list a.link {
   text-decoration-line: none;

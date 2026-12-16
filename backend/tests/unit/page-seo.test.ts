@@ -30,13 +30,14 @@ describe("static page registry", () => {
     for (const page of pages) assert.match(page.path, /^\/[a-z0-9/-]*$/, page.key);
   });
 
-  it("reads the generated manifest, where only the homepage is active and integrated", () => {
+  it("reads the generated manifest: home and the About and Contact shells are active, the rest planned", () => {
     assert.deepEqual(
-      getStaticPages().filter((p) => p.status === "active").map((p) => p.key),
-      ["home"],
+      getStaticPages().filter((p) => p.status === "active").map((p) => p.key).sort(),
+      ["about", "contact", "home"],
     );
     assert.equal(home.seoIntegrated, true);
-    assert.equal(findStaticPage("about")?.status, "planned");
+    assert.equal(findStaticPage("services")?.status, "planned");
+    assert.equal(findStaticPage("services")?.path, "/services");
   });
 
   it("rejects a manifest that is missing, invalid or has duplicates", () => {
@@ -61,15 +62,17 @@ describe("static page registry", () => {
       const file = join(dir, "m.json");
       const page = (key: string, path: string) => ({ key, name: key, path, status: "active", seoIntegrated: true, defaults: { title: key, description: null, indexable: true, follow: true } });
       writeFileSync(file, JSON.stringify({ generatedAt: "x", pages: [page("home", "/"), page("news", "/news")] }));
+      const realKeys = getStaticPages().map((p) => p.key);
       const summary = reloadStaticPages(file);
       assert.deepEqual(summary.added, ["news"]);
-      assert.deepEqual([...summary.removed].sort(), ["about", "blog", "contact", "portfolio", "services"]);
+      // Every other real key is removed: the sample file keeps only home.
+      assert.deepEqual([...summary.removed].sort(), realKeys.filter((key) => key !== "home").sort());
       assert.equal(summary.active, 2);
     } finally {
       reloadStaticPages(PUBLIC_PAGES_MANIFEST);
       rmSync(dir, { recursive: true, force: true });
     }
-    assert.equal(findStaticPage("about")?.status, "planned");
+    assert.equal(findStaticPage("services")?.status, "planned");
   });
 });
 

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { renderLiveOrFailBuild } from "@/lib/cms/fallback";
 import { getSeoPages } from "@/lib/cms/cached";
 import { getSiteOrigin, isIndexingEnabled } from "@/lib/seo/config";
 import { UNDER_DEVELOPMENT_PATHS } from "@/lib/website/routes";
@@ -15,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch (error) {
     // Serve an empty sitemap rather than a broken one. The error type is logged, not its message.
     console.error("Sitemap SEO read failed:", error instanceof Error ? error.name : "unknown");
+    await renderLiveOrFailBuild("sitemap"); // an empty sitemap must not become the built sitemap.xml
     return [];
   }
   return (envelope?.data ?? [])

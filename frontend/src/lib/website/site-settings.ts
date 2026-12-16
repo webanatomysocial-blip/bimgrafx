@@ -1,4 +1,5 @@
 import type { SettingsValues } from "@/lib/api/types";
+import { renderLiveOrFailBuild } from "@/lib/cms/fallback";
 import { getSettings } from "@/lib/cms/cached";
 
 /**
@@ -11,6 +12,7 @@ export async function getSiteSettings(): Promise<SettingsValues | null> {
     const envelope = await getSettings();
     return envelope?.data ?? null;
   } catch {
+    await renderLiveOrFailBuild("site settings");
     return null;
   }
 }
