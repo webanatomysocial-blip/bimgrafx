@@ -9,6 +9,7 @@ import path from "node:path";
 import bcrypt from "bcryptjs";
 import mysql from "mysql2/promise";
 import { assertConnectedDatabase, assertTestDatabase } from "../../src/config/db-safety";
+import { seedBlogFixtures } from "./content-fixtures";
 
 const TEST_DB = process.env.TEST_DB_NAME ?? "bimgrafx_test";
 assertTestDatabase(TEST_DB, "E2E seed");
@@ -56,6 +57,23 @@ async function main() {
   // Apply migrations through the same runner the app uses.
   const { execFileSync } = await import("node:child_process");
   execFileSync(process.execPath, ["--import", "tsx", "src/scripts/migrate.ts"], { cwd: backendRoot, env: process.env, stdio: "pipe" });
+
+  // Synthetic content goes in after the migrations, so it uses the same tables the app uses.
+  const content = await mysql.createConnection({
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT),
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: TEST_DB,
+    charset: "utf8mb4",
+    timezone: "Z",
+    multipleStatements: true,
+  });
+  try {
+    await seedBlogFixtures(content);
+  } finally {
+    await content.end();
+  }
 
   // Only the dedicated E2E temp folder is emptied; real storage is never touched.
   await fs.rm(UPLOAD_DIR, { recursive: true, force: true });

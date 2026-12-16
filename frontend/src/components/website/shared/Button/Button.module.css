@@ -16,8 +16,9 @@
   transition: background-color var(--bgx-duration-base) var(--bgx-ease-standard);
 }
 
-/* :is() raises the specificity above the global .website-root a rule, which would otherwise set the label to inherited white. */
-.button:is(a, button) {
+/* :is() raises the specificity above the global .website-root a rule, which would otherwise set the label to inherited white.
+   The span covers unbuilt destinations, which render as a span with aria-disabled. */
+.button:is(a, button, span) {
   color: var(--bgx-color-secondary-brand);
 }
 

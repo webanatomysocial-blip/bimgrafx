@@ -1,0 +1,73 @@
+/* Reference (1440px): heading 95px Inter 600, "All articles" 16px 600 beside it, four cards 308px wide in 340px columns (16px inside each). */
+.section {
+  position: relative;
+}
+
+.section .gridLines {
+  --grid-line: rgb(0 0 0 / 0.11);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 64px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 64px;
+  letter-spacing: -1.92px;
+  color: var(--bgx-color-text);
+}
+
+.all {
+  font-family: var(--bgx-font-ui);
+  font-size: var(--bgx-text-button);
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 19.2px;
+  letter-spacing: -0.48px;
+  color: var(--bgx-color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cell {
+  padding-inline: 16px;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .title {
+    font-size: 95.011px;
+    line-height: 114px;
+    letter-spacing: -4.75px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

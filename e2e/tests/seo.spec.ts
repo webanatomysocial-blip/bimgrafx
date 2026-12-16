@@ -10,9 +10,10 @@ test("the SEO list shows active and planned pages with their URLs", async ({ pag
   await expect(homeRow).toBeVisible();
   await expect(homeRow).toContainText("Active");
   await expect(homeRow.getByRole("link", { name: /Open Homepage/ })).toHaveAttribute("href", "/");
-  // Insights has no page yet, so it is planned and has no link. About is a shell page, so it is active.
-  await expect(page.getByRole("row", { name: /Insights/ })).toContainText("Planned");
-  await expect(page.getByRole("row", { name: /Insights/ }).getByRole("link", { name: /Open Insights/ })).toHaveCount(0);
+  // Careers has no Framer design yet, so it is planned and has no link. Insights is built (noindex until approved), so it is active.
+  await expect(page.getByRole("row", { name: /Careers/ })).toContainText("Planned");
+  await expect(page.getByRole("row", { name: /Careers/ }).getByRole("link", { name: /Open Careers/ })).toHaveCount(0);
+  await expect(page.getByRole("row", { name: /Insights/ })).toContainText("Active");
   await expect(page.getByRole("row", { name: /About us/ })).toContainText("Active");
   await expect(page.getByRole("row", { name: /About us/ }).getByRole("link", { name: /Open About us/ })).toHaveAttribute("href", "/about");
 });
@@ -25,8 +26,8 @@ test("Sync pages re-reads the manifest and reports the result", async ({ page })
 });
 
 test("a planned page has an editor but says it is not public yet", async ({ page }) => {
-  await page.goto("/admin/seo/blog");
-  await expect(page.getByRole("heading", { name: "SEO: Insights" })).toBeVisible();
+  await page.goto("/admin/seo/careers");
+  await expect(page.getByRole("heading", { name: "SEO: Careers" })).toBeVisible();
   await expect(page.getByText(/planned/i).first()).toBeVisible();
 });
 

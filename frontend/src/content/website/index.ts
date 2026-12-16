@@ -10,3 +10,4 @@ export * from "./services";
 export * from "./offices";
 export * from "./contact";
 export * from "./events";
+export * from "./insights";

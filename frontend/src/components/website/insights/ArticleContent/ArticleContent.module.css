@@ -1,0 +1,27 @@
+.section {
+  position: relative;
+  padding-block: 80px 120px;
+  background: var(--bgx-color-white);
+  color: var(--bgx-color-text);
+}
+
+.inner {
+  position: relative;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.body {
+  max-width: 680px;
+}
+
+@media (min-width: 1200px) {
+  .column {
+    width: 50%;
+    margin-left: 25%;
+  }
+}

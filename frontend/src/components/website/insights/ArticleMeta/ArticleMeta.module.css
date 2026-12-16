@@ -1,0 +1,33 @@
+/* Reference: labels at x 392 and values at x 427 (Inter 14px 500), 24px between the rows. Column starts at x 380. */
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding-left: 12px;
+}
+
+.item {
+  display: flex;
+  gap: 35px;
+  align-items: baseline;
+}
+
+.label,
+.value {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+}
+
+.label {
+  min-width: 35px;
+  color: var(--bgx-color-body);
+}
+
+.value {
+  color: var(--bgx-color-text);
+}

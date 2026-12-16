@@ -1,0 +1,77 @@
+/* Measured on the reference at 1440px: 900px band, title 64px Inter 600 on a 64px line box (-3.2px tracking),
+   excerpt 18px Inter 500 on a 23.4px line box, both in the column that starts at x 380 and is 680px wide. */
+.hero {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+  background: var(--bgx-color-surface-dark);
+  color: var(--bgx-color-text-inverse);
+}
+
+.hero[data-has-cover="false"] {
+  min-height: 0;
+}
+
+.image {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.inner {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--bgx-page-padding) 40px;
+}
+
+.copy {
+  width: 100%;
+  margin-top: 0;
+  padding-top: 200px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 40px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 44px;
+  letter-spacing: -1.2px;
+  color: inherit;
+}
+
+.intro {
+  margin: 24px 0 0;
+  max-width: 600px;
+  font-family: var(--bgx-font-ui);
+  font-size: 18px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 23.4px;
+  letter-spacing: -0.54px;
+  color: inherit;
+}
+
+@media (min-width: 1200px) {
+  .hero {
+    height: 100vh;
+    height: 100svh;
+  }
+
+  .inner {
+    padding: 0 var(--bgx-page-padding) 40px;
+  }
+
+  .copy {
+    width: 50%;
+    margin-left: 25%;
+    padding-top: 0;
+  }
+
+  .title {
+    font-size: 64px;
+    line-height: 64px;
+    letter-spacing: -3.2px;
+  }
+}

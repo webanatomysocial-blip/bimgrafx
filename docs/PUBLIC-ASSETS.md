@@ -95,6 +95,14 @@ The event flyer shows the event date, hours, booth and venue as text in the imag
 
 The Follow row uses the existing social icons in `icons/social/`. Business development photos and the map need client confirmation of reuse rights (see Reuse).
 
+## Insights
+
+| Local path | Original URL | Format | Original size | Served size | Usage | Original vs served |
+| --- | --- | --- | --- | --- | --- | --- |
+| `insights/hero.webp` | `https://framerusercontent.com/images/uXBHd12AQPTMzIadvDo16IMSzfI.jpg` | Original JPEG. Served: WebP q78 | 1600 x 900 | 1600 x 900 (39 KB) | Insights listing hero photo. Covers the 1440 x 900 band, centre crop. Preloaded | Optimised (format only, no resize) |
+
+Article covers and article photos come from the blog CMS, not from Framer. The Framer blog and project pages use demo content, so no demo images are downloaded for them.
+
 ## Not downloaded
 
 | Reference asset | Why not |

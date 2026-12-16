@@ -1,0 +1,107 @@
+/* Measured on the reference at 1440px: heading at 120px below the hero, intro bottom-aligned at x 1060, cards 451 x 400
+   in three columns with 4px between them and 16px between rows, starting 80px below the heading. */
+.section {
+  position: relative;
+  padding-bottom: 120px;
+}
+
+.section .gridLines {
+  --grid-line: rgb(0 0 0 / 0.11);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 80px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 64px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 64px;
+  letter-spacing: -1.92px;
+  color: var(--bgx-color-text);
+}
+
+.intro {
+  margin: 0;
+  max-width: 340px;
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 22.4px;
+  letter-spacing: -0.64px;
+  color: var(--bgx-color-body);
+}
+
+.grid,
+.skeleton {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.skeleton {
+  aspect-ratio: 451 / 400;
+  background: var(--bgx-color-placeholder);
+}
+
+.empty {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 22.4px;
+  letter-spacing: -0.64px;
+  color: var(--bgx-color-body);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 4px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .section {
+    padding-bottom: 212px;
+  }
+
+  .heading {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 80px;
+  }
+
+  .title {
+    font-size: 160.961px;
+    line-height: 193.152px;
+    letter-spacing: -8.048px;
+  }
+
+  .intro {
+    max-width: 340px;
+    margin-bottom: 4px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 4px;
+  }
+}
