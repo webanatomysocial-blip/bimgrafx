@@ -829,9 +829,9 @@ describe("static page SEO", () => {
     assert.equal(home.status, "active");
     assert.equal(home.path, "/");
     assert.equal(pages.find((p) => p.pageKey === "about")?.status, "active", "About is a shell page");
-    const services = pages.find((p) => p.pageKey === "services");
-    assert.equal(services?.status, "planned");
-    assert.equal(services?.path, "/services");
+    const careers = pages.find((p) => p.pageKey === "careers");
+    assert.equal(careers?.status, "planned");
+    assert.equal(careers?.path, "/careers");
   });
 
   it("refuses anonymous users and editors", async () => {
@@ -848,7 +848,7 @@ describe("static page SEO", () => {
     const res = await call("POST", "/api/admin/seo/pages/sync", { session: admin });
     assert.equal(res.status, 200, JSON.stringify(res.body));
     const data = res.body!.data as { summary: { active: number; added: string[]; removed: string[] }; pages: { pageKey: string }[] };
-    assert.equal(data.summary.active, 6, "the homepage, About, Contact, Events, Insights and Projects are active");
+    assert.equal(data.summary.active, 7, "the homepage, About, Contact, Events, Insights, Projects and Services are active");
     assert.deepEqual(data.summary.removed, [], "nothing disappeared from the manifest");
     assert.ok(data.pages.some((p) => p.pageKey === "home"), "the list still has the homepage");
   });
@@ -888,13 +888,13 @@ describe("static page SEO", () => {
   });
 
   it("does not serve planned pages publicly, and keeps the shells out of the sitemap", async () => {
-    assert.equal((await call("GET", "/api/seo/pages/services")).status, 404);
+    assert.equal((await call("GET", "/api/seo/pages/careers")).status, 404);
     const list = await call("GET", "/api/seo/pages");
     assert.equal(list.status, 200);
     const rows = list.body!.data as { pageKey: string; sitemapEligible: boolean }[];
-    assert.deepEqual(rows.map((p) => p.pageKey).sort(), ["about", "blog", "contact", "events", "home", "portfolio"]);
+    assert.deepEqual(rows.map((p) => p.pageKey).sort(), ["about", "blog", "contact", "events", "home", "portfolio", "services"]);
     // Pages awaiting approval are noindex, so they are never sitemap-eligible.
-    for (const key of ["about", "blog", "contact", "events", "portfolio"]) {
+    for (const key of ["about", "blog", "contact", "events", "portfolio", "services"]) {
       assert.equal(rows.find((p) => p.pageKey === key)?.sitemapEligible, false, `${key} is not in the sitemap`);
     }
   });

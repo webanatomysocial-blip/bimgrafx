@@ -10,7 +10,7 @@ Navigation labels are separate from paths. The label "What we offer" is shown wh
 |---|---|---|---|
 | `/` | `home` | Built | Homepage |
 | `/about` | `about` | Shell (under development) | "Who we are" in the menu |
-| `/services` | `services` | Planned | "What we offer" in the menu and footer |
+| `/services` | `services` | Built, not approved (noindex) | Overview from the reference. "What we offer" in the menu. The four CMS services show their names. Read More stays text until the service pages are built |
 | `/services/cad` | `services-cad` | Planned | |
 | `/services/design-bim` | `services-design-bim` | Planned | |
 | `/services/construction-bim` | `services-construction-bim` | Planned | |
@@ -64,7 +64,7 @@ A redirect to a page that does not exist yet would turn a 404 into another 404, 
 `/about` is a shell: it shows the page name and an "Under development" label, and nothing else. `/contact` and `/events` are built from the reference but not approved, so they stay noindex and out of the sitemap like the shell. A page here is not final until it is approved.
 
 - Each has a sibling `seo.ts` with `indexable: false`, and its `page.tsx` forces `robots: noindex, nofollow` whatever the CMS says.
-- `UNDER_DEVELOPMENT_PATHS` in `lib/website/routes.ts` lists these pages (`/about`, `/contact`, `/events`, `/insights`, `/projects`). `app/sitemap.ts` leaves those paths out, so a CMS flag cannot add them.
+- `UNDER_DEVELOPMENT_PATHS` in `lib/website/routes.ts` lists these pages (`/about`, `/contact`, `/events`, `/insights`, `/projects`, `/services`). `app/sitemap.ts` leaves those paths out, so a CMS flag cannot add them.
 - Admin SEO shows them as active, so their title and description can be set in advance. The noindex rule holds until the path is removed from the list.
 - To approve a page: build the design, remove its path from `UNDER_DEVELOPMENT_PATHS`, check its `seo.ts` indexable value, and run `npm run seo:check-pages`.
 

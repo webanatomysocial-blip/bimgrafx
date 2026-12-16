@@ -30,14 +30,14 @@ describe("static page registry", () => {
     for (const page of pages) assert.match(page.path, /^\/[a-z0-9/-]*$/, page.key);
   });
 
-  it("reads the generated manifest: home, About, Contact, Events, Insights and Projects are active, the rest planned", () => {
+  it("reads the generated manifest: home, About, Contact, Events, Insights, Projects and Services are active, the rest planned", () => {
     assert.deepEqual(
       getStaticPages().filter((p) => p.status === "active").map((p) => p.key).sort(),
-      ["about", "blog", "contact", "events", "home", "portfolio"],
+      ["about", "blog", "contact", "events", "home", "portfolio", "services"],
     );
     assert.equal(home.seoIntegrated, true);
-    assert.equal(findStaticPage("services")?.status, "planned");
-    assert.equal(findStaticPage("services")?.path, "/services");
+    assert.equal(findStaticPage("careers")?.status, "planned");
+    assert.equal(findStaticPage("careers")?.path, "/careers");
   });
 
   it("rejects a manifest that is missing, invalid or has duplicates", () => {
@@ -72,7 +72,7 @@ describe("static page registry", () => {
       reloadStaticPages(PUBLIC_PAGES_MANIFEST);
       rmSync(dir, { recursive: true, force: true });
     }
-    assert.equal(findStaticPage("services")?.status, "planned");
+    assert.equal(findStaticPage("careers")?.status, "planned");
   });
 });
 

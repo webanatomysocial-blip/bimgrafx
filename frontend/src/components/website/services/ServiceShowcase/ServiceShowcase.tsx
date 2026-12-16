@@ -1,0 +1,90 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
+import { Container } from "@/components/website/shared/Container/Container";
+import { Section } from "@/components/website/shared/Section/Section";
+import { whatWeDo, type ServiceOverviewItem } from "@/content/website";
+import { joinClasses } from "@/lib/join-classes";
+import styles from "./ServiceShowcase.module.css";
+
+// Each service fills a 900px block. The photo on the right stays pinned while the blocks scroll, and changes to the
+// service whose block crosses the middle of the viewport. There is no animation between photos, as in the reference.
+// Services without a page show "Read More" as text: their pages are not built or approved yet.
+export function ServiceShowcase({ items }: { items: readonly ServiceOverviewItem[] }) {
+  const [active, setActive] = useState(0);
+  const blocks = useRef<(HTMLLIElement | null)[]>([]);
+
+  useEffect(() => {
+    const nodes = blocks.current.filter((node): node is HTMLLIElement => node !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.index));
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <Section tone="dark" className={styles.section} label={whatWeDo.title}>
+      <ArchitecturalGrid variant="dark" className={styles.gridLines} />
+      <Container variant="wide" className={styles.inner}>
+        <div className={styles.heading}>
+          <p className={styles.label}>{whatWeDo.label}</p>
+          <h2 className={styles.title}>{whatWeDo.title}</h2>
+          <div className={styles.headingRow}>
+            <p className={styles.intro}>{whatWeDo.intro}</p>
+            <p className={styles.aside}>{whatWeDo.aside}</p>
+          </div>
+        </div>
+        <div className={styles.showcase}>
+          <ol className={styles.list}>
+            {items.map((item, index) => (
+              <li
+                key={item.number}
+                ref={(node) => {
+                  blocks.current[index] = node;
+                }}
+                data-index={index}
+                className={styles.item}
+              >
+                <figure className={styles.inlineFigure}>
+                  <Image src={item.image} alt="" fill sizes="100vw" className={styles.image} />
+                </figure>
+                <div className={styles.copy}>
+                  <p className={styles.number}>{item.number}</p>
+                  <h3 className={styles.itemTitle}>{item.title}</h3>
+                  <p className={styles.summary}>{item.summary}</p>
+                  <ul className={styles.capabilities}>
+                    {item.capabilities.map((capability) => (
+                      <li key={capability}>{capability}</li>
+                    ))}
+                  </ul>
+                  <p className={styles.readMore}>{whatWeDo.readMore}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className={styles.stage} aria-hidden="true">
+            {items.map((item, index) => (
+              <Image
+                key={item.number}
+                src={item.image}
+                alt=""
+                fill
+                sizes="(min-width: 1200px) 679px, 100vw"
+                loading={index === 0 ? "eager" : "lazy"}
+                className={joinClasses(styles.stageImage, index === active && styles.stageImageActive)}
+              />
+            ))}
+          </div>
+        </div>
+      </Container>
+    </Section>
+  );
+}

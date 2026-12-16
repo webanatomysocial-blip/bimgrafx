@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T06:48:43.241Z",
+  "generatedAt": "2026-12-16T07:05:39.816Z",
   "pages": [
     {
       "key": "home",
@@ -80,6 +80,19 @@
       }
     },
     {
+      "key": "services",
+      "name": "Services",
+      "path": "/services",
+      "status": "active",
+      "seoIntegrated": true,
+      "defaults": {
+        "title": "Services",
+        "description": null,
+        "indexable": false,
+        "follow": false
+      }
+    },
+    {
       "key": "careers",
       "name": "Careers",
       "path": "/careers",
@@ -113,19 +126,6 @@
       "seoIntegrated": false,
       "defaults": {
         "title": "Project Delivery",
-        "description": null,
-        "indexable": true,
-        "follow": true
-      }
-    },
-    {
-      "key": "services",
-      "name": "Services",
-      "path": "/services",
-      "status": "planned",
-      "seoIntegrated": false,
-      "defaults": {
-        "title": "Services",
         "description": null,
         "indexable": true,
         "follow": true

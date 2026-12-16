@@ -1,0 +1,239 @@
+/* Measured on the reference at 1440px. Heading Inter 64px 600 (-3.2px) at x 40, label at x 52, intro 18px 500 in #8a8a8a
+   (600px wide), aside 14px at x 1060. Each service block is 900px: number 24px grey, title 40px 500 white, summary 18px
+   #8a8a8a, five capabilities 14px #bfbfbf at x 91 with 24px pitch, then "Read More" 16px 600. Text column 640px at x 40,
+   photo column 679px at x 720, 40px apart. The photo is sticky while the blocks scroll. */
+.section {
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.gridLines {
+  --grid-line: rgb(255 255 255 / 0.11);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.label {
+  margin: 0 0 24px 12px;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 64px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 64px;
+  letter-spacing: -3.2px;
+}
+
+.headingRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 60px;
+}
+
+.intro {
+  max-width: 600px;
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 18px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 23.4px;
+  letter-spacing: -0.54px;
+  color: #8a8a8a;
+}
+
+.aside {
+  width: 340px;
+  flex: none;
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+  color: #8a8a8a;
+}
+
+.showcase {
+  display: grid;
+  grid-template-columns: 640px 679px;
+  column-gap: 40px;
+  align-items: start;
+  margin-top: 45px;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  height: 900px;
+}
+
+.inlineFigure {
+  display: none;
+}
+
+.copy {
+  width: 100%;
+  padding-left: 41px;
+}
+
+.number {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 24px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 28.8px;
+  color: #757575;
+}
+
+.itemTitle {
+  margin: 8px 0 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 40px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 48px;
+  letter-spacing: -1.2px;
+}
+
+.summary {
+  max-width: 599px;
+  margin: 16px 0 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 18px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 23.4px;
+  letter-spacing: -0.54px;
+  color: #8a8a8a;
+}
+
+.capabilities {
+  margin: 40px 0 0;
+  padding-left: 10px;
+  list-style: none;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+  color: #bfbfbf;
+}
+
+.capabilities li + li {
+  margin-top: 4.4px;
+}
+
+.readMore {
+  margin: 24px 0 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 19.2px;
+  letter-spacing: -0.48px;
+  color: #ffffff;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  grid-column: 2;
+  grid-row: 1;
+  height: min(900px, 100svh);
+  overflow: hidden;
+  background: var(--bgx-color-placeholder);
+}
+
+.stageImage {
+  object-fit: cover;
+  object-position: 50% 50%;
+  opacity: 0;
+}
+
+.stageImageActive {
+  opacity: 1;
+}
+
+@media (max-width: 1199px) {
+  .title {
+    font-size: 56px;
+    line-height: 56px;
+    letter-spacing: -2.8px;
+  }
+
+  .headingRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .aside {
+    width: auto;
+  }
+
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 48px;
+  }
+
+  .stage {
+    display: none;
+  }
+
+  .item {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    padding: 48px 0;
+  }
+
+  .inlineFigure {
+    display: block;
+    position: relative;
+    aspect-ratio: 679 / 900;
+    margin: 0 0 32px;
+    background: var(--bgx-color-placeholder);
+    overflow: hidden;
+  }
+
+  .copy {
+    padding-left: 0;
+  }
+
+  .number {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .title {
+    font-size: 44px;
+    line-height: 48px;
+    letter-spacing: -2.2px;
+  }
+
+  .itemTitle {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.96px;
+  }
+}

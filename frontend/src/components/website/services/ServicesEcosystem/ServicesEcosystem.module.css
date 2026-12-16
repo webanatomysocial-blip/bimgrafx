@@ -1,0 +1,128 @@
+/* Measured on the reference at 1440px: label Inter 14px 500 at x 52, heading Inter 64px 600 on a 64px line at x 40 (two lines),
+   four 340px pillars at x 40, 380, 720 and 1060 with no gap, 331px tall. Pillar title Inter 20px 500, summary 12px in warm grey. */
+.section {
+  padding-top: 120px;
+  padding-bottom: 120px;
+  background: var(--bgx-color-white);
+}
+
+.gridLines {
+  --grid-line: rgb(0 0 0 / 0.11);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.label {
+  margin: 0 0 24px 12px;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+  color: var(--bgx-color-text);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 64px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 64px;
+  letter-spacing: -3.2px;
+  color: var(--bgx-color-text);
+}
+
+.titleLine {
+  display: block;
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 63px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pillar {
+  position: relative;
+  height: 331px;
+  overflow: hidden;
+  background: var(--bgx-color-placeholder);
+  color: #f6f6f6;
+}
+
+.image {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* Darkens the bottom 87px of each photo, as the reference does, so the text reads on any photo. */
+.pillar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 87px;
+  background: linear-gradient(0deg, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0) 100%);
+}
+
+.copy {
+  position: absolute;
+  inset: auto 12px 24px 12px;
+  z-index: 1;
+}
+
+.pillarTitle {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 20px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 26px;
+  letter-spacing: -0.8px;
+}
+
+.summary {
+  margin: 4px 0 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 12px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 14.4px;
+  color: rgb(226 218 207);
+}
+
+@media (max-width: 1199px) {
+  .title {
+    font-size: 56px;
+    line-height: 56px;
+    letter-spacing: -2.8px;
+  }
+
+  .pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .title {
+    font-size: 44px;
+    line-height: 48px;
+    letter-spacing: -2.2px;
+  }
+
+  .label {
+    margin-left: 0;
+  }
+
+  .pillars {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 40px;
+  }
+}

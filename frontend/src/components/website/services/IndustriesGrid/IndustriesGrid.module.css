@@ -1,0 +1,123 @@
+/* Measured on the reference at 1440px: four 328px columns with 12px gaps (x 46, 386, 726, 1066), cards 400px tall, rows 412px apart.
+   The heading (label Inter 14px 500, title Inter 64px 600) sits in the first two columns of row one. Card names are Inter 20px 500
+   white, centred, 20px above the bottom edge. Section starts 112px above the first row. */
+.section {
+  padding-top: 112px;
+  padding-bottom: 262px;
+  background: var(--bgx-color-white);
+}
+
+.gridLines {
+  --grid-line: rgb(0 0 0 / 0.11);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heading {
+  grid-column: span 2;
+  align-self: end;
+  padding-bottom: 40px;
+}
+
+.label {
+  margin: 0 0 24px 12px;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+  color: var(--bgx-color-text);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 64px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 64px;
+  letter-spacing: -3.2px;
+  color: var(--bgx-color-text);
+}
+
+.card {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  background: var(--bgx-color-placeholder);
+}
+
+.image {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(20, 18, 15, 0) 0%, rgb(0, 0, 0) 100%);
+  opacity: 0.6;
+}
+
+.name {
+  position: absolute;
+  inset: auto 30px 20px 30px;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  font-family: var(--bgx-font-ui);
+  font-size: 20px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 26px;
+  letter-spacing: -0.8px;
+  color: #f6f6f6;
+}
+
+@media (max-width: 1199px) {
+  .title {
+    font-size: 56px;
+    line-height: 56px;
+    letter-spacing: -2.8px;
+  }
+
+  .section {
+    padding-bottom: 120px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-top: 80px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heading {
+    grid-column: auto;
+    padding-bottom: 32px;
+  }
+
+  .title {
+    font-size: 44px;
+    line-height: 48px;
+    letter-spacing: -2.2px;
+  }
+
+  .card {
+    height: 320px;
+  }
+}

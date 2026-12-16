@@ -12,3 +12,4 @@ export * from "./contact";
 export * from "./events";
 export * from "./insights";
 export * from "./projects";
+export * from "./services-overview";
