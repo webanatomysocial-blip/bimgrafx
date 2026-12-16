@@ -218,3 +218,11 @@
     padding-left: 16px;
   }
 }
+
+/* Contact variant (reference 1440px): 340px frame, label 64px from the top, no bottom space. Keep this block last. */
+@media (min-width: 1200px) {
+  .compact {
+    min-height: 340px;
+    padding-top: 64px;
+  }
+}

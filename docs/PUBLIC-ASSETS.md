@@ -213,6 +213,7 @@ Built from the Project Delivery reference (`/version-2/project-delivery`). The e
 | `assets/project-delivery/collaboration.webp` | `https://framerusercontent.com/images/pv9XLpwK66xyJTVZTWfsPqzKEI.jpg` | Original JPG. Served: WebP | 3072 x 3840 | 1360 x 788 (112 KB) | Delivery row photo, shown 680 px wide, centre crop | Cropped to the shown ratio, then WebP |
 | `assets/project-delivery/global-delivery.webp` | `https://framerusercontent.com/images/LYkyL8AagRuvc9Mqs7YffHRGSE0.jpg` | Original JPG. Served: WebP | 3072 x 3840 | 1360 x 788 (138 KB) | Delivery row photo, shown 680 px wide, centre crop | Cropped to the shown ratio, then WebP |
 | `assets/project-delivery/bim-management.webp` | `https://framerusercontent.com/images/4silUnZhC9R93dtaAGFi8bqvn7Q.png` | Original PNG. Served: WebP | 1122 x 1402 | 1122 x 650 (57 KB) | Delivery row photo, shown 680 px wide, centre crop | Cropped to the shown ratio, then WebP |
+| `assets/project-delivery/engage-photo.webp` | `https://framerusercontent.com/images/I5DdxNR1hLU5HFE1NAecy0YZE.webp` | Original WebP bytes (2000 x 1600). Served: WebP q80 | 2000 x 1600 | 2000 x 1600 (90 KB) | Centre photo of the engage grid, shown 370 x 556 with object-fit cover | Not upscaled. Re-encoded to WebP q80 |
 
 ---
 ## Not downloaded
@@ -224,7 +225,6 @@ Built from the Project Delivery reference (`/version-2/project-delivery`). The e
 | Project and portfolio photos | Project listing content, not yet built. |
 | LinkedIn outline icons on the About team cards | No approved LinkedIn URLs, so the icons are omitted until the team provides them. |
 | Placeholder label "Lorem Ipsum" on Project Delivery | Reference placeholder text, not approved content. |
-| Project Delivery image `I5DdxNR1` (111 x 167, hover image) | Hidden in the reference, not shown without interaction. |
 | Third-party template image (`D0uk8CRsCAniS90pPro8OxFBM.jpeg`, "Kestrel Tech Campus") | Not BimgrafX content. |
 
 ## Still missing or unverified
@@ -233,3 +233,5 @@ Built from the Project Delivery reference (`/version-2/project-delivery`). The e
 - A reference SVG for the header logo. Only the PNG exists.
 - Hover states for the CTA and back-to-top: measured, no change on the reference (background, label colour, arrow transform, running animations). Treated as static.
 - Reference footer brand-logo motion. Not verified, so the strip is static.
+- About hover images: none found. Timeline and team cards were hovered on the reference and no image changed (only horizontal drift). The Project Delivery photo `I5DdxNR1` was earlier taken for a hidden hover image, but it is a visible centre photo and is now served as `engage-photo.webp`.
+- Inter Display (variable, optical size axis) is loaded only on `/about`, for the timeline. Layout shift from that load was checked by measurement only, not by CLS.

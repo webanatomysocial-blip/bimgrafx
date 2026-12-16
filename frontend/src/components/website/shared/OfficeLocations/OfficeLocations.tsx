@@ -7,9 +7,10 @@ import styles from "./OfficeLocations.module.css";
 
 // Reusable white section above the footer. It is mounted once, in the website layout, not inside the footer.
 // Layout on the reference (1440px): a label cell, then three office cells, all on the 340px page grid.
-export function OfficeLocations() {
+// compact: the Contact page's block (340px desktop frame, label 64px from the top) placed before its FAQ.
+export function OfficeLocations({ compact = false }: { compact?: boolean }) {
   return (
-    <section className={styles.section} aria-label="Offices">
+    <section className={compact ? `${styles.section} ${styles.compact}` : styles.section} aria-label="Offices">
       <ArchitecturalGrid variant="light" className={styles.gridLines} />
       <Container className={styles.inner}>
         <ul className={styles.list}>

@@ -9,10 +9,11 @@
   position: relative;
 }
 
+/* Reference: two equal columns (680px each at 1440, 600px at 1280). The row is at least the photo height and grows with the text. */
 .row {
   display: grid;
-  grid-template-columns: 680px 680px;
-  height: var(--media-height);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: var(--media-height);
 }
 
 .imageRight .media {
@@ -29,7 +30,6 @@
   position: relative;
   grid-column: 1;
   grid-row: 1;
-  height: var(--media-height);
 }
 
 .image {
@@ -41,7 +41,6 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  height: var(--media-height);
   padding: 40px;
   grid-column: 2;
   grid-row: 1;
@@ -62,7 +61,7 @@
   font-family: var(--bgx-font-ui);
   font-size: 14px;
   font-weight: var(--bgx-weight-regular);
-  line-height: 22px;
+  line-height: 22.4px;
   color: rgb(0 0 0 / 0.7);
 }
 
@@ -72,12 +71,13 @@
   list-style: none;
 }
 
+/* Reference: 26.5px pitch between items, made of a 22.4px line and a 4.1px gap. */
 .listItem {
   position: relative;
   padding-left: 14px;
   font-family: var(--bgx-font-ui);
   font-size: 14px;
-  line-height: 26.5px;
+  line-height: 22.4px;
   color: rgb(0 0 0 / 0.7);
 }
 
@@ -85,11 +85,15 @@
   content: "";
   position: absolute;
   left: 0;
-  top: 11px;
+  top: 9px;
   width: 4px;
   height: 4px;
   background: currentColor;
   opacity: 0.6;
+}
+
+.listItem + .listItem {
+  margin-top: 4.1px;
 }
 
 .tags {
@@ -116,7 +120,7 @@
 @media (max-width: 1199px) {
   .row {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    height: auto;
+    min-height: 0;
   }
 
   .media,

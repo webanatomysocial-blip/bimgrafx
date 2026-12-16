@@ -87,7 +87,10 @@
   }
 
   /* titleFit overrides these per page (the reference fits some titles to the 680px copy width). */
+  /* offsetTop moves only the title (reference: Project Delivery H1 sits 10px lower than its layout box). */
   .title {
+    position: relative;
+    top: var(--hero-title-offset, 0px);
     font-size: var(--hero-title-size, 215.813px);
     font-weight: 500;
     line-height: var(--hero-title-line, 183px);

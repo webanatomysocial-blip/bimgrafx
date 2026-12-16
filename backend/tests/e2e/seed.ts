@@ -9,6 +9,7 @@ import path from "node:path";
 import bcrypt from "bcryptjs";
 import mysql from "mysql2/promise";
 import { assertConnectedDatabase, assertTestDatabase } from "../../src/config/db-safety";
+import { seedPaginationFixtures } from "./pagination-fixtures";
 import { seedBlogFixtures, seedProjectFixtures } from "./content-fixtures";
 
 const TEST_DB = process.env.TEST_DB_NAME ?? "bimgrafx_test";
@@ -72,6 +73,8 @@ async function main() {
   try {
     await seedBlogFixtures(content);
     await seedProjectFixtures(content);
+    // Load More tests need more records than one page; only added when asked (see pagination-fixtures.ts).
+    if (process.env.BGX_E2E_PAGINATION === "1") await seedPaginationFixtures(content);
   } finally {
     await content.end();
   }

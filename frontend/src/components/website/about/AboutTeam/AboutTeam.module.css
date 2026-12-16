@@ -9,10 +9,10 @@
   position: relative;
 }
 
-/* Intro sits on the second grid column (x 380); the CTA sits on the third (x 1060). */
+/* Reference: the intro sits on the second grid column (25% of the container: x 380 at 1440, 500 at 1920); the CTA sits at two thirds of that column. */
 .intro {
   position: relative;
-  margin-left: 340px;
+  margin-left: 25%;
 }
 
 .title {
@@ -40,7 +40,7 @@
 .cta {
   position: absolute;
   top: 180px;
-  left: 680px;
+  left: 66.6667%;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -61,7 +61,12 @@
   line-height: 1;
 }
 
+/* Reference: the technical label is 75px below the leader row; the operational label is 80px below the technical cards. */
 .group {
+  margin-top: 75px;
+}
+
+.groupNext {
   margin-top: 80px;
 }
 
@@ -73,10 +78,12 @@
   margin-left: 16px;
 }
 
+/* Reference: the leader cards are (container - 16px - 3 gaps) / 4 wide (324px at 1440, 444px at 1920), photo 324:397. */
 .leaderGrid {
   display: grid;
-  grid-template-columns: repeat(4, 324px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
+  width: calc(100% - 16px);
   margin: 24px 0 0 8px;
   padding: 0;
   list-style: none;
@@ -88,8 +95,9 @@
 
 .leaderPhoto {
   position: relative;
-  width: 324px;
-  height: 397px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 324 / 397;
 }
 
 .photo {
@@ -122,7 +130,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 328px);
+  /* Reference: four equal cards in the container less 48px (328px at 1440, 448px at 1920). */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   margin: 16px 0 0;
   padding: 0;
@@ -187,6 +196,7 @@
 
   .leaderGrid {
     grid-template-columns: repeat(2, 324px);
+    width: auto;
     margin-left: 0;
   }
 
@@ -207,6 +217,7 @@
   .leaderGrid,
   .grid {
     grid-template-columns: minmax(0, 1fr);
+    width: auto;
     margin-left: 0;
   }
 

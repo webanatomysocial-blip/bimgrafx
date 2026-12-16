@@ -21,6 +21,11 @@
   clip-path: inset(230px 26.7265% 230px 26.7265%);
 }
 
+.frame {
+  position: absolute;
+  inset: 0;
+}
+
 .image {
   object-fit: cover;
 }
@@ -56,5 +61,13 @@
   .tag {
     left: 12px;
     bottom: 12px;
+  }
+}
+
+/* Reference: the photo is a fixed 899px tall at desktop (1200px frame with the room), so it does not grow at 1920. */
+@media (min-width: 1200px) {
+  .media {
+    aspect-ratio: auto;
+    height: 899px;
   }
 }

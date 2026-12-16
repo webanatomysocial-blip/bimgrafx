@@ -1,5 +1,8 @@
 // Source: reference "About" page (https://bimgrafxv2.framer.website/about), measured at 1440px.
-// Copy is the reference's. "Year" on the timeline is the reference's placeholder: confirm before launch.
+// Copy is the reference's. PROVISIONAL (confirm with the client before launch):
+// - aboutStory: "1997" founding year. It conflicts with the homepage "10 years" claim; do not add other dates or statistics.
+// - journeyTimeline: the "1997–1999" entry is the only dated item. Every "Year" value is the reference's placeholder, not a date.
+// - Timeline and team bodies describe history and people as the reference states them; treat them as unconfirmed.
 
 export type AboutPerson = { name: string; role: string; location?: string; image: string };
 

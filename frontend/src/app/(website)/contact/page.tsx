@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BusinessDevelopment } from "@/components/website/contact/BusinessDevelopment/BusinessDevelopment";
 import { ContactEnquiry } from "@/components/website/contact/ContactEnquiry/ContactEnquiry";
 import { ContactFaq } from "@/components/website/contact/ContactFaq/ContactFaq";
+import { OfficeLocations } from "@/components/website/shared/OfficeLocations/OfficeLocations";
 import { PageHero } from "@/components/website/shared/PageHero/PageHero";
 import { contactHero } from "@/content/website";
 import { renderLiveOrFailBuild } from "@/lib/cms/fallback";
@@ -42,6 +43,7 @@ export default async function ContactPage() {
         services={services?.data ?? []}
       />
       <BusinessDevelopment />
+      <OfficeLocations compact />
       <ContactFaq />
     </>
   );

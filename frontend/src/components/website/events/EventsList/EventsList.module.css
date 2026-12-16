@@ -3,7 +3,6 @@
 .section {
   position: relative;
   padding-top: 100px;
-  /* Measured: the reference puts the Offices label 265px below the card title (150px at 390px), and this section carries that space. */
   padding-bottom: 150px;
 }
 
@@ -72,8 +71,9 @@
 
 @media (min-width: 1200px) {
   .section {
+    /* Measured at 1440: the reference section is 653px, ending 121px below the card title; the Offices section follows directly. */
     padding-top: 120px;
-    padding-bottom: 265px;
+    padding-bottom: 122px;
   }
 
   .grid {

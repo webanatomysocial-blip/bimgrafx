@@ -54,9 +54,9 @@ export function AboutTeam() {
           </div>
         </Reveal>
 
-        {teamSection.groups.map((group) => (
+        {teamSection.groups.map((group, index) => (
           <Reveal key={group.label}>
-            <div className={styles.group}>
+            <div className={index === 0 ? styles.group : styles.groupNext}>
               <SectionLabel className={styles.groupLabel}>{group.label}</SectionLabel>
               <ul className={styles.grid}>
                 {group.people.map((person: AboutPerson) => (

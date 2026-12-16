@@ -3,6 +3,7 @@ import { Inter, Poppins } from "next/font/google";
 import { Header } from "@/components/website/layout/Header/Header";
 import { Footer } from "@/components/website/layout/Footer/Footer";
 import { OfficeLocations } from "@/components/website/shared/OfficeLocations/OfficeLocations";
+import { SiteOffices } from "@/components/website/shared/OfficeLocations/SiteOffices";
 import { SkipLink } from "@/components/website/layout/SkipLink/SkipLink";
 import { SiteStructuredData } from "@/components/website/shared/SiteStructuredData/SiteStructuredData";
 import { SmoothScroll } from "@/components/animations/SmoothScroll/SmoothScroll";
@@ -24,16 +25,6 @@ const inter = Inter({
   display: "swap",
 });
 
-// Reference timeline text is "Inter Display": the same family at optical size 32. Only the timeline uses this variable
-// instance (--font-inter-display); all other Inter text keeps the static weights above.
-const interDisplay = Inter({
-  variable: "--font-inter-display",
-  subsets: ["latin"],
-  weight: "variable",
-  axes: ["opsz"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   title: { default: "Bimgrafx", template: "%s · Bimgrafx" },
 };
@@ -41,7 +32,7 @@ export const metadata: Metadata = {
 // Public root layout. Own <html> and <body>, so no admin CSS (Tailwind, shadcn) loads here.
 export default function WebsiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${poppins.variable} ${inter.variable} ${interDisplay.variable}`}>
+    <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
       <body className="website-body">
         <SiteStructuredData />
         <div className="website-root">
@@ -52,7 +43,9 @@ export default function WebsiteLayout({ children }: Readonly<{ children: React.R
               <main id="main" tabIndex={-1} className="website-main">
                 {children}
               </main>
-              <OfficeLocations />
+              <SiteOffices>
+                <OfficeLocations />
+              </SiteOffices>
               <Footer />
             </PageTransitionProvider>
           </SmoothScroll>

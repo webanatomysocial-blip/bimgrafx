@@ -3,7 +3,7 @@
    white, centred, 20px above the bottom edge. Section starts 112px above the first row. */
 .section {
   padding-top: 112px;
-  padding-bottom: 262px;
+  padding-bottom: 128px;
   background: var(--bgx-color-white);
 }
 
@@ -21,18 +21,21 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin: 0;
-  padding: 0;
+  /* Reference: the cards start 6px inside the container (x 46 to 1394). */
+  padding: 0 6px;
   list-style: none;
 }
 
 .heading {
   grid-column: span 2;
   align-self: end;
-  padding-bottom: 40px;
+  /* Reference: the heading starts at x 40 and its title ends 8px above the card bottom. */
+  margin-left: -6px;
+  padding-bottom: 8px;
 }
 
 .label {
-  margin: 0 0 24px 12px;
+  margin: 0 0 32px 12px;
   font-family: var(--bgx-font-ui);
   font-size: 14px;
   font-weight: var(--bgx-weight-medium);

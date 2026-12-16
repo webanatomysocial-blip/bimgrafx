@@ -35,7 +35,10 @@ export function OfficePreview() {
   return (
     <div ref={stageRef} className={styles.stage}>
       <div className={styles.media} data-office-media>
-        <Image src={officePreview.image} alt="" fill sizes="100vw" className={styles.image} />
+        {/* The frame is the fill parent: next/image warns when its direct parent is the sticky element. */}
+        <div className={styles.frame}>
+          <Image src={officePreview.image} alt="" fill sizes="100vw" className={styles.image} />
+        </div>
         <p className={styles.tag} data-office-tag>
           <span className={styles.dot} aria-hidden="true" />
           — {officePreview.tag}

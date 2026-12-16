@@ -9,7 +9,7 @@ export const projectDeliveryHero = {
   ctaHref: "/projects",
   image: "/assets/project-delivery/hero.webp",
   // Fitted to the 680px copy width on the reference: 104px at -0.07em (measured from its text rectangle).
-  titleFit: { fontSize: "104px", letterSpacing: "-0.07em", lineHeight: "125px" },
+  titleFit: { fontSize: "104px", letterSpacing: "-0.07em", lineHeight: "125px", offsetTop: "10px" },
 };
 
 export type DeliveryRowContent = {

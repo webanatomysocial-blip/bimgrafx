@@ -7,31 +7,35 @@ import { gsap } from "@/lib/animation/gsap";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import styles from "./EngageSection.module.css";
 
-// Cards slide in from the outside toward the centre as the grid scrolls into view (scrubbed, measured on the reference).
+// Reference: the card group pins at 140px from the top for about 600px of scroll (the stage is 1156px: 556px grid plus 600px travel).
+// The cards slide in from the outside toward the centre (linear over about 600px of scroll, measured on the reference: x 310 to 114 between scroll 3500 and 4100).
 // Left-column cards start 196px to the right; right-column cards start 196px to the left. Icons grow from 30% scale.
 export function EngageGrid({ children }: { children: ReactNode }) {
+  const stageRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLUListElement>(null);
   const reduced = usePrefersReducedMotion();
 
   useGSAP(
     () => {
+      const stage = stageRef.current;
       const grid = gridRef.current;
-      if (!grid || reduced) return;
-      const cards = gsap.utils.toArray<HTMLElement>("[data-engage-card]", grid);
-      cards.forEach((card) => {
+      if (!stage || !grid || reduced) return;
+      const timeline = gsap.timeline({ scrollTrigger: { trigger: stage, start: "top 35%", end: "top -32%", scrub: 1 } });
+      gsap.utils.toArray<HTMLElement>("[data-engage-card]", grid).forEach((card) => {
         const fromX = card.dataset.side === "left" ? 196 : -196;
         const icon = card.querySelector<HTMLElement>("[data-engage-icon]");
-        const scrollTrigger = { trigger: card, start: "top 57%", end: "top -65%", scrub: 1 };
-        gsap.fromTo(card, { x: fromX, opacity: 0.2 }, { x: 0, opacity: 1, ease: "power1.inOut", scrollTrigger });
-        if (icon) gsap.fromTo(icon, { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, ease: "power1.inOut", scrollTrigger });
+        timeline.fromTo(card, { x: fromX, opacity: 0.2 }, { x: 0, opacity: 1, ease: "none", duration: 1 }, 0);
+        if (icon) timeline.fromTo(icon, { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, ease: "power1.inOut", duration: 1 }, 0);
       });
     },
-    { scope: gridRef, dependencies: [reduced] },
+    { scope: stageRef, dependencies: [reduced] },
   );
 
   return (
-    <ul ref={gridRef} className={styles.grid}>
-      {children}
-    </ul>
+    <div ref={stageRef} className={styles.stage}>
+      <ul ref={gridRef} className={styles.grid}>
+        {children}
+      </ul>
+    </div>
   );
 }

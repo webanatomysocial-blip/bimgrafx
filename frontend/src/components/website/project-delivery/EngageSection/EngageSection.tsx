@@ -35,6 +35,10 @@ export function EngageSection() {
               </div>
             </li>
           ))}
+          {/* Centre photo of the reference grid (decorative): spans both card rows between the two columns. */}
+          <li className={styles.photo} aria-hidden="true">
+            <Image src="/assets/project-delivery/engage-photo.webp" alt="" fill sizes="370px" className={styles.photoImage} />
+          </li>
         </EngageGrid>
       </Container>
     </section>

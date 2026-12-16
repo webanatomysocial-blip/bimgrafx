@@ -1,8 +1,7 @@
 /* Dark band measured on the reference (rgb 11 12 19), not one of the shared surface tokens. */
 .section {
   position: relative;
-  /* Padding-bottom matches the empty dark area under the cards on the reference (about 729px at 1440). */
-  padding: 120px 0 729px;
+  padding: 120px 0;
   background: #0b0c13;
   color: var(--bgx-color-text-inverse);
 }
@@ -48,15 +47,41 @@
   margin-right: 50px;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 429px 429px;
-  column-gap: 10px;
-  row-gap: 6px;
-  width: 868px;
+.stage {
+  width: 1260px;
+  height: 1156px;
   margin: 69px auto 0;
+}
+
+/* The card group is pinned at 140px from the top while the stage scrolls (reference). */
+.grid {
+  position: sticky;
+  top: 140px;
+  display: grid;
+  grid-template-columns: 429px 370px 429px;
+  column-gap: 16px;
+  row-gap: 16px;
+  width: 1260px;
+  margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Reference order: left column (Virtual Studio, Staff Augmentation), photo in the middle, right column (Lump-sum, Business Centre). */
+.grid > li:nth-child(1) { grid-column: 1; grid-row: 1; }
+.grid > li:nth-child(2) { grid-column: 3; grid-row: 1; }
+.grid > li:nth-child(3) { grid-column: 1; grid-row: 2; }
+.grid > li:nth-child(4) { grid-column: 3; grid-row: 2; }
+
+.photo {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  overflow: hidden;
+}
+
+.photoImage {
+  object-fit: cover;
 }
 
 .card {
@@ -133,7 +158,27 @@
     line-height: 1.1;
   }
 
+  /* Below 1200px the reference was not measured, so the cards are not pinned: the stage takes the grid's height. */
+  .stage {
+    width: 100%;
+    height: auto;
+    margin-top: 69px;
+  }
+
+  /* Below 1200px the photo sits above the cards at full width (not measured on the reference). */
+  .grid > li:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .photo {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    height: 320px;
+  }
+
   .grid {
+    position: static;
     width: 100%;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 10px;

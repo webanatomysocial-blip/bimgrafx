@@ -12,13 +12,12 @@
   column-gap: 0;
 }
 
-/* Reference: the label and title stay pinned at the top while the list scrolls past (sticky within the row height). */
+/* Reference: the label and title block is 300px tall and stays pinned at the top until the row ends 62px below the list.
+   The row, not the copy, sets how far it can travel. Desktop only: below 1200px the columns stack. */
 .copy {
-  position: sticky;
-  top: 0;
-  align-self: start;
   grid-column: 1;
 }
+
 
 .title {
   margin: 31px 0 0;
@@ -170,5 +169,23 @@
   .body {
     font-size: 18px;
     line-height: 24px;
+  }
+}
+
+@media (min-width: 1200px) {
+  /* Last in the file: these must win over the base rules above (same specificity). */
+  .section {
+    padding-bottom: 120px;
+  }
+
+  .copy {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    min-height: 300px;
+  }
+
+  .list {
+    margin-bottom: 62px;
   }
 }
