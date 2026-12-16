@@ -1,0 +1,96 @@
+/* Measured on the reference at 1440px: heading Inter 88.17px 600 on a 105.8px line, the "All projects" link Inter 16px 600
+   aligned to the right column (x 1060) and bottom-aligned with the heading. Two 666px cards with a 28px gap, starting at x 40. */
+.section {
+  padding-top: 120px;
+  padding-bottom: 212px;
+  background: var(--bgx-color-white);
+}
+
+.gridLines {
+  --grid-line: rgb(0 0 0 / 0.11);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 88.17px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 105.8px;
+  letter-spacing: -4.4px;
+  color: var(--bgx-color-text);
+}
+
+.link {
+  flex: none;
+  padding-bottom: 8px;
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 19.2px;
+  letter-spacing: -0.48px;
+  color: var(--bgx-color-text);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  margin: 80px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .title {
+    font-size: 64px;
+    line-height: 76px;
+    letter-spacing: -3.2px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-top: 80px;
+    padding-bottom: 120px;
+  }
+
+  .heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .title {
+    font-size: 48px;
+    line-height: 56px;
+    letter-spacing: -2.4px;
+  }
+
+  .grid {
+    margin-top: 48px;
+  }
+}

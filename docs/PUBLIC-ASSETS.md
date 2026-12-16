@@ -103,6 +103,14 @@ The Follow row uses the existing social icons in `icons/social/`. Business devel
 
 Article covers and article photos come from the blog CMS, not from Framer. The Framer blog and project pages use demo content, so no demo images are downloaded for them.
 
+## Projects
+
+| Local path | Original URL | Format | Original size | Served size | Usage | Original vs served |
+| --- | --- | --- | --- | --- | --- | --- |
+| `projects/hero.webp` | `https://framerusercontent.com/images/hQnMD6CMLQhXiMc3FGSu3YdvZj4.jpg` | Original JPEG. Served: WebP q70 | 1600 x 2400 | 1600 x 2400 (460 KB) | Projects listing hero photo (construction frame). Covers the 1440 x 900 band, centre crop | Optimised (format only, no resize) |
+
+Project covers, galleries and related project images come from the portfolio CMS. The Framer project cards and detail page use demo photos, so none are downloaded.
+
 ## Not downloaded
 
 | Reference asset | Why not |

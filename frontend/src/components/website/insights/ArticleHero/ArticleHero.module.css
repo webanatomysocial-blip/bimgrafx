@@ -8,7 +8,9 @@
   color: var(--bgx-color-text-inverse);
 }
 
+/* Without a cover the band is sized to its copy, not the viewport. */
 .hero[data-has-cover="false"] {
+  height: auto;
   min-height: 0;
 }
 

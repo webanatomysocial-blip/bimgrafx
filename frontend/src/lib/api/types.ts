@@ -147,6 +147,12 @@ export interface ProjectDetail extends ProjectSummary {
   ogDescription: string | null;
 }
 
+/** Distinct countries and years of published projects, for the Projects filters. */
+export interface ProjectFilters {
+  countries: string[];
+  years: number[];
+}
+
 export interface TaxonomyItem {
   id: number;
   name: string;

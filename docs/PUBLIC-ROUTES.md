@@ -16,10 +16,10 @@ Navigation labels are separate from paths. The label "What we offer" is shown wh
 | `/services/construction-bim` | `services-construction-bim` | Planned | |
 | `/services/as-built` | `services-as-built` | Planned | |
 | `/project-delivery` | `project-delivery` | Planned | "Project Delivery" in the menu |
-| `/projects` | `portfolio` | Planned | "Portfolio" in the menu. The key stays `portfolio` |
-| `/projects/[slug]` | none (CMS detail) | Not built | Project detail, from the CMS. Not in the manifest |
-| `/insights` | `blog` | Planned | "Blogs" in the menu and "Insights" in the footer. The key stays `blog` |
-| `/insights/[slug]` | none (CMS detail) | Not built | Article detail, from the CMS. Not in the manifest |
+| `/projects` | `portfolio` | Built, not approved (noindex) | Listing from the portfolio CMS, with the reference filters. "Portfolio" in the menu. The key stays `portfolio` |
+| `/projects/[slug]` | none (CMS detail) | Built, not approved (noindex) | Project detail, from the CMS. Not in the manifest. Unpublished or archived projects return 404 |
+| `/insights` | `blog` | Built, not approved (noindex) | Listing from the blog CMS. "Blogs" in the menu and "Insights" in the footer. The key stays `blog` |
+| `/insights/[slug]` | none (CMS detail) | Built, not approved (noindex) | Article detail, from the CMS. Not in the manifest. Unpublished or archived articles return 404 |
 | `/careers` | `careers` | Planned | "Careers" in the menu |
 | `/events` | `events` | Built, not approved (noindex) | Static. One event from the reference. "Events" in the menu |
 | `/timeline` | `timeline` | Planned | Static |
@@ -64,7 +64,7 @@ A redirect to a page that does not exist yet would turn a 404 into another 404, 
 `/about` is a shell: it shows the page name and an "Under development" label, and nothing else. `/contact` and `/events` are built from the reference but not approved, so they stay noindex and out of the sitemap like the shell. A page here is not final until it is approved.
 
 - Each has a sibling `seo.ts` with `indexable: false`, and its `page.tsx` forces `robots: noindex, nofollow` whatever the CMS says.
-- `UNDER_DEVELOPMENT_PATHS` in `lib/website/routes.ts` lists these pages (`/about`, `/contact`, `/events`). `app/sitemap.ts` leaves those paths out, so a CMS flag cannot add them.
+- `UNDER_DEVELOPMENT_PATHS` in `lib/website/routes.ts` lists these pages (`/about`, `/contact`, `/events`, `/insights`, `/projects`). `app/sitemap.ts` leaves those paths out, so a CMS flag cannot add them.
 - Admin SEO shows them as active, so their title and description can be set in advance. The noindex rule holds until the path is removed from the list.
 - To approve a page: build the design, remove its path from `UNDER_DEVELOPMENT_PATHS`, check its `seo.ts` indexable value, and run `npm run seo:check-pages`.
 

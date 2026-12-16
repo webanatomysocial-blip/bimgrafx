@@ -124,10 +124,11 @@ test("the menu marks the current page and shows unbuilt pages as text, not links
   const primary = page.getByRole("navigation", { name: "Primary" });
   const home = primary.getByRole("link", { name: "Home" });
   await expect(home).toHaveAttribute("aria-current", "page");
-  // "Who we are" has a shell page now, so it is a link. "Portfolio" has no page yet, so it is text.
+  // "Who we are" and "Portfolio" have built pages, so they are links. "Careers" has no page yet, so it is text.
   await expect(primary.getByRole("link", { name: "Who we are" }).first()).toHaveAttribute("href", "/about");
-  await expect(primary.getByRole("link", { name: "Portfolio" })).toHaveCount(0);
-  await expect(primary.getByText("Portfolio", { exact: true }).first()).toBeVisible();
+  await expect(primary.getByRole("link", { name: "Portfolio" }).first()).toHaveAttribute("href", "/projects");
+  await expect(primary.getByRole("link", { name: "Careers" })).toHaveCount(0);
+  await expect(primary.getByText("Careers", { exact: true }).first()).toBeVisible();
 });
 
 test("a homepage button to a page that is not built is not a link", async ({ page }) => {

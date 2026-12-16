@@ -28,3 +28,34 @@ export async function seedBlogFixtures(conn: mysql.Connection) {
   // Tags on the first article, so the detail page shows them.
   await conn.query("INSERT INTO blog_tags (blog_id, tag_id) SELECT b.id, t.id FROM blogs b JOIN tags t ON t.slug IN ('bim', 'coordination') WHERE b.slug = 'test-article-one'");
 }
+
+/**
+ * Synthetic projects for the public Projects pages. They have no cover or gallery images, so the tests never depend on
+ * uploaded files. The filter taxonomies use INSERT IGNORE, in case migrations already created them.
+ */
+export async function seedProjectFixtures(conn: mysql.Connection) {
+  await conn.query("INSERT IGNORE INTO project_categories (name, slug) VALUES ('Aviation', 'aviation'), ('Commercial', 'commercial')");
+  await conn.query("INSERT IGNORE INTO services (name, slug, display_order) VALUES ('CAD', 'cad', 1), ('Design BIM', 'design-bim', 2)");
+
+  const rows: [string, string, string, string, string, string | null, string | null, number, string | null, number, boolean, string, string | null][] = [
+    // [slug, title, excerpt, description, client, location, country, year, area, displayOrder, featured, status, publishedAt]
+    ["test-project-one", "Test project one: a published project", "Synthetic project excerpt one.", "<p>Synthetic overview paragraph one.</p>", "Test client", "Test city", "Testland", 2026, "10,000 sq ft", 1, true, "published", "2026-12-10 09:00:00"],
+    ["test-project-two", "Test project two: a published project", "Synthetic project excerpt two.", "", "", null, "Otherland", 2025, null, 2, false, "published", "2026-08-24 09:00:00"],
+    ["test-project-three", "Test project three: a published project", "", "", "", "Second city", "Testland", 2024, null, 3, false, "published", "2026-08-21 09:00:00"],
+    ["test-project-draft", "Test draft project that must stay private", "Draft excerpt.", "", "", null, null, 2026, null, 4, false, "draft", null],
+    ["test-project-archived", "Test archived project that must stay private", "Archived excerpt.", "", "", null, null, 2026, null, 5, false, "archived", "2026-07-01 09:00:00"],
+  ];
+  for (const [slug, title, excerpt, description, client, location, country, year, area, order, featured, status, publishedAt] of rows) {
+    await conn.query(
+      `INSERT INTO projects (title, slug, excerpt, description, client_name, location, country, project_year, project_area,
+         category_id, status, is_featured, display_order, published_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, (SELECT id FROM project_categories WHERE slug = 'aviation'), ?, ?, ?, ?)`,
+      [title, slug, excerpt, description, client || null, location, country, year, area, status, featured ? 1 : 0, order, publishedAt],
+    );
+  }
+  // Only the first project is Aviation, so the Industry filter matches one project.
+  await conn.query("UPDATE projects SET category_id = (SELECT id FROM project_categories WHERE slug = 'commercial') WHERE slug IN ('test-project-two', 'test-project-three')");
+  // Services on the first two published projects, so the Discipline filter has matches.
+  await conn.query("INSERT INTO project_services (project_id, service_id) SELECT p.id, s.id FROM projects p JOIN services s ON s.slug = 'cad' WHERE p.slug = 'test-project-one'");
+  await conn.query("INSERT INTO project_services (project_id, service_id) SELECT p.id, s.id FROM projects p JOIN services s ON s.slug = 'design-bim' WHERE p.slug = 'test-project-two'");
+}

@@ -9,7 +9,7 @@ import path from "node:path";
 import bcrypt from "bcryptjs";
 import mysql from "mysql2/promise";
 import { assertConnectedDatabase, assertTestDatabase } from "../../src/config/db-safety";
-import { seedBlogFixtures } from "./content-fixtures";
+import { seedBlogFixtures, seedProjectFixtures } from "./content-fixtures";
 
 const TEST_DB = process.env.TEST_DB_NAME ?? "bimgrafx_test";
 assertTestDatabase(TEST_DB, "E2E seed");
@@ -71,6 +71,7 @@ async function main() {
   });
   try {
     await seedBlogFixtures(content);
+    await seedProjectFixtures(content);
   } finally {
     await content.end();
   }

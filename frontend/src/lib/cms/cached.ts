@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
-import type { BlogDetail, BlogSummary, ProjectDetail, ProjectSummary, SeoPublicListItem, SeoPublicPage, SettingsValues, TaxonomyItem } from "@/lib/api/types";
+import type { BlogDetail, BlogSummary, ProjectDetail, ProjectFilters, ProjectSummary, SeoPublicListItem, SeoPublicPage, SettingsValues, TaxonomyItem } from "@/lib/api/types";
 import { fetchPublic, toQuery, type PublicEnvelope } from "./public-api";
 import { blogTag, projectTag, seoTag } from "./tags";
 
@@ -64,6 +64,13 @@ export async function getProjectCategories(): Promise<PublicEnvelope<TaxonomyIte
   cacheLife({ revalidate: 300, expire: 3600 });
   cacheTag("projects");
   return fetchPublic<TaxonomyItem[]>("/projects/categories");
+}
+
+export async function getProjectFilters(): Promise<PublicEnvelope<ProjectFilters> | null> {
+  "use cache";
+  cacheLife({ revalidate: 300, expire: 3600 });
+  cacheTag("projects");
+  return fetchPublic<ProjectFilters>("/projects/filters");
 }
 
 export async function getServices(): Promise<PublicEnvelope<TaxonomyItem[]> | null> {

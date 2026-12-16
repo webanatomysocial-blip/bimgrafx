@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T06:28:51.696Z",
+  "generatedAt": "2026-12-16T06:48:43.241Z",
   "pages": [
     {
       "key": "home",
@@ -67,6 +67,19 @@
       }
     },
     {
+      "key": "portfolio",
+      "name": "Projects",
+      "path": "/projects",
+      "status": "active",
+      "seoIntegrated": true,
+      "defaults": {
+        "title": "Projects",
+        "description": null,
+        "indexable": false,
+        "follow": false
+      }
+    },
+    {
       "key": "careers",
       "name": "Careers",
       "path": "/careers",
@@ -100,19 +113,6 @@
       "seoIntegrated": false,
       "defaults": {
         "title": "Project Delivery",
-        "description": null,
-        "indexable": true,
-        "follow": true
-      }
-    },
-    {
-      "key": "portfolio",
-      "name": "Projects",
-      "path": "/projects",
-      "status": "planned",
-      "seoIntegrated": false,
-      "defaults": {
-        "title": "Projects",
         "description": null,
         "indexable": true,
         "follow": true

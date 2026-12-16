@@ -1,0 +1,34 @@
+.section {
+  padding-block: 120px;
+  background: var(--bgx-color-white);
+}
+
+.message {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 22.4px;
+  letter-spacing: -0.64px;
+  color: var(--bgx-color-body);
+}
+
+.retry {
+  margin-top: 24px;
+  min-height: var(--bgx-button-height);
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--bgx-radius-none);
+  background: var(--bgx-color-button);
+  font-family: var(--bgx-font-ui);
+  font-size: var(--bgx-text-button);
+  font-weight: var(--bgx-weight-semibold);
+  letter-spacing: -0.48px;
+  color: var(--bgx-color-secondary-brand);
+  cursor: pointer;
+}
+
+.retry:focus-visible {
+  outline: 2px solid var(--bgx-color-ink);
+  outline-offset: 2px;
+}
