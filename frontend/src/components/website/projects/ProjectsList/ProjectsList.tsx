@@ -48,7 +48,8 @@ export async function ProjectsList({ searchParams }: { searchParams: Promise<Sea
           <h2 className={styles.title}>{projectsList.title}</h2>
           <p className={styles.intro}>{projectsList.intro}</p>
         </div>
-        <div className={styles.body}>
+        {/* Keyed by the filters: a client navigation that changes them remounts the radios and the Load More list. */}
+        <div className={styles.body} key={JSON.stringify(filters)}>
           <form className={styles.filters} action="/projects" method="get" aria-label={projectsList.filtersTitle}>
             <div className={styles.filterHead}>
               <p className={styles.filterTitle}>{projectsList.filtersTitle}</p>
