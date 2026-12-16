@@ -107,13 +107,14 @@ export default defineConfig({
       name: "tablet",
       use: { ...devices["Desktop Chrome"], viewport: { width: 834, height: 1112 } },
       dependencies: ["setup"],
-      testMatch: /responsive\.spec\.ts/,
+      // Responsive layout, then the Insights and Projects listings (Load More, filters, errors) at tablet width.
+      testMatch: [/responsive\.spec\.ts/, /load-more\.spec\.ts/, /listings-responsive\.spec\.ts/],
     },
     {
       name: "mobile",
       use: { ...devices["Pixel 7"] },
       dependencies: ["setup"],
-      testMatch: /responsive\.spec\.ts/,
+      testMatch: [/responsive\.spec\.ts/, /load-more\.spec\.ts/, /listings-responsive\.spec\.ts/],
     },
   ],
 });
