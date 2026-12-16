@@ -186,12 +186,23 @@
 
   .cta {
     position: static;
-    margin-top: 32px;
+    margin-top: 26px;
   }
 
+  /* Reference (1024): the section ends about 78px below the last member's text. */
+  .section {
+    padding-bottom: 60px;
+  }
+
+  /* Reference: the heading is 54px at 1024 (34px at 768 and below, see the next block). */
   .title {
-    font-size: 48px;
-    line-height: 1.1;
+    font-size: 54px;
+    line-height: 54px;
+  }
+
+  /* Reference (1024 and 768): "Our Leaders" starts 28px in from the container edge (x 48). */
+  .groupLabel {
+    margin-left: 28px;
   }
 
   /* Reference (1024, 768 and 390, measured): the leaders and the technical cards are one column. A leader photo is the
@@ -212,9 +223,20 @@
     row-gap: 22px;
   }
 
-  /* Reference (1024): the technical label is 36px nearer the leaders than on desktop. */
+  /* Reference (1024): the technical label is 36px nearer the leaders than on desktop, and the operational label
+     is 56px below the last technical card (desktop: 80px). */
   .group {
     margin-top: 48px;
+  }
+
+  /* The cards carry a 16px bottom padding, so 40px here gives the reference's 56px from the last photo. */
+  .groupNext {
+    margin-top: 40px;
+  }
+
+  /* Reference (1024): member roles wrap inside a column about 170px wide ("Sr. Business Development" | "Manager"). */
+  .cardRole {
+    max-width: 170px;
   }
 
   /* Reference (1024): one role line per leader (no location line), 2px below the name. */
@@ -232,16 +254,31 @@
   }
 }
 
+/* Reference (768, measured): heading 34px / 34px, leader name 15px / 21px, role 13px / 18.2px. The 1024 values stay 16px and 14px. */
+@media (max-width: 1023px) {
+  .title {
+    font-size: 34px;
+    line-height: 34px;
+  }
+
+  .name {
+    font-size: 15px;
+    line-height: 21px;
+  }
+
+  .role {
+    font-size: 13px;
+    line-height: 18.2px;
+  }
+}
+
+/* Reference (390 and 320): the leader photos keep a 28px inset on both sides at every width (334 wide at 390, 264 at 320),
+   the label starts at x 48, and the section starts 60px from the top. */
 @media (max-width: 767px) {
   .section {
-    padding: 80px 0;
+    padding: 60px 0 80px;
   }
 
-  .title {
-    font-size: 36px;
-  }
-
-  .leaderGrid,
   .grid {
     grid-template-columns: minmax(0, 1fr);
     width: auto;
@@ -249,6 +286,7 @@
   }
 
   .leaderGrid {
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 16px;
   }
 
@@ -256,13 +294,5 @@
     width: 100%;
     height: auto;
     aspect-ratio: 324 / 397;
-  }
-
-  .leader {
-    max-width: 324px;
-  }
-
-  .groupLabel {
-    margin-left: 0;
   }
 }

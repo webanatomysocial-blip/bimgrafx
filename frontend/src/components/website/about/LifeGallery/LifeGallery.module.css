@@ -94,10 +94,18 @@
   }
 }
 
-/* The reference title is 54px at 1024 and 34px (one line at 768) below that. */
+/* The reference title is 54px at 1024 and 34px below that, on one line at 768 ("Beyond Work. Together as One."). */
 @media (max-width: 1023px) {
   .title {
     font-size: 34px;
     line-height: 34px;
+  }
+
+  .line {
+    display: inline;
+  }
+
+  .line + .line::before {
+    content: " ";
   }
 }

@@ -144,20 +144,34 @@
     padding: 120px 0 150px;
   }
 
+  /* Reference at 768 and 1024: the section has no outer inset. The cards and the CTA bar run edge to edge, and the
+     heading copy keeps a 20px internal padding so the text does not touch the screen edge. */
+  .inner {
+    padding-inline: 0;
+  }
+
   .header {
     margin-left: 0;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 24px;
   }
 
+  /* 640px box with 20px padding keeps the 600px text column of the reference intro. */
+  .copy {
+    max-width: 640px;
+    padding-inline: 20px;
+  }
+
+  /* Reference CTA: a full-width light bar (label at 20px, square arrow block at the right edge). */
   .cta {
+    width: 100%;
     margin-right: 0;
   }
 
   .title {
     font-size: 40px;
-    line-height: 1.1;
+    line-height: 40px;
   }
 
   /* Below 1200px the reference stacks the cards full width, not pinned: the stage takes the grid's height. */
@@ -213,16 +227,18 @@
 
   .cardBody {
     max-width: 267px;
-    line-height: 21px;
   }
 }
 
-@media (max-width: 767px) {
-  .section {
-    padding: 80px 0 120px;
+/* Reference card type below 1024px: title 22px / 26.4px, body 16px / 21.6px. At 1024 the reference keeps 24px and 17px. */
+@media (max-width: 1023px) {
+  .cardTitle {
+    font-size: 22px;
+    line-height: 26.4px;
   }
 
-  .title {
-    font-size: 36px;
+  .cardBody {
+    font-size: 16px;
+    line-height: 21.6px;
   }
 }

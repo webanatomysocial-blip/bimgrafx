@@ -111,9 +111,9 @@
   height: 34px;
   padding: 0 12px;
   background: var(--bgx-color-button);
-  font-family: var(--bgx-font-ui);
+  font-family: var(--bgx-font-heading);
   font-size: 14px;
-  line-height: 22px;
+  line-height: 22.4px;
   color: rgb(0 0 0 / 0.7);
 }
 
@@ -142,17 +142,36 @@
     height: 380px;
   }
 
-  /* Every row after the first indents its copy by 24px (reference: the text width is 298px at 390). */
+  /* Reference: row titles below 1200px are Inter 16px / 19.2px (weight 400); only the first row's title is larger
+     (24px at 1024, 20px at 768 and 390). */
+  .title {
+    font-family: var(--bgx-font-ui);
+    font-size: 16px;
+    font-weight: var(--bgx-weight-regular);
+    line-height: 19.2px;
+    letter-spacing: normal;
+  }
+
+  .row:first-of-type .title {
+    font-size: 24px;
+    font-weight: var(--bgx-weight-medium);
+    line-height: 28.8px;
+    letter-spacing: -0.03em;
+  }
+
+  /* Every row after the first indents its copy by 24px on both sides (reference: the text column is 274px at 390 and 652px at 768). */
   .copy,
   .imageRight .copy {
     grid-column: 1;
     grid-row: 2;
     height: auto;
-    padding: 24px 0 40px 24px;
+    padding: 24px 24px 40px 24px;
   }
 
   .row:first-of-type .copy {
     padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 24px;
   }
 
   .imageRight .copy {
@@ -163,10 +182,22 @@
     grid-column: 1;
     grid-row: 2;
   }
+
+  /* Reference: the text of the photo-first rows (3 and 5) starts 34px below the photo; the photo of the text-first
+     rows (2, 4 and 6) sits 51px below the text box. */
+  .row:not(.imageRight):not(:first-of-type) .copy {
+    padding-top: 34px;
+  }
+
+  .imageRight .copy {
+    padding-bottom: 51px;
+  }
 }
 
+/* Reference (768 and 390): the first row's title is Inter 20px / 24px (weight 500). */
 @media (max-width: 767px) {
-  .title {
-    font-size: 22px;
+  .row:first-of-type .title {
+    font-size: 20px;
+    line-height: 24px;
   }
 }

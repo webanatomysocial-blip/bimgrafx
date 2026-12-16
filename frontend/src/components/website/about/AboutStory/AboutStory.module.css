@@ -47,7 +47,8 @@
   color: var(--bgx-color-body);
 }
 
-/* Reference (1024 and 390, measured): 60px section padding, title 32px at 1024 and 24px at 390, both on 1.2 line height. */
+/* Reference (1024, 768 and 390, measured): 60px section padding, the heading is weight 500 on a 1.2 line height
+   (32px at 1024), 24px below the label, and the body is 20px / 26px at every width up to 1199px. */
 @media (max-width: 1199px) {
   .section {
     padding-block: 60px;
@@ -58,8 +59,11 @@
   }
 
   .title {
+    margin-top: 24px;
     font-size: 32px;
+    font-weight: var(--bgx-weight-medium);
     line-height: 1.2;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -70,10 +74,4 @@
   }
 }
 
-@media (max-width: 767px) {
 
-  .body {
-    font-size: 18px;
-    line-height: 1.4;
-  }
-}

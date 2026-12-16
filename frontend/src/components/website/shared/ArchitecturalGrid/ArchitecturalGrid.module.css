@@ -53,4 +53,11 @@
   .footerColumns {
     display: none;
   }
+
+  /* Reference (768 and 390, measured on Events): only the two outer frame lines remain; the 25% column lines are desktop only. */
+  .line:nth-child(2),
+  .line:nth-child(3),
+  .line:nth-child(4) {
+    display: none;
+  }
 }
