@@ -1,9 +1,10 @@
 /* Measured on the reference at 1440px: the card is 680px wide (half the content width), the image 680 x 382,
    the title 8px below the image (Inter 16px 500), and "Read More »" on the same row at the right edge (Inter 14px 500). */
+/* Below 1200px the reference ends the section about 60px below the last card (measured at 1024, 768, 390 and 320). */
 .section {
   position: relative;
   padding-top: 100px;
-  padding-bottom: 150px;
+  padding-bottom: 60px;
 }
 
 .section .gridLines {

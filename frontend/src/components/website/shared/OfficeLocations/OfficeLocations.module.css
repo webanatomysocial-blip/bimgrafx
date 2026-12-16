@@ -219,10 +219,17 @@
   }
 }
 
-/* Contact variant (reference 1440px): 340px frame, label 64px from the top, no bottom space. Keep this block last. */
+/* Contact variant (reference 1440px): 340px frame, label 64px from the top, no bottom space. Keep this block last.
+   The reference Contact page has no office block at 1199px and below (checked at 1024, 768 and 390), so it is hidden there. */
 @media (min-width: 1200px) {
   .compact {
     min-height: 340px;
     padding-top: 64px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .compact {
+    display: none;
   }
 }

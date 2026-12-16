@@ -194,14 +194,41 @@
     line-height: 1.1;
   }
 
+  /* Reference (1024, 768 and 390, measured): the leaders and the technical cards are one column. A leader photo is the
+     full container width at the 324:397 ratio (968 x 1185 at 1024), with the name 8px below it. */
+  /* Reference (1024): label 60px from the section top, "Our Leaders" 61px below the join link, the first photo 52px below it. */
+  .section {
+    padding-top: 60px;
+  }
+
+  .leaders {
+    margin-top: 40px;
+  }
+
   .leaderGrid {
-    grid-template-columns: repeat(2, 324px);
-    width: auto;
-    margin-left: 0;
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100% - 16px);
+    margin: 26px 0 0 8px;
+    row-gap: 22px;
+  }
+
+  /* Reference (1024): the technical label is 36px nearer the leaders than on desktop. */
+  .group {
+    margin-top: 48px;
+  }
+
+  /* Reference (1024): one role line per leader (no location line), 2px below the name. */
+  .role {
+    margin-top: 2px;
+    line-height: 19.6px;
+  }
+
+  .location {
+    display: none;
   }
 
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 328px));
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -219,6 +246,10 @@
     grid-template-columns: minmax(0, 1fr);
     width: auto;
     margin-left: 0;
+  }
+
+  .leaderGrid {
+    row-gap: 16px;
   }
 
   .leaderPhoto {

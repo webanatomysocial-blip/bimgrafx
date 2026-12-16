@@ -243,3 +243,11 @@
     row-gap: 0;
   }
 }
+
+/* Reference (1199px and below, measured at 1024, 768 and 390): the form is the whole section. The follow-us block and map
+   sit behind the form there and are not visible, so they are hidden. The form stays first and keeps the contact notice. */
+@media (max-width: 1199px) {
+  .side {
+    display: none;
+  }
+}

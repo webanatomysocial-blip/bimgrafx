@@ -117,47 +117,55 @@
   color: rgb(0 0 0 / 0.7);
 }
 
+/* Reference (390, 768 and 1024, measured): each row is one column. The photo is the container width less 34px on each side
+   (322, 700 and 956 wide), 380px tall for the first row and 260px for the others. The text follows 24px below the photo, and
+   on the photo-right rows the text comes first. Copy on those rows is indented 24px. */
 @media (max-width: 1199px) {
-  .row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    min-height: 0;
-  }
-
-  .media,
-  .copy {
-    height: auto;
-  }
-
-  .media {
-    aspect-ratio: var(--media-ratio);
-  }
-
-  .copy {
-    padding: 32px 24px;
-  }
-}
-
-@media (max-width: 767px) {
+  /* Reference: the first photo starts 116px below the section top, and the last photo ends 60px above its bottom. */
   .section {
-    padding: 60px 0;
+    padding: 116px 0 60px;
   }
 
   .row {
     grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 0 14px;
   }
 
-  .imageRight .media,
+  .media {
+    grid-column: 1;
+    grid-row: 1;
+    height: 260px;
+  }
+
+  .row:first-of-type .media {
+    height: 380px;
+  }
+
+  /* Every row after the first indents its copy by 24px (reference: the text width is 298px at 390). */
+  .copy,
   .imageRight .copy {
     grid-column: 1;
-    grid-row: auto;
+    grid-row: 2;
+    height: auto;
+    padding: 24px 0 40px 24px;
   }
 
-  .copy {
+  .row:first-of-type .copy {
+    padding-left: 0;
+  }
+
+  .imageRight .copy {
+    grid-row: 1;
+  }
+
+  .imageRight .media {
     grid-column: 1;
-    grid-row: auto;
-    padding: 24px 0 32px;
+    grid-row: 2;
   }
+}
 
+@media (max-width: 767px) {
   .title {
     font-size: 22px;
   }

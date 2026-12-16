@@ -93,36 +93,50 @@
   color: rgb(226 218 207);
 }
 
+/* Reference (768, 390 and 1024, measured): one column of 984px (or 350px) photos on a 343px pitch, 60px section padding,
+   the title 54px at 1024 and 34px at 390, and the card copy 12px from the bottom. */
 @media (max-width: 1199px) {
+  .section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .label {
+    margin-bottom: 10px;
+  }
+
   .title {
-    font-size: 56px;
-    line-height: 56px;
-    letter-spacing: -2.8px;
+    font-size: 54px;
+    line-height: 54px;
+    letter-spacing: -2.7px;
   }
 
   .pillars {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+    margin-top: 38px;
+  }
+
+  .copy {
+    inset: auto 12px 12px 12px;
+  }
+}
+
+/* The reference title is 54px at 1024 and 34px at 768: the step is between those widths. */
+@media (max-width: 1023px) {
+  .title {
+    font-size: 34px;
+    line-height: 34px;
+    letter-spacing: -1.7px;
   }
 }
 
 @media (max-width: 767px) {
-  .section {
-    padding-top: 80px;
-    padding-bottom: 80px;
-  }
-
-  .title {
-    font-size: 44px;
-    line-height: 48px;
-    letter-spacing: -2.2px;
-  }
-
   .label {
     margin-left: 0;
   }
 
   .pillars {
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: 40px;
+    margin-top: 36px;
   }
 }

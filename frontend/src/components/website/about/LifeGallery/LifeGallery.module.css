@@ -71,28 +71,33 @@
   }
 }
 
+/* Reference (1024 and 390, measured): 80px section padding, a 54px title (34px on mobile) 16px below the label, and full-width
+   slides 229px tall (984 x 229 at 1024, 350 x 229 at 390) 56px below the title. */
 @media (max-width: 1199px) {
-  .title {
-    font-size: 48px;
-    line-height: 1.1;
-  }
-}
-
-@media (max-width: 767px) {
   .section {
-    padding: 60px 0;
+    padding: 80px 0;
   }
 
   .title {
-    font-size: 36px;
+    margin-top: 16px;
+    font-size: 54px;
+    line-height: 54px;
   }
 
   .viewport {
-    margin: 40px 20px 0;
+    margin: 56px 20px 0;
   }
 
   .item {
-    flex-basis: 280px;
-    height: 196px;
+    flex-basis: calc(100vw - 40px);
+    height: 229px;
+  }
+}
+
+/* The reference title is 54px at 1024 and 34px (one line at 768) below that. */
+@media (max-width: 1023px) {
+  .title {
+    font-size: 34px;
+    line-height: 34px;
   }
 }

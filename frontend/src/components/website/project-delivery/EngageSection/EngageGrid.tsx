@@ -15,17 +15,22 @@ export function EngageGrid({ children }: { children: ReactNode }) {
   const gridRef = useRef<HTMLUListElement>(null);
   const reduced = usePrefersReducedMotion();
 
+  // Desktop only (1200px+): below that the cards are stacked and not pinned. matchMedia reverts the timeline,
+  // its ScrollTrigger and the inline transforms when the breakpoint changes.
   useGSAP(
     () => {
       const stage = stageRef.current;
       const grid = gridRef.current;
       if (!stage || !grid || reduced) return;
-      const timeline = gsap.timeline({ scrollTrigger: { trigger: stage, start: "top 35%", end: "top -32%", scrub: 1 } });
-      gsap.utils.toArray<HTMLElement>("[data-engage-card]", grid).forEach((card) => {
-        const fromX = card.dataset.side === "left" ? 196 : -196;
-        const icon = card.querySelector<HTMLElement>("[data-engage-icon]");
-        timeline.fromTo(card, { x: fromX, opacity: 0.2 }, { x: 0, opacity: 1, ease: "none", duration: 1 }, 0);
-        if (icon) timeline.fromTo(icon, { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, ease: "power1.inOut", duration: 1 }, 0);
+      const media = gsap.matchMedia();
+      media.add("(min-width: 1200px)", () => {
+        const timeline = gsap.timeline({ scrollTrigger: { trigger: stage, start: "top 35%", end: "top -32%", scrub: 1 } });
+        gsap.utils.toArray<HTMLElement>("[data-engage-card]", grid).forEach((card) => {
+          const fromX = card.dataset.side === "left" ? 196 : -196;
+          const icon = card.querySelector<HTMLElement>("[data-engage-icon]");
+          timeline.fromTo(card, { x: fromX, opacity: 0.2 }, { x: 0, opacity: 1, ease: "none", duration: 1 }, 0);
+          if (icon) timeline.fromTo(icon, { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, ease: "power1.inOut", duration: 1 }, 0);
+        });
       });
     },
     { scope: stageRef, dependencies: [reduced] },

@@ -139,14 +139,16 @@
 }
 
 @media (max-width: 1199px) {
+  /* Reference at 768: heading starts about 120px below the section top, the last card ends 150px above the bottom. */
   .section {
-    padding: 100px 0 200px;
+    padding: 120px 0 150px;
   }
 
   .header {
     margin-left: 0;
     flex-direction: column;
     align-items: flex-start;
+    gap: 24px;
   }
 
   .cta {
@@ -154,39 +156,64 @@
   }
 
   .title {
-    font-size: 48px;
+    font-size: 40px;
     line-height: 1.1;
   }
 
-  /* Below 1200px the reference was not measured, so the cards are not pinned: the stage takes the grid's height. */
+  /* Below 1200px the reference stacks the cards full width, not pinned: the stage takes the grid's height. */
   .stage {
     width: 100%;
     height: auto;
-    margin-top: 69px;
-  }
-
-  /* Below 1200px the photo sits above the cards at full width (not measured on the reference). */
-  .grid > li:nth-child(n) {
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  .photo {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    height: 320px;
+    margin-top: 40px;
   }
 
   .grid {
     position: static;
     width: 100%;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+    column-gap: 0;
+  }
+
+  /* Reference order: Virtual Studio, Staff Augmentation, photo (centred, 370 × 413), Lump-sum, Business Centre.
+     The options array lists Lump-sum second (desktop right column), so the stacked order is set here. */
+  .grid > li:nth-child(n) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .grid > li:nth-child(3) {
+    order: 2;
+  }
+
+  .grid > li:nth-child(2) {
+    order: 4;
+  }
+
+  .grid > li:nth-child(4) {
+    order: 5;
+  }
+
+  .photo {
+    grid-row: auto;
+    order: 3;
+    justify-self: center;
+    width: min(370px, 100%);
+    aspect-ratio: 370 / 413;
   }
 
   .card {
     height: auto;
-    min-height: 240px;
+  }
+
+  .cardCopy {
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .cardBody {
+    max-width: 267px;
+    line-height: 21px;
   }
 }
 
@@ -197,9 +224,5 @@
 
   .title {
     font-size: 36px;
-  }
-
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

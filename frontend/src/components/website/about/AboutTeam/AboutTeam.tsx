@@ -46,7 +46,7 @@ export function AboutTeam() {
                   <div className={styles.leaderInfo}>
                     <p className={styles.name}>{person.name}</p>
                     <p className={styles.role}>{person.role}</p>
-                    {person.location ? <p className={styles.role}>{person.location}</p> : null}
+                    {person.location ? <p className={`${styles.role} ${styles.location}`}>{person.location}</p> : null}
                   </div>
                 </li>
               ))}

@@ -47,9 +47,10 @@
   color: var(--bgx-color-body);
 }
 
+/* Reference (1024 and 390, measured): 60px section padding, title 32px at 1024 and 24px at 390, both on 1.2 line height. */
 @media (max-width: 1199px) {
   .section {
-    padding-block: 80px;
+    padding-block: 60px;
   }
 
   .reveal {
@@ -57,15 +58,19 @@
   }
 
   .title {
-    font-size: 34px;
+    font-size: 32px;
     line-height: 1.2;
   }
 }
 
-@media (max-width: 767px) {
+/* The reference title is 32px at 1024 and 24px at 768 and below. */
+@media (max-width: 1023px) {
   .title {
-    font-size: 28px;
+    font-size: 24px;
   }
+}
+
+@media (max-width: 767px) {
 
   .body {
     font-size: 18px;

@@ -88,21 +88,66 @@
   color: #f6f6f6;
 }
 
+/* Reference (1024, measured): one column of 972px photos, 421px tall, on a 400px pitch, so each card overlaps the one before by
+   21px (the later card paints on top). Heading title 54px, 60px above the label, 50px below the last photo. */
 @media (max-width: 1199px) {
-  .title {
-    font-size: 56px;
-    line-height: 56px;
-    letter-spacing: -2.8px;
+  .section {
+    padding-top: 60px;
+    padding-bottom: 50px;
   }
 
-  .section {
-    padding-bottom: 120px;
+  .heading {
+    grid-column: auto;
+    padding-bottom: 5px;
+  }
+
+  .label {
+    margin-bottom: 16px;
+  }
+
+  .title {
+    font-size: 54px;
+    line-height: 54px;
+    letter-spacing: -2.7px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* Reference: the title box is the container width (280px at 320), so it wraps the same way. */
+  .title {
+    max-width: 600px;
+    margin-right: -6px;
+  }
+
+  .card {
+    height: 421px;
+  }
+
+  .card:not(:last-child) {
+    margin-bottom: -21px;
+  }
+
+  .name {
+    inset: auto 20px 20px 20px;
   }
 }
 
+/* The reference title is 54px at 1024 and 34px at 768 and below. */
+@media (max-width: 1023px) {
+  .title {
+    font-size: 34px;
+    line-height: 34px;
+    letter-spacing: -1.7px;
+  }
+}
+
+/* Reference (390): the same 421px photos on the 400px pitch as at 1024, at the container width less 52px. */
 @media (max-width: 767px) {
   .section {
-    padding-top: 80px;
+    padding-top: 60px;
   }
 
   .grid {
@@ -111,16 +156,6 @@
 
   .heading {
     grid-column: auto;
-    padding-bottom: 32px;
-  }
-
-  .title {
-    font-size: 44px;
-    line-height: 48px;
-    letter-spacing: -2.2px;
-  }
-
-  .card {
-    height: 320px;
+    padding-bottom: 5px;
   }
 }

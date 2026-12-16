@@ -72,15 +72,17 @@ export function ServiceShowcase({ items }: { items: readonly ServiceOverviewItem
           </ol>
           <div className={styles.stage} aria-hidden="true">
             {items.map((item, index) => (
-              <Image
-                key={item.number}
-                src={item.image}
-                alt=""
-                fill
-                sizes="(min-width: 1200px) 679px, 100vw"
-                loading={index === 0 ? "eager" : "lazy"}
-                className={joinClasses(styles.stageImage, index === active && styles.stageImageActive)}
-              />
+              // next/image "fill" needs an absolutely positioned parent, so each photo sits in a frame inside the sticky stage.
+              <div key={item.number} className={styles.stageFrame}>
+                <Image
+                  src={item.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1200px) 679px, 100vw"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  className={joinClasses(styles.stageImage, index === active && styles.stageImageActive)}
+                />
+              </div>
             ))}
           </div>
         </div>

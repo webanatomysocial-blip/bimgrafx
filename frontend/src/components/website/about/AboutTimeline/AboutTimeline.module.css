@@ -114,9 +114,11 @@
   color: #707070;
 }
 
+/* Reference (390, measured): the cards keep the desktop size (352px card, 288 x 148 photo) in a horizontal track that runs
+   past the viewport edge; the section has 110px padding above and below. */
 @media (max-width: 1199px) {
   .section {
-    padding: 120px 0 80px;
+    padding: 110px 0;
   }
 
   .controls {
@@ -130,26 +132,12 @@
 }
 
 @media (max-width: 767px) {
-  .section {
-    padding: 80px 0 60px;
-  }
-
   .title {
-    font-size: 40px;
+    font-size: 34px;
+    line-height: 34px;
   }
 
   .track {
-    margin-top: 40px;
-  }
-
-  .card {
-    flex-basis: 280px;
-    padding: 24px 24px 24px;
-  }
-
-  .media {
-    width: 100%;
-    max-width: 232px;
-    height: 120px;
+    margin-top: 64px;
   }
 }

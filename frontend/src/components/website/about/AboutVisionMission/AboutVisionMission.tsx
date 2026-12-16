@@ -1,15 +1,35 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import { Container } from "@/components/website/shared/Container/Container";
 import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import { SectionLabel } from "@/components/website/shared/SectionLabel/SectionLabel";
 import { visionMission } from "@/content/website";
 import styles from "./AboutVisionMission.module.css";
 
-// Two-column block: the heading on the left, a two-item accordion on the right. One item is open at a time; Vision starts open.
+const TABLET_QUERY = "(max-width: 1199px)";
+
+function subscribeToTablet(onChange: () => void) {
+  const query = window.matchMedia(TABLET_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+// Server and first client render use the desktop value (false), so hydration matches on every width.
+function useIsTablet() {
+  return useSyncExternalStore(
+    subscribeToTablet,
+    () => window.matchMedia(TABLET_QUERY).matches,
+    () => false,
+  );
+}
+
+// Two-column block: the heading on the left, a two-item accordion on the right. One item is open at a time.
+// Reference: Vision starts open on desktop; below 1200px both items start closed. A click overrides the default.
 export function AboutVisionMission() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [choice, setChoice] = useState<number | null | undefined>(undefined);
+  const isTablet = useIsTablet();
+  const openIndex = choice === undefined ? (isTablet ? null : 0) : choice;
   const baseId = useId();
 
   return (
@@ -31,7 +51,7 @@ export function AboutVisionMission() {
                   className={styles.trigger}
                   aria-expanded={expanded}
                   aria-controls={panelId}
-                  onClick={() => setOpenIndex(expanded ? null : index)}
+                  onClick={() => setChoice(expanded ? null : index)}
                 >
                   <span className={styles.number}>{item.number}</span>
                   <span className={styles.name}>{item.title}</span>

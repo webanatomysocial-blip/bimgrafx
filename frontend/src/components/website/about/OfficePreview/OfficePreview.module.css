@@ -16,7 +16,8 @@
   position: sticky;
   top: 0;
   width: 100%;
-  aspect-ratio: 1440 / 899;
+  /* Reference: the photo is a fixed 899px tall at every width (1200px frame with the room), so it does not grow at 1920. */
+  height: 899px;
   /* Initial state: the centred window the reference shows before scrolling. */
   clip-path: inset(230px 26.7265% 230px 26.7265%);
 }
@@ -64,10 +65,3 @@
   }
 }
 
-/* Reference: the photo is a fixed 899px tall at desktop (1200px frame with the room), so it does not grow at 1920. */
-@media (min-width: 1200px) {
-  .media {
-    aspect-ratio: auto;
-    height: 899px;
-  }
-}
