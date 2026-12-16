@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { BusinessDevelopment } from "@/components/website/contact/BusinessDevelopment/BusinessDevelopment";
 import { ContactEnquiry } from "@/components/website/contact/ContactEnquiry/ContactEnquiry";
 import { ContactFaq } from "@/components/website/contact/ContactFaq/ContactFaq";
-import { ContactHero } from "@/components/website/contact/ContactHero/ContactHero";
+import { PageHero } from "@/components/website/shared/PageHero/PageHero";
+import { contactHero } from "@/content/website";
 import { renderLiveOrFailBuild } from "@/lib/cms/fallback";
 import { getServices } from "@/lib/cms/cached";
 import { getPageMetadata } from "@/lib/seo/metadata";
@@ -26,7 +27,14 @@ export default async function ContactPage() {
 
   return (
     <>
-      <ContactHero />
+      <PageHero
+        titleId="contact-title"
+        title={contactHero.title}
+        intro={contactHero.intro}
+        ctaLabel={contactHero.ctaLabel}
+        ctaHref={contactHero.ctaHref}
+        image={contactHero.image}
+      />
       <ContactEnquiry
         socialLinks={settings?.socialLinks ?? []}
         contactEmail={settings?.contactEmail ?? null}

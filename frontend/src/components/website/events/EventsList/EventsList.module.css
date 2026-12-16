@@ -1,0 +1,82 @@
+/* Measured on the reference at 1440px: the card is 680px wide (half the content width), the image 680 x 382,
+   the title 8px below the image (Inter 16px 500), and "Read More »" on the same row at the right edge (Inter 14px 500). */
+.section {
+  position: relative;
+  padding-top: 100px;
+  /* Measured: the reference puts the Offices label 265px below the card title (150px at 390px), and this section carries that space. */
+  padding-bottom: 150px;
+}
+
+.section .gridLines {
+  --grid-line: rgb(0 0 0 / 0.11);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  min-width: 0;
+}
+
+.media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2048 / 1148;
+  overflow: hidden;
+  background: var(--bgx-color-placeholder);
+}
+
+.image {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 22.4px;
+  letter-spacing: -0.64px;
+  color: var(--bgx-color-text);
+}
+
+.more {
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+  color: var(--bgx-color-body);
+  white-space: nowrap;
+}
+
+@media (min-width: 1200px) {
+  .section {
+    padding-top: 120px;
+    padding-bottom: 265px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

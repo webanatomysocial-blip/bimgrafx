@@ -74,6 +74,15 @@ The menu toggle square is not a file. It is drawn inline in `SiteMenu.tsx` from 
 
 Social platforms without a glyph (X and any other) show their CMS label as text. The footer "Follow" list shows the reference's four platform names as text; each becomes a link only when the CMS holds a URL for it.
 
+## Events
+
+| Local path | Original URL | Format | Original size | Served size | Usage | Original vs served |
+| --- | --- | --- | --- | --- | --- | --- |
+| `events/hero.webp` | `https://framerusercontent.com/images/IM7jiTjliPGTKAV1Zx6XmgHmAgY.jpg` | Original JPEG. Served: WebP q72 | 1600 x 1667 | 1600 x 1667 (423 KB) | Events hero photo. Covers the 1440 x 900 band, centre crop. Preloaded | Optimised (format only, no resize) |
+| `events/aia-florida-2026.webp` | `https://framerusercontent.com/images/STXCrvAQbsUEwkEXQNvpBrcXxCk.png` | Original PNG (flyer, flat colours, text). Served: WebP q90 | 2048 x 1148 | 2048 x 1148 (228 KB) | Event card image, AIA Florida 2026. Shown 680 x 382 (16:9, no crop) | Optimised (format only, no resize) |
+
+The event flyer shows the event date, hours, booth and venue as text in the image. The page does not repeat them as text, so they are not verified by the page itself.
+
 ## Contact
 
 | Local path | Original URL | Format | Original size | Served size | Usage | Original vs served |

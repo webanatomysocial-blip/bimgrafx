@@ -196,8 +196,8 @@ test.describe("mobile transitions", () => {
 });
 
 test.describe("noindex and sitemap for pages under development", () => {
-  test("About and Contact are noindex and are not listed in the sitemap", async ({ request, page, watch }) => {
-    for (const path of ["/about", "/contact"]) {
+  test("About, Contact and Events are noindex and are not listed in the sitemap", async ({ request, page, watch }) => {
+    for (const path of ["/about", "/contact", "/events"]) {
       const response = await request.get(path);
       expect(response.ok()).toBeTruthy();
       expect(await response.text()).toMatch(/<meta name="robots" content="noindex, nofollow"/);
@@ -205,6 +205,6 @@ test.describe("noindex and sitemap for pages under development", () => {
     const sitemap = await request.get("/sitemap.xml");
     expect(sitemap.ok()).toBeTruthy();
     const xml = await sitemap.text();
-    expect(xml).not.toMatch(/\/about<\/loc>|\/contact<\/loc>/);
+    expect(xml).not.toMatch(/\/about<\/loc>|\/contact<\/loc>|\/events<\/loc>/);
   });
 });

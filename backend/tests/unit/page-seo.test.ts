@@ -30,10 +30,10 @@ describe("static page registry", () => {
     for (const page of pages) assert.match(page.path, /^\/[a-z0-9/-]*$/, page.key);
   });
 
-  it("reads the generated manifest: home and the About and Contact shells are active, the rest planned", () => {
+  it("reads the generated manifest: home, About, Contact and Events are active, the rest planned", () => {
     assert.deepEqual(
       getStaticPages().filter((p) => p.status === "active").map((p) => p.key).sort(),
-      ["about", "contact", "home"],
+      ["about", "contact", "events", "home"],
     );
     assert.equal(home.seoIntegrated, true);
     assert.equal(findStaticPage("services")?.status, "planned");

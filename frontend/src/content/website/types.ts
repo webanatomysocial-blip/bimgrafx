@@ -94,3 +94,15 @@ export interface SectionCopy {
   ctaHref?: string | null;
   note?: string;
 }
+
+export interface EventItem {
+  id: string;
+  order: number;
+  title: string;
+  /** Local path under public/. */
+  image: string;
+  imageWidth: number;
+  imageHeight: number;
+  /** Null until an event detail page is approved. The reference "Read More" link has no approved target yet. */
+  detailHref: string | null;
+}

@@ -5,7 +5,7 @@ const livePaths = new Set(publicPages.pages.filter((page) => page.status === "ac
 
 // Pages that exist as shells but are not approved. They are noindex and never listed in the sitemap.
 // Remove a path here only when its design is approved and its SEO setting is checked.
-export const UNDER_DEVELOPMENT_PATHS = new Set(["/about", "/contact"]);
+export const UNDER_DEVELOPMENT_PATHS = new Set(["/about", "/contact", "/events"]);
 
 export const UNDER_DEVELOPMENT_ROBOTS = { index: false, follow: false } as const;
 

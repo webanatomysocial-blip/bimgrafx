@@ -21,9 +21,9 @@ Navigation labels are separate from paths. The label "What we offer" is shown wh
 | `/insights` | `blog` | Planned | "Blogs" in the menu and "Insights" in the footer. The key stays `blog` |
 | `/insights/[slug]` | none (CMS detail) | Not built | Article detail, from the CMS. Not in the manifest |
 | `/careers` | `careers` | Planned | "Careers" in the menu |
-| `/events` | `events` | Planned | Static. "Events" in the menu |
+| `/events` | `events` | Built, not approved (noindex) | Static. One event from the reference. "Events" in the menu |
 | `/timeline` | `timeline` | Planned | Static |
-| `/contact` | `contact` | Shell (under development) | |
+| `/contact` | `contact` | Built, not approved (noindex) | Reference design. Enquiry form cannot send yet |
 | `/privacy-policy` | `privacy-policy` | Planned | No content yet. Do not publish until approved |
 | `/terms-of-use` | `terms-of-use` | Planned | No content yet. Do not publish until approved |
 
@@ -59,12 +59,12 @@ Redirects are needed only for URLs that were published. None of these was, so no
 
 A redirect to a page that does not exist yet would turn a 404 into another 404, so the rule is added with the target page, not before. These rules go in `next.config.ts` under `redirects()`.
 
-## Shell pages (under development)
+## Pages under development (shell or not yet approved)
 
-`/about` and `/contact` exist as shells so that navigation can be tested end to end. Each shows the page name and an "Under development" label, and nothing else. A shell is not a finished page.
+`/about` is a shell: it shows the page name and an "Under development" label, and nothing else. `/contact` and `/events` are built from the reference but not approved, so they stay noindex and out of the sitemap like the shell. A page here is not final until it is approved.
 
 - Each has a sibling `seo.ts` with `indexable: false`, and its `page.tsx` forces `robots: noindex, nofollow` whatever the CMS says.
-- `UNDER_DEVELOPMENT_PATHS` in `lib/website/routes.ts` lists the shells. `app/sitemap.ts` leaves those paths out, so a CMS flag cannot add them.
+- `UNDER_DEVELOPMENT_PATHS` in `lib/website/routes.ts` lists these pages (`/about`, `/contact`, `/events`). `app/sitemap.ts` leaves those paths out, so a CMS flag cannot add them.
 - Admin SEO shows them as active, so their title and description can be set in advance. The noindex rule holds until the path is removed from the list.
 - To approve a page: build the design, remove its path from `UNDER_DEVELOPMENT_PATHS`, check its `seo.ts` indexable value, and run `npm run seo:check-pages`.
 
