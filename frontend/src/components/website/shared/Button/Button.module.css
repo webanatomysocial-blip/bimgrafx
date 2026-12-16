@@ -21,8 +21,39 @@
   color: var(--bgx-color-secondary-brand);
 }
 
+/* Label roll, measured on the reference CTA: the copy sits 56px below (52px box plus a 4px gap) and rolls up over --bgx-duration-roll. */
 .label {
+  position: relative;
+  display: block;
+  height: var(--bgx-button-height);
+  overflow: hidden;
   white-space: nowrap;
+}
+
+.face,
+.copy {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  transition: transform var(--bgx-duration-roll) var(--bgx-ease-standard);
+}
+
+.copy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform: translateY(calc(100% + 4px));
+}
+
+.button:is(a, button):hover .face,
+.button:is(a, button):focus-visible .face {
+  transform: translateY(calc(-100% - 4px));
+}
+
+.button:is(a, button):hover .copy,
+.button:is(a, button):focus-visible .copy {
+  transform: translateY(0);
 }
 
 /* Footer tone, measured on the reference footer CTA (280px wide at x 32). Two white cells with a 4px dark gap:
@@ -39,12 +70,15 @@
 }
 
 .button.footer .label {
-  display: flex;
-  align-items: center;
-  box-sizing: border-box;
   width: 224px;
-  padding-left: 20px;
   background: var(--bgx-color-white);
+}
+
+.button.footer .face,
+.button.footer .copy {
+  box-sizing: border-box;
+  width: 100%;
+  padding-left: 20px;
 }
 
 .button.footer .arrow {

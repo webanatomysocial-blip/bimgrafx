@@ -7,9 +7,22 @@ import { joinClasses } from "@/lib/join-classes";
 import { isCurrentRoute } from "@/lib/website/routes";
 import styles from "./AnimatedLink.module.css";
 
-// Hover and keyboard focus roll the label up and replace it with an identical copy. The copy is aria-hidden, so the link is announced once.
-export function AnimatedLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+// Default: hover and keyboard focus roll the label up and replace it with an identical copy. The copy is aria-hidden, so the link is announced once.
+// "underline": the footer links. The reference shows an underline on hover and no roll.
+export function AnimatedLink({ href, className, variant = "roll", children }: { href: string; className?: string; variant?: "roll" | "underline"; children: ReactNode }) {
   const pathname = usePathname();
+  if (variant === "underline") {
+    return (
+      <Link
+        href={href}
+        prefetch={false}
+        className={joinClasses(styles.underline, className)}
+        aria-current={isCurrentRoute(href, pathname) ? "page" : undefined}
+      >
+        {children}
+      </Link>
+    );
+  }
   return (
     // Prefetch is off: several destinations are not built yet, and prefetching them only logs 404s.
     <Link

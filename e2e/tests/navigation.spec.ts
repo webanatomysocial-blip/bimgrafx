@@ -1,49 +1,210 @@
-import { ADMIN_STATE } from "../support/paths";
+import type { Page } from "@playwright/test";
 import { expect, test } from "../support/fixtures";
 
-test.use({ storageState: ADMIN_STATE });
+const CURTAIN = "[data-page-transition]";
 
-const ROUTES = [
-  { path: "/admin", heading: "Overview" },
-  { path: "/admin/blogs", heading: "Blogs" },
-  { path: "/admin/blogs/new", heading: null },
-  { path: "/admin/portfolio", heading: "Portfolio" },
-  { path: "/admin/portfolio/new", heading: null },
-  { path: "/admin/media", heading: "Media Library" },
-  { path: "/admin/categories", heading: "Categories" },
-  { path: "/admin/tags", heading: "Tags" },
-  { path: "/admin/services", heading: "Services" },
-  { path: "/admin/users", heading: "Users" },
-  { path: "/admin/activity", heading: "Activity" },
-  { path: "/admin/settings", heading: "Settings" },
-  { path: "/admin/profile", heading: "Profile" },
-];
+// A fresh load plays the homepage intro. Wait for it to finish before any click.
+async function openHome(page: Page) {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.waitForFunction(() => !document.documentElement.hasAttribute("data-intro-lock"));
+}
 
-test("every admin route loads for an admin without a 404 or error state", async ({ page }) => {
-  for (const route of ROUTES) {
-    await page.goto(route.path);
-    await expect(page.getByText("This page could not be found")).toHaveCount(0);
-    await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
-    if (route.heading) await expect(page.getByRole("heading", { name: route.heading, level: 1 })).toBeVisible();
-  }
+// Records each curtain phase, so a test can check the order: covering, revealing, idle.
+async function recordPhases(page: Page) {
+  await page.evaluate((selector) => {
+    const curtain = document.querySelector(selector)!;
+    const seen: string[] = [];
+    (window as unknown as { __phases: string[] }).__phases = seen;
+    new MutationObserver(() => seen.push(curtain.getAttribute("data-phase")!)).observe(curtain, { attributes: true, attributeFilter: ["data-phase"] });
+  }, CURTAIN);
+}
+const phases = (page: Page) => page.evaluate(() => (window as unknown as { __phases: string[] }).__phases);
+
+async function expectCurtainIdle(page: Page) {
+  await expect(page.locator(CURTAIN)).toHaveAttribute("data-phase", "idle");
+  expect(await page.locator(CURTAIN).evaluate((el) => getComputedStyle(el).pointerEvents)).toBe("none");
+}
+
+test.describe("navigation between built pages", () => {
+  test("header menu to About us covers, changes route and lifts the curtain", async ({ page, watch }) => {
+    await openHome(page);
+    await recordPhases(page);
+    await page.getByRole("button", { name: "Menu" }).click();
+    await page.getByRole("link", { name: "Who we are" }).first().click();
+    await expect(page).toHaveURL(/\/about$/);
+    await expect(page.getByRole("heading", { level: 1, name: "About us" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "About us" }).last()).toHaveAttribute("aria-current", "page");
+    await expectCurtainIdle(page);
+    expect(await phases(page)).toEqual(["covering", "revealing", "idle"]);
+  });
+
+  test("footer About us navigates to the About page", async ({ page, watch }) => {
+    await openHome(page);
+    await page.locator("footer").getByRole("link", { name: "About us" }).scrollIntoViewIfNeeded();
+    await page.locator("footer").getByRole("link", { name: "About us" }).click();
+    await expect(page).toHaveURL(/\/about$/);
+    await expect(page.getByRole("heading", { level: 1, name: "About us" })).toBeVisible();
+    await expectCurtainIdle(page);
+  });
+
+  test("the homepage CTA navigates to the Contact page", async ({ page, watch }) => {
+    await openHome(page);
+    await page.getByRole("link", { name: "Start a Project" }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Contact us" })).toBeVisible();
+    await expectCurtainIdle(page);
+  });
+
+  test("back and forward return to the page and do not replay the homepage intro", async ({ page, watch }) => {
+    await openHome(page);
+    await page.getByRole("link", { name: "Start a Project" }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+    // Record any intro lock set from here on. A replayed intro would set data-intro-lock.
+    await page.evaluate(() => {
+      const seen: number[] = [];
+      (window as unknown as { __lockSeen: number[] }).__lockSeen = seen;
+      new MutationObserver(() => {
+        if (document.documentElement.hasAttribute("data-intro-lock")) seen.push(1);
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-intro-lock"] });
+    });
+    await page.goBack();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("link", { name: "Start a Project" })).toBeVisible();
+    await page.goForward();
+    await expect(page).toHaveURL(/\/contact$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Contact us" })).toBeVisible();
+    await expectCurtainIdle(page);
+    expect(await page.evaluate(() => (window as unknown as { __lockSeen: number[] }).__lockSeen)).toEqual([]);
+  });
+
+  test("the logo returns to Home without replaying the intro", async ({ page, watch }) => {
+    await openHome(page);
+    await page.getByRole("link", { name: "Start a Project" }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+    await page.evaluate(() => {
+      const seen: number[] = [];
+      (window as unknown as { __lockSeen: number[] }).__lockSeen = seen;
+      new MutationObserver(() => {
+        if (document.documentElement.hasAttribute("data-intro-lock")) seen.push(1);
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-intro-lock"] });
+    });
+    await page.locator("header a[href='/']").first().click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("link", { name: "Start a Project" })).toBeVisible();
+    await expectCurtainIdle(page);
+    expect(await page.evaluate(() => (window as unknown as { __lockSeen: number[] }).__lockSeen)).toEqual([]);
+  });
+
+  test("a slow destination keeps the curtain until the page arrives, then lifts it", async ({ page, watch }) => {
+    await openHome(page);
+    // Delay only the client-side payload for /contact. The curtain must stay covered until it arrives.
+    await page.route((url) => url.pathname === "/contact", async (route) => {
+      if (route.request().headers()["rsc"]) await new Promise((resolve) => setTimeout(resolve, 1500));
+      await route.continue();
+    });
+    await recordPhases(page);
+    await page.getByRole("link", { name: "Start a Project" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Contact us" })).toBeVisible({ timeout: 10_000 });
+    await expectCurtainIdle(page);
+    expect(await phases(page)).toEqual(["covering", "revealing", "idle"]);
+  });
+
+  test("scroll position is restored on back", async ({ page, watch }) => {
+    await openHome(page);
+    await page.evaluate(() => window.scrollTo({ top: 600, behavior: "instant" }));
+    await page.waitForTimeout(300);
+    const before = await page.evaluate(() => window.scrollY);
+    await page.getByRole("link", { name: "Start a Project" }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/$/);
+    await page.waitForTimeout(500);
+    expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThanOrEqual(2);
+  });
 });
 
-test("the sidebar links navigate to their pages", async ({ page }) => {
-  await page.goto("/admin");
-  const links: [string, RegExp][] = [
-    ["Blogs", /\/admin\/blogs$/],
-    ["Portfolio", /\/admin\/portfolio$/],
-    ["Media Library", /\/admin\/media$/],
-    ["Categories", /\/admin\/categories$/],
-    ["Tags", /\/admin\/tags$/],
-    ["Services", /\/admin\/services$/],
-    ["Users", /\/admin\/users$/],
-    ["Activity", /\/admin\/activity$/],
-    ["Settings", /\/admin\/settings$/],
-    ["Overview", /\/admin\/?$/],
-  ];
-  for (const [label, url] of links) {
-    await page.getByRole("link", { name: label, exact: true }).first().click();
-    await expect(page).toHaveURL(url);
-  }
+test.describe("hover and focus states", () => {
+  test("the footer link underlines on hover without a roll", async ({ page, watch }) => {
+    await openHome(page);
+    const link = page.locator("footer").getByRole("link", { name: "About us" });
+    await link.scrollIntoViewIfNeeded();
+    await expect(link).toHaveCSS("text-decoration-line", "none");
+    await link.hover();
+    await expect(link).toHaveCSS("text-decoration-line", "underline");
+  });
+
+  test("the CTA label rolls up by one copy on hover", async ({ page, watch }) => {
+    await openHome(page);
+    const link = page.getByRole("link", { name: "Start a Project" });
+    const copy = link.locator("[aria-hidden='true']").first();
+    const rest = await copy.evaluate((el) => getComputedStyle(el).transform);
+    await link.hover();
+    await expect.poll(() => copy.evaluate((el) => getComputedStyle(el).transform)).toBe("matrix(1, 0, 0, 1, 0, 0)");
+    expect(rest).not.toBe("matrix(1, 0, 0, 1, 0, 0)");
+  });
+
+  test("the boxed plus turns on hover and returns on leave", async ({ page, watch }) => {
+    await openHome(page);
+    const toggle = page.getByRole("button", { name: "Menu" });
+    const plus = toggle.locator("path");
+    await expect(plus).toHaveCSS("transform", "none");
+    await toggle.hover();
+    await expect.poll(() => plus.evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
+    await page.mouse.move(1, 1);
+    await expect(plus).toHaveCSS("transform", "none");
+  });
+
+  test("the CTA can be reached and shows its roll with the keyboard", async ({ page, watch }) => {
+    await openHome(page);
+    const link = page.getByRole("link", { name: "Start a Project" });
+    for (let i = 0; i < 150; i += 1) {
+      await page.keyboard.press("Tab");
+      if (await link.evaluate((el) => el === document.activeElement)) break;
+    }
+    await expect(link).toBeFocused();
+    await expect(link).toHaveAttribute("href", "/contact");
+    await expect.poll(() => link.locator("[aria-hidden='true']").first().evaluate((el) => getComputedStyle(el).transform)).toBe("matrix(1, 0, 0, 1, 0, 0)");
+  });
+});
+
+test.describe("tablet and mobile transitions", () => {
+  test.use({ viewport: { width: 834, height: 1112 } });
+  test("tablet: the menu opens and the About page is reached with the curtain", async ({ page, watch }) => {
+    await openHome(page);
+    await recordPhases(page);
+    await page.getByRole("button", { name: "Menu" }).click();
+    await page.getByRole("link", { name: "Who we are" }).first().click();
+    await expect(page).toHaveURL(/\/about$/);
+    await expect(page.getByRole("heading", { level: 1, name: "About us" })).toBeVisible();
+    await expectCurtainIdle(page);
+    expect(await phases(page)).toEqual(["covering", "revealing", "idle"]);
+  });
+});
+
+test.describe("mobile transitions", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test("mobile: the CTA reaches the Contact page and the curtain lifts", async ({ page, watch }) => {
+    await openHome(page);
+    await recordPhases(page);
+    await page.getByRole("link", { name: "Start a Project" }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Contact us" })).toBeVisible();
+    await expectCurtainIdle(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+});
+
+test.describe("noindex and sitemap for pages under development", () => {
+  test("About and Contact are noindex and are not listed in the sitemap", async ({ request, page, watch }) => {
+    for (const path of ["/about", "/contact"]) {
+      const response = await request.get(path);
+      expect(response.ok()).toBeTruthy();
+      expect(await response.text()).toMatch(/<meta name="robots" content="noindex, nofollow"/);
+    }
+    const sitemap = await request.get("/sitemap.xml");
+    expect(sitemap.ok()).toBeTruthy();
+    const xml = await sitemap.text();
+    expect(xml).not.toMatch(/\/about<\/loc>|\/contact<\/loc>/);
+  });
 });

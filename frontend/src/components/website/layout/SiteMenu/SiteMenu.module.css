@@ -41,7 +41,13 @@
 .plus {
   transform-box: view-box;
   transform-origin: 12px 12px;
-  transition: transform var(--bgx-duration-base) var(--bgx-ease-standard);
+  transition: transform var(--bgx-duration-plus) var(--bgx-ease-standard);
+}
+
+/* Reference (measured): on hover the plus turns 90 degrees in about 300ms and turns back on leave. Open state wins (below). */
+.menu .toggle:hover .plus,
+.menu .toggle:focus-visible .plus {
+  transform: rotate(90deg);
 }
 
 .menu .toggle[aria-expanded="true"] .plus {

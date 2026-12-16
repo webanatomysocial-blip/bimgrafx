@@ -8,7 +8,7 @@
 .face,
 .faceRolled {
   display: block;
-  transition: transform var(--bgx-duration-base) var(--bgx-ease-standard);
+  transition: transform var(--bgx-duration-link-roll) var(--bgx-ease-standard);
 }
 
 .faceRolled {
@@ -25,4 +25,16 @@
 .link:hover .faceRolled,
 .link:focus-visible .faceRolled {
   transform: translateY(0);
+}
+
+/* Footer links: underline on hover and keyboard focus, no colour change (reference). Applied at once, no transition. */
+.underline {
+  text-decoration-line: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.underline:hover,
+.underline:focus-visible {
+  text-decoration-line: underline;
 }

@@ -200,7 +200,7 @@ Other breakpoints (1024, 1280, 1440, 1920) are listed in the brief. They are rea
 | `SplitGrid` | `shared/Grid` | `label`, `children` | Label left, content right, from 1200px |
 | `Button` | `shared/Button` | `href`, `variant` (`light`, `dark`, `outline`), `arrow`, `onClick` | Renders `Link` when `href` is set, otherwise `button` |
 | `TextLink` | `shared/TextLink` | `href` | Underlined inline link |
-| `AnimatedLink` | `shared/AnimatedLink` | `href` | Hover and focus roll the label up. The copy is `aria-hidden`. CSS only. |
+| `AnimatedLink` | `shared/AnimatedLink` | `href`, `variant` (`roll` default, or `underline` for footer links) | Hover and focus roll the label up (`roll`) or underline it (`underline`). The copy is `aria-hidden`. CSS only. Gates the route and sets `aria-current`. |
 | `Badge` | `shared/Badge` | `tone` (`default`, `inverse`) | Placeholder styling |
 | `ImageWrapper` | `shared/ImageWrapper` | `ratio` (CSS value, e.g. `"667 / 405"`) | Use with `next/image` and `fill` |
 | `Divider` | `shared/Divider` | `tone` (`light`, `dark`) | |
@@ -296,7 +296,7 @@ Not yet verified: keyboard-only navigation through the full header, the mobile m
 | Menu overlay contents | Not opened. Clicking the "Menu" text did not open it in the reference. | Inspect again with a ref-based click before the header is finished. |
 | Button box | Desktop CTA measured: background `#f6f6f6`, label `#222a35` (Inter 16px 600), 52px tall, 20px side padding, square corners. The arrow block size and the white button on the blue band are only partly captured. | `Button` uses the measured values. Confirm the arrow block at 1440px. |
 | Card border and background colours other than the mint card | Not captured | Confirm when service and blog cards are built. |
-| Hover states | Not measured | `AnimatedLink` uses a roll effect, inferred from the duplicated label in the DOM. Confirm by hovering in the reference. |
+| Hover states | Measured in round 5 | Roll (menu link, CTA, directions), underline (footer links), 90-degree turn (boxed plus). See PUBLIC-MOTION-SPEC §8. |
 | Transition durations and easing | Not measured | Placeholders in tokens (section 3). |
 | Featured heading size below 1280px | 81.4075px measured at 1280px and 1440px. Not measured at 1200–1279px or at tablet and mobile widths (the element is not a single leaf there). | Tokens use 81.4075px from 1200px and 40px below. Confirm at 1200px and 768px. |
 | Header position and behaviour | Sticky is assumed. Fixed vs sticky and the background over light sections were not checked. | Check by scrolling the reference. |

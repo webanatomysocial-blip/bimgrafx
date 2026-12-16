@@ -61,6 +61,8 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const reveal = useCallback(() => {
     if (!busy.current) return;
     clearTimers();
+    // The destination is on screen: a click during the reveal may start the next transition.
+    busy.current = false;
     setPhase("revealing");
     later(finish, transitionTiming.reveal);
   }, [clearTimers, later, finish]);
@@ -77,12 +79,14 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       const url = transitionTarget(event, anchor, new URL(window.location.href));
       if (!url) return;
       event.preventDefault();
-      if (busy.current) return; // a second click during the curtain does nothing
+      if (busy.current) return; // a second click while covering does nothing
       // Reduced motion still navigates inside the app (no full reload), just without the curtain.
       if (reduced) {
         router.push(url.pathname + url.search);
         return;
       }
+      clearTimers(); // cancels a pending reveal from an earlier transition
+      pushed.current = false;
       busy.current = true;
       window.dispatchEvent(new Event("bgx:transition-start"));
       setPhase("covering");

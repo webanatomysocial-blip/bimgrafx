@@ -3,6 +3,12 @@ import publicPages from "@/generated/public-pages.json";
 // Source: the page manifest generated from the routes (npm run seo:sync-pages). A route is live only when a page exists.
 const livePaths = new Set(publicPages.pages.filter((page) => page.status === "active").map((page) => page.path));
 
+// Pages that exist as shells but are not approved. They are noindex and never listed in the sitemap.
+// Remove a path here only when its design is approved and its SEO setting is checked.
+export const UNDER_DEVELOPMENT_PATHS = new Set(["/about", "/contact"]);
+
+export const UNDER_DEVELOPMENT_ROBOTS = { index: false, follow: false } as const;
+
 /** True for an internal path that has no page yet. External, mail, phone and hash-only values are never unbuilt. */
 export function isUnbuiltRoute(href: string): boolean {
   if (!href.startsWith("/")) return false;

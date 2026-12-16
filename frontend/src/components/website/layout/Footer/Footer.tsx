@@ -23,7 +23,7 @@ export async function Footer() {
 
   const renderNavItem = (item: NavItem) =>
     item.href ? (
-      <AnimatedLink href={item.href} className={styles.link}>
+      <AnimatedLink href={item.href} className={styles.link} variant="underline">
         {item.label}
       </AnimatedLink>
     ) : (

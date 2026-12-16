@@ -71,8 +71,8 @@ Items marked "text only" render as plain text, not links, so no route is invente
 
 ## 3. Hover and focus
 
-- **Menu link hover:** the label rolls up and an identical copy takes its place (a text roll). The colour stays white. This matches the existing `AnimatedLink`. The roll takes about 300ms in the reference.
-- **CTA hover** ("Start a Project"): measured on the reference. Hovered with a real pointer: background, label colour and arrow transform did not change, and no animation was running. Treated as static (verified).
+- **Menu link hover:** the label rolls up and an identical copy takes its place (a text roll). The colour stays white. This matches the existing `AnimatedLink`. Round 5 measured about 300ms and about 20px of travel.
+- **CTA hover** ("Start a Project"): the label rolls up 56px over about 450ms (round 5). Background, label colour and arrow do not change. An earlier round recorded this as static; that was wrong, because it measured the colour and arrow only.
 - **Focus-visible:** not inspected in the reference. The site-wide focus ring (2px primary, 3px offset) is used.
 
 ## 4. Footer (1440px only)
@@ -131,8 +131,8 @@ Assets now in place are listed in `docs/PUBLIC-ASSETS.md`. These are still missi
 | Item | Used at | Current state |
 | --- | --- | --- |
 | X and LinkedIn icons | Menu contact block, footer Follow | No glyph in the reference sprite. Shown as text labels. |
-| Footer back-to-top icon and label | Footer navigation | Original vector (`icons/back-to-top.svg`) in a 48px square with a 1px `rgba(255,255,255,0.25)` border, 14px gap, Inter 16px 400 white label. Hover static (measured). |
-| Button arrow and hover movement | Hero and footer CTA | Original vector (`icons/cta-arrow.svg`). Hover static (measured). Label box width (239px in the reference) not applied. |
+| Footer back-to-top icon and label | Footer navigation | Original vector (`icons/back-to-top.svg`) in a 48px square with a 1px `rgba(255,255,255,0.25)` border, 14px gap, Inter 16px 400 white label. Hover static (measured in rounds 3 and 5). |
+| Button arrow and hover movement | Hero and footer CTA | Original vector (`icons/cta-arrow.svg`). The arrow does not move on hover. The label rolls up 56px (round 5). Label box width (239px in the reference) not applied. |
 | Menu open-state icon | Menu toggle | The reference open state was not verified. The plus icon stays the same. |
 | Mobile footer | Below 768px | Not in the reference DOM at 390px. Our own layout. |
 
@@ -230,3 +230,14 @@ Built in this round:
 - Social links with an empty URL are not clickable. Read in the code, not clicked in the browser this round.
 
 Not verified this round: Button and link hover against the reference at each width, social icon artwork, and footer link hover states. These keep the round-3 notes above.
+
+## 13. Round 5: hover interactions
+
+Measured by a per-frame probe (computed style and geometry) and checked with before, mid and after crops. The full table, with statuses, is in [PUBLIC-MOTION-SPEC.md](PUBLIC-MOTION-SPEC.md) §8.
+
+- **Verified and matched on localhost:** the CTA label roll (808 to 752px), the footer CTA roll (423.8 to 367.8px), the "Get directions" roll (21px), the boxed plus turn (90 degrees, about 300ms), and the footer underline.
+- **Corrected:** the CTA is not static on hover (see §3 above).
+- **Static, matched:** the header logo, the menu label text, back to top, footer brand logos and footer service text.
+- **Not verified:** the events section social icon (a pixel change with no DOM style change) and the footer social links' underline (inferred from the nav).
+- **Approximation:** the menu link roll is 18px against the reference's 20px, because the link box is 18px here and 22px in the reference.
+

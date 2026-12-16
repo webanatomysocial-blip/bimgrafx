@@ -121,14 +121,20 @@ test("back returns to the page with no curtain left over", async ({ page }) => {
 test("the menu marks the current page and shows unbuilt pages as text, not links", async ({ page }) => {
   await openHome(page);
   await page.getByRole("button", { name: "Menu" }).click();
-  const home = page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Home" });
+  const primary = page.getByRole("navigation", { name: "Primary" });
+  const home = primary.getByRole("link", { name: "Home" });
   await expect(home).toHaveAttribute("aria-current", "page");
-  await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Who we are" })).toHaveCount(0);
-  await expect(page.getByRole("navigation", { name: "Primary" }).getByText("Who we are", { exact: true }).first()).toBeVisible();
+  // "Who we are" has a shell page now, so it is a link. "Portfolio" has no page yet, so it is text.
+  await expect(primary.getByRole("link", { name: "Who we are" }).first()).toHaveAttribute("href", "/about");
+  await expect(primary.getByRole("link", { name: "Portfolio" })).toHaveCount(0);
+  await expect(primary.getByText("Portfolio", { exact: true }).first()).toBeVisible();
 });
 
 test("a homepage button to a page that is not built is not a link", async ({ page }) => {
   await openHome(page);
-  await expect(page.getByRole("link", { name: /Start a Project/ })).toHaveCount(0);
-  await expect(page.locator('[aria-disabled="true"]', { hasText: "Start a Project" })).toHaveCount(1);
+  // "Start a Project" goes to /contact, which has a shell page now, so it is a link.
+  await expect(page.getByRole("link", { name: /Start a Project/ })).toHaveAttribute("href", "/contact");
+  // A footer item with no page yet ("Design & PMC") is plain text, not a link.
+  await expect(page.locator("footer").getByRole("link", { name: "Design & PMC" })).toHaveCount(0);
+  await expect(page.locator("footer").getByText("Design & PMC", { exact: true })).toBeVisible();
 });

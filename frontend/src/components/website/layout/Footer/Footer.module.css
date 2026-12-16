@@ -92,6 +92,18 @@
   color: var(--bgx-color-text-inverse);
 }
 
+/* Social text links: underline on hover and focus, as the footer nav (reference). Inferred from the nav measurement. */
+.list a.link {
+  text-decoration-line: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.list a.link:hover,
+.list a.link:focus-visible {
+  text-decoration-line: underline;
+}
+
 /* Measured on the reference footer at 1440px: 48px square with a 1px rgba(255,255,255,0.25) border, 14px gap, Inter 16px 400 white label. */
 .backToTop {
   display: inline-flex;

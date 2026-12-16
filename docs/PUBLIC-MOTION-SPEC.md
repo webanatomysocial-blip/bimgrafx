@@ -40,7 +40,7 @@ One GSAP timeline, one set of values, in `introTiming`. The source is the file i
 
 - Photo fills the hero (`object-fit: cover`), with no motion.
 - The hero client ticker moves. Verified on the reference: 20px/s to the left, linear, no pause on hover, seamless loop. Here: two identical sets, 786px loop, 39.3s, `translate3d`. Reduced motion stops it and shows a static row that can be scrolled.
-- The CTA uses the existing `Button`. Hover is static: measured on the reference (no background, label colour, arrow transform or running animation change).
+- The CTA uses the existing `Button`. Hover rolls the label up by 56px (a 52px box plus a 4px gap) over `--bgx-duration-roll` (450ms). The copy is identical, so the resting look is unchanged. The arrow and background stay static. See §8.
 
 ## 3. Menu panel (`SiteMenu`)
 
@@ -98,3 +98,26 @@ Tests: `e2e/tests/transitions.spec.ts`.
 - The hero ticker is built from the verified values above. The width is capped at narrow desktop widths (1200 to 1425px) so the row never runs under the CTA.
 - The footer has no reveal or motion, because the reference's footer motion could not be verified.
 - The intro runs 5.0 s, plus the last frame. The brief's guidance (0 to 4.5 s) was a provisional sketch, and the stages follow it with the handoff at 4.5 s.
+
+## 8. Global hover interactions (round 5)
+
+Method: a per-frame probe of computed style and box geometry for each element, run on the Framer reference and on localhost at 1440 px, plus crops before, during and after hover. Values are from the probe unless marked otherwise. A DOM probe can miss changes made outside the probed element, so pixel crops were used as a second check.
+
+| Element | Reference | Localhost | Status |
+| --- | --- | --- | --- |
+| "Start a Project" and footer "Get in Touch" | Label rolls up 56px, about 450ms, ease-out. Copy identical. | 808 to 752px and 423.8 to 367.8px, about 450ms | Matches |
+| "Get directions" | Text and arrow roll up 21px, about 450ms | 90.2 to 69.2px | Matches |
+| Menu link (header and mobile list) | Label rolls up about 20px, about 300ms | 18px, 300ms (the box is 18px here and 22px in the reference) | Approximation: 2px less travel |
+| Boxed plus (menu toggle) | Turns 90 degrees in about 300ms on hover, back on leave | Turns 90 degrees in about 317ms, back on leave | Matches. Open state keeps the cross (-45 degrees) |
+| Footer navigation links | Underline on hover, no colour change, no transition | Underline on hover (pixel check), no colour change | Matches. Timing is instant, as in the reference |
+| Footer social text links | Not measured directly. Hover changes pixels | Underline, same as the nav | Inferred from the nav. Verify in a browser |
+| Header logo | No change | No change | Matches (static) |
+| Menu label text | No change | No change | Matches (static) |
+| Back to top | No change | No change | Matches (static) |
+| Footer brand logos and service text | No change (service text is not a link) | Not a link | Matches (static) |
+| Events section social icon (24px) | Pixel change, but the DOM probe found no style change | Not built here | Not verified. Not implemented |
+
+Keyboard focus: the same roll and underline apply on `:focus-visible`, and the plus turns on focus too. The reference's keyboard focus states were not measured, so these mirror the hover state.
+
+Not verified: the reference's menu-link duration (300ms is from one probe run), and whether the events social icon has a hover effect. Both need a check in a real browser.
+

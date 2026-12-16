@@ -134,6 +134,38 @@
   color: var(--bgx-color-text);
 }
 
+.directions {
+  position: relative;
+  overflow: hidden;
+  height: 19.2px;
+}
+
+.rollFace,
+.rollCopy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  transition: transform var(--bgx-duration-roll) var(--bgx-ease-standard);
+}
+
+.rollCopy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(21px);
+}
+
+.directions:hover .rollFace,
+.directions:focus-visible .rollFace {
+  transform: translateY(-21px);
+}
+
+.directions:hover .rollCopy,
+.directions:focus-visible .rollCopy {
+  transform: translateY(0);
+}
+
 .arrow {
   display: block;
   width: 18px;

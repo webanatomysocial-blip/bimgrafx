@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T12:18:00.584Z",
+  "generatedAt": "2026-12-16T04:42:37.311Z",
   "pages": [
     {
       "key": "home",
@@ -18,13 +18,26 @@
       "key": "about",
       "name": "About us",
       "path": "/about",
-      "status": "planned",
-      "seoIntegrated": false,
+      "status": "active",
+      "seoIntegrated": true,
       "defaults": {
         "title": "About us",
         "description": null,
-        "indexable": true,
-        "follow": true
+        "indexable": false,
+        "follow": false
+      }
+    },
+    {
+      "key": "contact",
+      "name": "Contact us",
+      "path": "/contact",
+      "status": "active",
+      "seoIntegrated": true,
+      "defaults": {
+        "title": "Contact us",
+        "description": null,
+        "indexable": false,
+        "follow": false
       }
     },
     {
@@ -35,19 +48,6 @@
       "seoIntegrated": false,
       "defaults": {
         "title": "Blog",
-        "description": null,
-        "indexable": true,
-        "follow": true
-      }
-    },
-    {
-      "key": "contact",
-      "name": "Contact us",
-      "path": "/contact",
-      "status": "planned",
-      "seoIntegrated": false,
-      "defaults": {
-        "title": "Contact us",
         "description": null,
         "indexable": true,
         "follow": true

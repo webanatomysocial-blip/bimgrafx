@@ -22,7 +22,13 @@ export function Button({ href, arrow = true, tone = "default", onClick, classNam
   const classes = joinClasses("type-button", styles.button, tone === "footer" && styles.footer, className);
   const content = (
     <>
-      <span className={styles.label}>{children}</span>
+      {/* Hover and focus roll the label up; the copy is identical and aria-hidden, so the name is read once. */}
+      <span className={styles.label}>
+        <span className={styles.face}>{children}</span>
+        <span className={styles.copy} aria-hidden="true">
+          {children}
+        </span>
+      </span>
       {arrow ? (
         <span className={styles.arrow} aria-hidden="true">
           {/* Original reference vector (sprite symbol 2047441354), stroke #222a35. */}

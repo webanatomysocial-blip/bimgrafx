@@ -35,9 +35,16 @@ export function OfficeLocations() {
                 <a className={styles.email} href={`mailto:${office.email}`}>
                   {office.email}
                 </a>
+                {/* Text and arrow roll together by one line (21px, measured on the reference). The copy is aria-hidden. */}
                 <a className={styles.directions} href={directions} target="_blank" rel="noopener noreferrer">
-                  Get directions
-                  <Image src="/assets/icons/cta-arrow.svg" alt="" width={18} height={18} unoptimized className={styles.arrow} />
+                  <span className={styles.rollFace}>
+                    Get directions
+                    <Image src="/assets/icons/cta-arrow.svg" alt="" width={18} height={18} unoptimized className={styles.arrow} />
+                  </span>
+                  <span className={styles.rollCopy} aria-hidden="true">
+                    Get directions
+                    <Image src="/assets/icons/cta-arrow.svg" alt="" width={18} height={18} unoptimized className={styles.arrow} />
+                  </span>
                 </a>
               </li>
             );
