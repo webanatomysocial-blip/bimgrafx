@@ -21,7 +21,7 @@ On the build machine (same Node major as the server, 22):
 npm install
 npm --prefix backend ci
 npm --prefix frontend ci
-BACKEND_URL=https://api.example.com npm run build   # BACKEND_URL is read at build time
+BACKEND_URL=https://api.example.com npm run build   # BACKEND_URL is read at build time, and the API must be running (see Deployment order)
 ```
 
 Then upload `backend/dist`, `backend/package.json`, the `database/` folder (the migration runner reads it), `frontend/.next`, `frontend/public` and `frontend/package.json`, plus production dependencies for both apps. Install dependencies on the server itself (`npm --prefix backend ci --omit=dev`) so Sharp gets the right native binary.
@@ -56,6 +56,34 @@ Media URLs are same-origin paths (`/uploads/...`). No media URL variable is need
 
 Set `LOGIN_RATE_LIMIT_MAX` only if you need a different limit. The E2E suite raises it on its own test server, and production keeps the default.
 
+## Deployment order (WHM / cPanel)
+
+The frontend build reads the API while it runs. It prerenders the public pages with their SEO metadata, site settings and the sitemap, so the API must be running and reachable from the machine that runs `next build`. If it is not, the build stops with `CMS API unreachable during the production build`. A build never stores fallback values as static pages. See [FRONTEND-INTEGRATION.md](FRONTEND-INTEGRATION.md) and the outage section in [STATIC-PAGE-SEO.md](STATIC-PAGE-SEO.md).
+
+Follow this order for a first deployment and for every release that changes the frontend:
+
+1. **Back up first.** Take a database dump and a copy of `UPLOAD_DIR`. Keep the current `frontend/.next` folder until the new build succeeds.
+2. **Database.** Run pending migrations (`npm --prefix backend run migrate`, or the dry run first). Do this before the API starts, so the API never runs against an older schema.
+3. **API.** Upload `backend/dist`, `backend/package.json` and `database/`. Install production dependencies on the host (`npm --prefix backend ci --omit=dev`). Set `NODE_ENV=production`, `PORT` and the other variables. Start the API from the application manager. Check `https://api.example.com/api/health` returns `200`, and that `https://api.example.com/api/seo/pages` returns JSON.
+4. **Frontend build.** Run the build on a machine that can reach the API at its public HTTPS address, after step 3:
+
+   ```bash
+   BACKEND_URL=https://api.example.com npm --prefix frontend run build
+   ```
+
+   The `prebuild` step also checks the page manifest (`seo:check-pages`). If the build fails, stop here. Do not upload anything, and keep the previous `.next` folder.
+5. **Upload the frontend.** Upload `frontend/.next`, `frontend/public` and `frontend/package.json`, and install production dependencies on the host.
+6. **Frontend start.** Restart the frontend application (`next start -p <PORT>`). Only restart it after the API is healthy.
+7. **Smoke check.** Check these return `200`: `/`, `/about`, `/contact`, `/sitemap.xml`, `/robots.txt` and `/admin/login`. Check the homepage `<title>` matches the saved SEO title. Sign in once over HTTPS.
+
+Rollback: restart the previous `frontend/.next` folder and the previous API build. The database migrations are not reversed automatically (see the migration notes in [DATABASE.md](DATABASE.md)).
+
+Things to check on the live host before launch, not yet verified:
+
+- A cached page that revalidates while the API is down. The request renders with fallback values, so confirm the result on the host.
+- Whether the sitemap updates after an SEO change in admin without a rebuild. Check it on the host, and rebuild if it is stale.
+- Code, manifest and route changes always need a rebuild. CMS content and SEO values do not, once the API serves them.
+
 ## Steps for a first deployment
 
 1. Create the database and user (see [DATABASE.md](DATABASE.md)).
@@ -68,10 +96,7 @@ Set `LOGIN_RATE_LIMIT_MAX` only if you need a different limit. The E2E suite rai
 
 ## Updating
 
-1. Take a database and upload-folder backup.
-2. Deploy the new build.
-3. Run pending migrations (`npm --prefix backend run migrate`).
-4. Restart both Node apps.
+Follow the [Deployment order (WHM / cPanel)](#deployment-order-whm--cpanel): backup, migrations, API, frontend build against the running API, frontend upload, frontend start, smoke check. Do not restart the frontend before the API is healthy.
 
 ## Backups
 
