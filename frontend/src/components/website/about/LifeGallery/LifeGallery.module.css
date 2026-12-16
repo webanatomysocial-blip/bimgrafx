@@ -1,0 +1,98 @@
+.section {
+  position: relative;
+  padding: 80px 0;
+  background: var(--bgx-color-white);
+  color: var(--bgx-color-ink);
+}
+
+.inner {
+  position: relative;
+}
+
+.title {
+  margin: 31px 0 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 64px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 64px;
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-ink);
+}
+
+.line {
+  display: block;
+}
+
+.viewport {
+  position: relative;
+  z-index: 1;
+  margin: 56px 40px 0;
+  overflow: hidden;
+}
+
+/* Two identical copies; the track moves one copy's width (the copies carry their trailing gap), so the loop is seamless. */
+.track {
+  display: flex;
+  width: max-content;
+  animation: life-marquee 44s linear infinite;
+  will-change: transform;
+}
+
+.copy {
+  display: flex;
+  gap: 3px;
+  margin: 0;
+  padding: 0 3px 0 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  flex: 0 0 451px;
+  height: 315px;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+@keyframes life-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
+
+@media (max-width: 1199px) {
+  .title {
+    font-size: 48px;
+    line-height: 1.1;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .viewport {
+    margin: 40px 20px 0;
+  }
+
+  .item {
+    flex-basis: 280px;
+    height: 196px;
+  }
+}

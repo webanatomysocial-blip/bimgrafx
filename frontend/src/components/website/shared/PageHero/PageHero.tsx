@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { joinClasses } from "@/lib/join-classes";
 import { Button } from "@/components/website/shared/Button/Button";
@@ -14,16 +15,25 @@ type PageHeroProps = {
   image: string;
   /** insights: the larger, bolder title of the Insights hero (180px at 1440px). */
   titleTone?: "display" | "insights";
+  /** Desktop (1200px and up) title size, tracking and line box for pages whose reference title is fitted to the copy width. */
+  titleFit?: { fontSize: string; letterSpacing: string; lineHeight: string };
 };
 
 // Full-height photo band with the title, intro and CTA on the bottom edge (desktop) or from the top (below 1200px).
-export function PageHero({ titleId, title, intro, ctaLabel, ctaHref, image, titleTone = "display" }: PageHeroProps) {
+export function PageHero({ titleId, title, intro, ctaLabel, ctaHref, image, titleTone = "display", titleFit }: PageHeroProps) {
+  const fitStyle = titleFit
+    ? ({
+        "--hero-title-size": titleFit.fontSize,
+        "--hero-title-tracking": titleFit.letterSpacing,
+        "--hero-title-line": titleFit.lineHeight,
+      } as CSSProperties)
+    : undefined;
   return (
     <section className={styles.hero} aria-labelledby={titleId}>
       <Image src={image} alt="" fill priority sizes="100vw" className={styles.image} />
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <h1 id={titleId} className={joinClasses(styles.title, titleTone === "insights" && styles.insights)}>
+          <h1 id={titleId} className={joinClasses(styles.title, titleTone === "insights" && styles.insights)} style={fitStyle}>
             {title}
           </h1>
           <p className={styles.intro}>{intro}</p>

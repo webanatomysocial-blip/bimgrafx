@@ -828,7 +828,7 @@ describe("static page SEO", () => {
     assert.ok(home, "homepage is registered");
     assert.equal(home.status, "active");
     assert.equal(home.path, "/");
-    assert.equal(pages.find((p) => p.pageKey === "about")?.status, "active", "About is a shell page");
+    assert.equal(pages.find((p) => p.pageKey === "about")?.status, "active", "About is an active page");
     const careers = pages.find((p) => p.pageKey === "careers");
     assert.equal(careers?.status, "planned");
     assert.equal(careers?.path, "/careers");
@@ -848,7 +848,7 @@ describe("static page SEO", () => {
     const res = await call("POST", "/api/admin/seo/pages/sync", { session: admin });
     assert.equal(res.status, 200, JSON.stringify(res.body));
     const data = res.body!.data as { summary: { active: number; added: string[]; removed: string[] }; pages: { pageKey: string }[] };
-    assert.equal(data.summary.active, 7, "the homepage, About, Contact, Events, Insights, Projects and Services are active");
+    assert.equal(data.summary.active, 8, "the homepage, About, Contact, Events, Insights, Projects, Project Delivery and Services are active");
     assert.deepEqual(data.summary.removed, [], "nothing disappeared from the manifest");
     assert.ok(data.pages.some((p) => p.pageKey === "home"), "the list still has the homepage");
   });
@@ -892,9 +892,9 @@ describe("static page SEO", () => {
     const list = await call("GET", "/api/seo/pages");
     assert.equal(list.status, 200);
     const rows = list.body!.data as { pageKey: string; sitemapEligible: boolean }[];
-    assert.deepEqual(rows.map((p) => p.pageKey).sort(), ["about", "blog", "contact", "events", "home", "portfolio", "services"]);
+    assert.deepEqual(rows.map((p) => p.pageKey).sort(), ["about", "blog", "contact", "events", "home", "portfolio", "project-delivery", "services"]);
     // Pages awaiting approval are noindex, so they are never sitemap-eligible.
-    for (const key of ["about", "blog", "contact", "events", "portfolio", "services"]) {
+    for (const key of ["about", "blog", "contact", "events", "portfolio", "project-delivery", "services"]) {
       assert.equal(rows.find((p) => p.pageKey === key)?.sitemapEligible, false, `${key} is not in the sitemap`);
     }
   });

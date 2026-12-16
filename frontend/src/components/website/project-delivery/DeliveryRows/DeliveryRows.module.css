@@ -1,0 +1,160 @@
+.section {
+  position: relative;
+  padding: 120px 0;
+  background: var(--bgx-color-white);
+  color: var(--bgx-color-ink);
+}
+
+.inner {
+  position: relative;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 680px 680px;
+  height: var(--media-height);
+}
+
+.imageRight .media {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.imageRight .copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.media {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  height: var(--media-height);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: var(--media-height);
+  padding: 40px;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--bgx-font-heading);
+  font-size: 24px;
+  font-weight: var(--bgx-weight-regular);
+  line-height: 32.4px;
+  letter-spacing: normal;
+  color: #000;
+}
+
+.body {
+  margin: 12px 0 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-regular);
+  line-height: 22px;
+  color: rgb(0 0 0 / 0.7);
+}
+
+.list {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listItem {
+  position: relative;
+  padding-left: 14px;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  line-height: 26.5px;
+  color: rgb(0 0 0 / 0.7);
+}
+
+.listItem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 12px;
+  background: var(--bgx-color-button);
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  line-height: 22px;
+  color: rgb(0 0 0 / 0.7);
+}
+
+@media (max-width: 1199px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    height: auto;
+  }
+
+  .media,
+  .copy {
+    height: auto;
+  }
+
+  .media {
+    aspect-ratio: var(--media-ratio);
+  }
+
+  .copy {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .imageRight .media,
+  .imageRight .copy {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .copy {
+    grid-column: 1;
+    grid-row: auto;
+    padding: 24px 0 32px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+}

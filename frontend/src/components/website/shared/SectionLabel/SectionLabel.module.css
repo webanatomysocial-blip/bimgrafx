@@ -1,0 +1,27 @@
+.label {
+  position: relative;
+  margin: 0;
+  padding-left: 12px;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 20px;
+  letter-spacing: -0.04em;
+  color: var(--bgx-color-text);
+}
+
+.label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.dark {
+  color: var(--bgx-color-grey-200);
+}

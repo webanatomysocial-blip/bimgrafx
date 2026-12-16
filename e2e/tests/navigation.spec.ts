@@ -33,7 +33,7 @@ test.describe("navigation between built pages", () => {
     await page.getByRole("button", { name: "Menu" }).click();
     await page.getByRole("link", { name: "Who we are" }).first().click();
     await expect(page).toHaveURL(/\/about$/);
-    await expect(page.getByRole("heading", { level: 1, name: "About us" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "About", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "About us" }).last()).toHaveAttribute("aria-current", "page");
     await expectCurtainIdle(page);
     expect(await phases(page)).toEqual(["covering", "revealing", "idle"]);
@@ -44,7 +44,7 @@ test.describe("navigation between built pages", () => {
     await page.locator("footer").getByRole("link", { name: "About us" }).scrollIntoViewIfNeeded();
     await page.locator("footer").getByRole("link", { name: "About us" }).click();
     await expect(page).toHaveURL(/\/about$/);
-    await expect(page.getByRole("heading", { level: 1, name: "About us" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "About", exact: true })).toBeVisible();
     await expectCurtainIdle(page);
   });
 
@@ -176,7 +176,7 @@ test.describe("tablet and mobile transitions", () => {
     await page.getByRole("button", { name: "Menu" }).click();
     await page.getByRole("link", { name: "Who we are" }).first().click();
     await expect(page).toHaveURL(/\/about$/);
-    await expect(page.getByRole("heading", { level: 1, name: "About us" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "About", exact: true })).toBeVisible();
     await expectCurtainIdle(page);
     expect(await phases(page)).toEqual(["covering", "revealing", "idle"]);
   });
@@ -196,8 +196,8 @@ test.describe("mobile transitions", () => {
 });
 
 test.describe("noindex and sitemap for pages under development", () => {
-  test("About, Contact and Events are noindex and are not listed in the sitemap", async ({ request, page, watch }) => {
-    for (const path of ["/about", "/contact", "/events"]) {
+  test("About, Project Delivery, Contact and Events are noindex and are not listed in the sitemap", async ({ request, page, watch }) => {
+    for (const path of ["/about", "/project-delivery", "/contact", "/events"]) {
       const response = await request.get(path);
       expect(response.ok()).toBeTruthy();
       expect(await response.text()).toMatch(/<meta name="robots" content="noindex, nofollow"/);
@@ -205,6 +205,6 @@ test.describe("noindex and sitemap for pages under development", () => {
     const sitemap = await request.get("/sitemap.xml");
     expect(sitemap.ok()).toBeTruthy();
     const xml = await sitemap.text();
-    expect(xml).not.toMatch(/\/about<\/loc>|\/contact<\/loc>|\/events<\/loc>/);
+    expect(xml).not.toMatch(/\/about<\/loc>|\/project-delivery<\/loc>|\/contact<\/loc>|\/events<\/loc>/);
   });
 });

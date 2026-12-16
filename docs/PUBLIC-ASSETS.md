@@ -143,13 +143,86 @@ Project covers, galleries and related project images come from the portfolio CMS
 
 The Framer file names end in .avif but the bytes are JPEG. The served files are WebP, converted from the decoded image. Overview copy and the four CMS service descriptions come from the reference and `content/website/services.ts`. The sub-page photos for CAD, Design BIM, Construction BIM and As-built are not separate assets: the overview uses the same four photos (`service-01` to `service-04`), and the sub-pages wait for their designs.
 
+## About
+
+Built from the About reference (`/version-2/about`). Team cards use the photos from the reference; LinkedIn icons are omitted (no approved URLs). The office photo is scroll-linked; the Life gallery is a time-based marquee.
+
+| Local path | Original URL | Format | Original size | Served size | Usage | Original vs served |
+| --- | --- | --- | --- | --- | --- | --- |
+| `assets/about/timeline/beginning.webp` | `https://framerusercontent.com/images/j5WFs5ha8fhOmFMWmU6kMDxGA.png` | Original PNG. Served: WebP | 228 x 172 | 228 x 172 (4 KB) | Journey timeline card photo, shown 288 x 148 (contain) | Format conversion only (WebP) |
+| `assets/about/timeline/going-global.webp` | `https://framerusercontent.com/images/b0dHTdycMMFj40oMFDh7RqOSX9c.png` | Original PNG. Served: WebP | 237 x 174 | 237 x 174 (1 KB) | Journey timeline card photo, shown 288 x 148 (contain) | Format conversion only (WebP) |
+| `assets/about/timeline/technology-partnerships.webp` | `https://framerusercontent.com/images/0Mtf9smyc1qFyVnjkjULbKOJIc.png` | Original PNG. Served: WebP | 217 x 162 | 217 x 162 (2 KB) | Journey timeline card photo, shown 288 x 148 (contain) | Format conversion only (WebP) |
+| `assets/about/timeline/expanding-expertise.webp` | `https://framerusercontent.com/images/P7JVYgN0xus7ErIOCDjgFEy5BM.png` | Original PNG. Served: WebP | 233 x 177 | 233 x 177 (3 KB) | Journey timeline card photo, shown 288 x 148 (contain) | Format conversion only (WebP) |
+| `assets/about/timeline/building-together.webp` | `https://framerusercontent.com/images/tE3KVC2ZxsNQ5siYIC64yiyiS7A.png` | Original PNG. Served: WebP | 200 x 185 | 200 x 185 (3 KB) | Journey timeline card photo, shown 288 x 148 (contain) | Format conversion only (WebP) |
+| `assets/about/timeline/advancing-into-bim.webp` | `https://framerusercontent.com/images/yYCDoDnxj8FyNOi6orlDXoNYo.png` | Original PNG. Served: WebP | 189 x 189 | 189 x 189 (3 KB) | Journey timeline card photo, shown 288 x 148 (contain) | Format conversion only (WebP) |
+| `assets/about/hero.webp` | `https://framerusercontent.com/images/GxUBNJkkWT2DMGz1eZV2SSDpgyg.png` | Original PNG. Served: WebP | 1217 x 1293 | 1217 x 1293 (150 KB) | About hero photo, centre crop to the hero band | Cropped to the shown ratio, then WebP |
+| `assets/about/office-preview.webp` | `https://framerusercontent.com/images/lWk3bVznAqH3ya1xjjUBLqmsvy0.jpg` | Original JPG. Served: WebP | 2752 x 1536 | 2048 x 1143 (100 KB) | Scroll-linked office photo (clip path reveals it full width) | Format conversion only (WebP) |
+| `assets/about/timeline/arrow-prev.webp` | `https://framerusercontent.com/images/T7nkum6rutonT9h4PSYn9zyaM.png` | Original PNG. Served: WebP | 512 x 512 | 80 x 80 (0 KB) | Journey timeline previous arrow, 40 x 40 shown | Format conversion only (WebP) |
+| `assets/about/timeline/arrow-next.webp` | `https://framerusercontent.com/images/t63Rz4X73yFstUE9rtzwYgbIZw.png` | Original PNG. Served: WebP | 512 x 512 | 80 x 80 (0 KB) | Journey timeline next arrow, 40 x 40 shown | Format conversion only (WebP) |
+| `assets/about/team/bhanu-g.webp` | `https://framerusercontent.com/images/emYKT9QZ1Pg1N6ARLOEvSaBPk.jpg` | Original JPG. Served: WebP | 363 x 454 | 363 x 454 (17 KB) | Leadership card photo, shown 324 x 397 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/srinivasa-m.webp` | `https://framerusercontent.com/images/DmPSwVk47UJi7uvNrfnwnkYwk0.jpg` | Original JPG. Served: WebP | 364 x 454 | 364 x 454 (6 KB) | Leadership card photo, shown 324 x 397 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/venkata-s.webp` | `https://framerusercontent.com/images/HyEPobpciiB1IqBXCKbCUOehMR4.webp` | Original WEBP. Served: WebP | 381 x 381 | 381 x 381 (11 KB) | Leadership card photo, shown 324 x 397 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/sudheer-d.webp` | `https://framerusercontent.com/images/OUcRBSFs08rhSRyZMSiN1FkkHJo.webp` | Original WEBP. Served: WebP | 381 x 381 | 381 x 381 (8 KB) | Leadership card photo, shown 324 x 397 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/ajay-a.webp` | `https://framerusercontent.com/images/MP5Mtld8rCbboYxg2TK7wkqbY.webp` | Original WEBP. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/shafi-sk.webp` | `https://framerusercontent.com/images/sJrd1d7DXJImdkk0DOfYIyc2njQ.webp` | Original WEBP. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/ravikumar-v.webp` | `https://framerusercontent.com/images/FRlkZEas9r8YWf3meDVvUuhlxM.webp` | Original WEBP. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/sai-jagadish-u.webp` | `https://framerusercontent.com/images/apJWov4JKC8srif7TxyIydzN6o.jpg` | Original JPG. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/sai-teja-k.webp` | `https://framerusercontent.com/images/2u1oe1U5OxJRG8EfpBpWLAAzKg8.jpg` | Original JPG. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/abishek-a.webp` | `https://framerusercontent.com/images/A3B65IsgrjusnOBbAhpU4OeAtI.jpg` | Original JPG. Served: WebP | 381 x 381 | 216 x 216 (5 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/jaya-g.webp` | `https://framerusercontent.com/images/RHvYIx5dElUpJLMrYHri7kuiwbs.webp` | Original WEBP. Served: WebP | 401 x 401 | 216 x 216 (5 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/raja-sekhar-k.webp` | `https://framerusercontent.com/images/UEsryOgGBt6eWS5Wr9xo6A48.webp` | Original WEBP. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/satish-k.webp` | `https://framerusercontent.com/images/ed5nKWI7KPh5t4vSfDX8p1uOE.jpg` | Original JPG. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/shailesh-naidu-d.webp` | `https://framerusercontent.com/images/FmArb1yo4UtiseXpKHxwDl5Fup0.jpg` | Original JPG. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/vineeth-s.webp` | `https://framerusercontent.com/images/pSQcGBAVLIa69cmMnplkch42a4.jpg` | Original JPG. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/leelavathi-m.webp` | `https://framerusercontent.com/images/QH2qCXUQ5xi6NkCDWnz3kEgMCE.jpg` | Original JPG. Served: WebP | 381 x 381 | 216 x 216 (7 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/navaneetha-n.webp` | `https://framerusercontent.com/images/RMeQgSb1Tju92vYCGNvTI2Euj0w.jpg` | Original JPG. Served: WebP | 381 x 381 | 216 x 216 (5 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/ashwin-preetham-a.webp` | `https://framerusercontent.com/images/AM2EAarM5wX3QwM1bRTMXYPYg.jpg` | Original JPG. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/indraja-s.webp` | `https://framerusercontent.com/images/1sa0icwAmFfsITcrehh2QAWqvVY.jpg` | Original JPG. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/sreekanth-p.webp` | `https://framerusercontent.com/images/Jm10NaX6K3nKNCqiAJF5JLRuRp8.jpg` | Original JPG. Served: WebP | 381 x 381 | 216 x 216 (5 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/radhika-g.webp` | `https://framerusercontent.com/images/HXDvEPySzYvkojO8ILpiCm29I.webp` | Original WEBP. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/ravindra-k.webp` | `https://framerusercontent.com/images/sj8i09gJ5efBUdSOerHu504JZ8.webp` | Original WEBP. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/jyothi-c.webp` | `https://framerusercontent.com/images/7o96Z2PVpLf6pIIgEDBUzq4.jpg` | Original JPG. Served: WebP | 381 x 381 | 216 x 216 (6 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/naresh-m.webp` | `https://framerusercontent.com/images/kEWKxAgDzxd0sFfYhJqIyfdUqF4.jpg` | Original JPG. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/vijay-s.webp` | `https://framerusercontent.com/images/HIbnVZBIfjeXb8GCw0l2bMyRXw.webp` | Original WEBP. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/shambaditya-d.webp` | `https://framerusercontent.com/images/eJZdFVwUHSKewnMPoVkoah40zkY.jpg` | Original JPG. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/team/divya-a.webp` | `https://framerusercontent.com/images/lyrT3kvSaTz8ag1InCoNoVwl2c.jpg` | Original JPG. Served: WebP | 381 x 381 | 216 x 216 (4 KB) | Team card photo, shown 88 x 108 (cover) | Cropped to the shown ratio, then WebP |
+| `assets/about/life/01.webp` | `https://framerusercontent.com/images/ideHiZGpXSXtmTEuWbydKRNqo0.webp` | Original WEBP. Served: WebP | 1920 x 1080 | 902 x 507 (60 KB) | Life at bimgrafX gallery photo, shown 451 x 315 in a marquee | Format conversion only (WebP) |
+| `assets/about/life/02.webp` | `https://framerusercontent.com/images/tlFBIwqYY5UEYjgEYYfptHXcHM.webp` | Original WEBP. Served: WebP | 1920 x 1080 | 902 x 507 (70 KB) | Life at bimgrafX gallery photo, shown 451 x 315 in a marquee | Format conversion only (WebP) |
+| `assets/about/life/03.webp` | `https://framerusercontent.com/images/VwE4iBpuT8K2qACoO43HXIH3T8.webp` | Original WEBP. Served: WebP | 1920 x 1080 | 902 x 507 (94 KB) | Life at bimgrafX gallery photo, shown 451 x 315 in a marquee | Format conversion only (WebP) |
+| `assets/about/life/04.webp` | `https://framerusercontent.com/images/AjlaAXYMl4uPgGsjQweDwoePd0.webp` | Original WEBP. Served: WebP | 1920 x 1080 | 902 x 507 (65 KB) | Life at bimgrafX gallery photo, shown 451 x 315 in a marquee | Format conversion only (WebP) |
+| `assets/about/life/05.webp` | `https://framerusercontent.com/images/8jarWp0CHT2NHP6kErnylcK2Po.webp` | Original WEBP. Served: WebP | 1920 x 1080 | 902 x 507 (41 KB) | Life at bimgrafX gallery photo, shown 451 x 315 in a marquee | Format conversion only (WebP) |
+| `assets/about/life/06.webp` | `https://framerusercontent.com/images/flnLq04O758oIKHO5Og3RKwbQ.webp` | Original WEBP. Served: WebP | 1920 x 1080 | 902 x 507 (60 KB) | Life at bimgrafX gallery photo, shown 451 x 315 in a marquee | Format conversion only (WebP) |
+| `assets/about/life/07.webp` | `https://framerusercontent.com/images/yQp0hVPNKVeDLQd1fCYT4NYw.webp` | Original WEBP. Served: WebP | 1920 x 1080 | 902 x 507 (61 KB) | Life at bimgrafX gallery photo, shown 451 x 315 in a marquee | Format conversion only (WebP) |
+| `assets/about/life/08.webp` | `https://framerusercontent.com/images/imxzLtgF7n9uMJyzTuu69nkZQ0.webp` | Original WEBP. Served: WebP | 1920 x 1080 | 902 x 507 (69 KB) | Life at bimgrafX gallery photo, shown 451 x 315 in a marquee | Format conversion only (WebP) |
+| `assets/about/life/09.webp` | `https://framerusercontent.com/images/FU6zKthqXQW0xixsqQLFo8e9Blk.webp` | Original WEBP. Served: WebP | 1920 x 1080 | 902 x 507 (40 KB) | Life at bimgrafX gallery photo, shown 451 x 315 in a marquee | Format conversion only (WebP) |
+| `assets/about/life/10.webp` | `https://framerusercontent.com/images/dXYPMe6G1vWAfe1xfsSJdZoIs.webp` | Original WEBP. Served: WebP | 1920 x 1080 | 902 x 507 (49 KB) | Life at bimgrafX gallery photo, shown 451 x 315 in a marquee | Format conversion only (WebP) |
+| `assets/about/life/11.webp` | `https://framerusercontent.com/images/OoDoMTQD5Srdr7phXb0lYJeGaLw.webp` | Original WEBP. Served: WebP | 1920 x 1080 | 902 x 507 (50 KB) | Life at bimgrafX gallery photo, shown 451 x 315 in a marquee | Format conversion only (WebP) |
+
+## Project Delivery
+
+Built from the Project Delivery reference (`/version-2/project-delivery`). The engagement icons are the four reference SVGs from the page sprite, stored as standalone files in `assets/icons/framer/` (`engage-virtual-studio.svg`, `engage-lump-sum.svg`, `engage-staff-augmentation.svg`, `engage-business-centre.svg`); they take the `currentColor` value.
+
+| Local path | Original URL | Format | Original size | Served size | Usage | Original vs served |
+| --- | --- | --- | --- | --- | --- | --- |
+| `assets/project-delivery/hero.webp` | `https://framerusercontent.com/images/1My8MezRMX1yw58umnL5naXPo.avif` | Original AVIF. Served: WebP | 1170 x 780 | 1170 x 780 (197 KB) | Project Delivery hero photo, centre crop to the hero band | Cropped to the shown ratio, then WebP |
+| `assets/project-delivery/project-management.webp` | `https://framerusercontent.com/images/lpSUD7tC5uDKqKMDt7zDAwJEtNs.jpg` | Original JPG. Served: WebP | 3072 x 3840 | 1360 x 724 (92 KB) | Delivery row photo, shown 680 px wide, centre crop | Cropped to the shown ratio, then WebP |
+| `assets/project-delivery/benefits.webp` | `https://framerusercontent.com/images/KGZJee2YRsmQLsqP7VnVX1EVsQ.jpg` | Original JPG. Served: WebP | 3072 x 3840 | 1360 x 788 (93 KB) | Delivery row photo, shown 680 px wide, centre crop | Cropped to the shown ratio, then WebP |
+| `assets/project-delivery/quality-management.webp` | `https://framerusercontent.com/images/Wq0wQuF8ANscF6dQOhYe6ZVBUE.jpg` | Original JPG. Served: WebP | 3072 x 3840 | 1360 x 788 (80 KB) | Delivery row photo, shown 680 px wide, centre crop | Cropped to the shown ratio, then WebP |
+| `assets/project-delivery/collaboration.webp` | `https://framerusercontent.com/images/pv9XLpwK66xyJTVZTWfsPqzKEI.jpg` | Original JPG. Served: WebP | 3072 x 3840 | 1360 x 788 (112 KB) | Delivery row photo, shown 680 px wide, centre crop | Cropped to the shown ratio, then WebP |
+| `assets/project-delivery/global-delivery.webp` | `https://framerusercontent.com/images/LYkyL8AagRuvc9Mqs7YffHRGSE0.jpg` | Original JPG. Served: WebP | 3072 x 3840 | 1360 x 788 (138 KB) | Delivery row photo, shown 680 px wide, centre crop | Cropped to the shown ratio, then WebP |
+| `assets/project-delivery/bim-management.webp` | `https://framerusercontent.com/images/4silUnZhC9R93dtaAGFi8bqvn7Q.png` | Original PNG. Served: WebP | 1122 x 1402 | 1122 x 650 (57 KB) | Delivery row photo, shown 680 px wide, centre crop | Cropped to the shown ratio, then WebP |
+
+---
 ## Not downloaded
 
 | Reference asset | Why not |
 | --- | --- |
 | Hero slideshow arrows (`T7nkum6rutonT9h4PSYn9zyaM.png`, `t63Rz4X73yFstUE9rtzwYgbIZw.png`) | Belong to a slideshow, which is not built. |
 | Isometric illustrations (`U39eTnrtv8eMKFUJjst9zB6w3w.svg` and three others) | Content-section graphics for a later phase. |
-| Project, portfolio and team photos | Content sections, not global components. |
+| Project and portfolio photos | Project listing content, not yet built. |
+| LinkedIn outline icons on the About team cards | No approved LinkedIn URLs, so the icons are omitted until the team provides them. |
+| Placeholder label "Lorem Ipsum" on Project Delivery | Reference placeholder text, not approved content. |
+| Project Delivery image `I5DdxNR1` (111 x 167, hover image) | Hidden in the reference, not shown without interaction. |
 | Third-party template image (`D0uk8CRsCAniS90pPro8OxFBM.jpeg`, "Kestrel Tech Campus") | Not BimgrafX content. |
 
 ## Still missing or unverified

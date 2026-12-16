@@ -1,0 +1,226 @@
+.section {
+  position: relative;
+  padding: 120px 0;
+  background: var(--bgx-color-white);
+  color: var(--bgx-color-ink);
+}
+
+.inner {
+  position: relative;
+}
+
+/* Intro sits on the second grid column (x 380); the CTA sits on the third (x 1060). */
+.intro {
+  position: relative;
+  margin-left: 340px;
+}
+
+.title {
+  margin: 23px 0 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 64px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 64px;
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-ink);
+}
+
+.lead {
+  width: 600px;
+  max-width: 100%;
+  margin: 24px 0 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 18px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 23.4px;
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-body);
+}
+
+.cta {
+  position: absolute;
+  top: 180px;
+  left: 680px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 19px;
+  color: var(--bgx-color-ink);
+  text-decoration: none;
+}
+
+.cta[aria-disabled="true"] {
+  cursor: default;
+}
+
+.arrow {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.group {
+  margin-top: 80px;
+}
+
+.leaders {
+  margin-top: 80px;
+}
+
+.groupLabel {
+  margin-left: 16px;
+}
+
+.leaderGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 324px);
+  gap: 16px;
+  margin: 24px 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.leader {
+  min-width: 0;
+}
+
+.leaderPhoto {
+  position: relative;
+  width: 324px;
+  height: 397px;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+.leaderInfo {
+  padding: 8px 8px 0;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 22.4px;
+  letter-spacing: -0.04em;
+  color: var(--bgx-color-ink);
+}
+
+.role {
+  margin: 6px 0 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 24px;
+  letter-spacing: -0.04em;
+  color: var(--bgx-color-grey-400);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 328px);
+  gap: 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  box-sizing: border-box;
+  height: 140px;
+  padding: 16px;
+  border: 1px solid var(--bgx-color-border);
+  background: var(--bgx-color-white);
+}
+
+.cardPhoto {
+  position: relative;
+  flex: 0 0 88px;
+  width: 88px;
+  height: 108px;
+}
+
+.cardText {
+  min-width: 0;
+  padding-bottom: 2px;
+}
+
+.cardName {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 15px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 20px;
+  color: #000;
+}
+
+.cardRole {
+  margin: 4px 0 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 12px;
+  font-weight: var(--bgx-weight-regular);
+  line-height: 15px;
+  color: #000;
+}
+
+@media (max-width: 1199px) {
+  .intro {
+    margin-left: 0;
+  }
+
+  .cta {
+    position: static;
+    margin-top: 32px;
+  }
+
+  .title {
+    font-size: 48px;
+    line-height: 1.1;
+  }
+
+  .leaderGrid {
+    grid-template-columns: repeat(2, 324px);
+    margin-left: 0;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 328px));
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 80px 0;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .leaderGrid,
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-left: 0;
+  }
+
+  .leaderPhoto {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 324 / 397;
+  }
+
+  .leader {
+    max-width: 324px;
+  }
+
+  .groupLabel {
+    margin-left: 0;
+  }
+}

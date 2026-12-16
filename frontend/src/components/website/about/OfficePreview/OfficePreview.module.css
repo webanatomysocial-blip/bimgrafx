@@ -1,0 +1,52 @@
+/* Photo band between the vision block and the team. No grid lines: the photo is not a solid background. */
+.stage {
+  position: relative;
+  padding: 1px 0 300px;
+  overflow: hidden;
+}
+
+.media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 899;
+  /* Initial state: the centred window the reference shows before scrolling. */
+  clip-path: inset(230px 26.7265% 230px 26.7265%);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.tag {
+  position: absolute;
+  left: calc(26.7265% + 16px);
+  bottom: calc(230px + 16px);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  margin: 0;
+  padding: 0 14px;
+  background: var(--bgx-color-white);
+  color: var(--bgx-color-ink);
+  font-family: var(--bgx-font-ui);
+  font-size: 13px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: #ff4f00;
+}
+
+@media (max-width: 767px) {
+  .tag {
+    left: 12px;
+    bottom: 12px;
+  }
+}

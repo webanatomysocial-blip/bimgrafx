@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T07:05:39.816Z",
+  "generatedAt": "2026-12-16T07:26:22.386Z",
   "pages": [
     {
       "key": "home",
@@ -67,6 +67,19 @@
       }
     },
     {
+      "key": "project-delivery",
+      "name": "Project Delivery",
+      "path": "/project-delivery",
+      "status": "active",
+      "seoIntegrated": true,
+      "defaults": {
+        "title": "Project Delivery",
+        "description": null,
+        "indexable": false,
+        "follow": false
+      }
+    },
+    {
       "key": "portfolio",
       "name": "Projects",
       "path": "/projects",
@@ -113,19 +126,6 @@
       "seoIntegrated": false,
       "defaults": {
         "title": "Privacy Policy",
-        "description": null,
-        "indexable": true,
-        "follow": true
-      }
-    },
-    {
-      "key": "project-delivery",
-      "name": "Project Delivery",
-      "path": "/project-delivery",
-      "status": "planned",
-      "seoIntegrated": false,
-      "defaults": {
-        "title": "Project Delivery",
         "description": null,
         "indexable": true,
         "follow": true

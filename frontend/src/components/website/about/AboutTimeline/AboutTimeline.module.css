@@ -1,0 +1,152 @@
+.section {
+  position: relative;
+  padding: 172px 0 120px;
+  background: var(--bgx-color-secondary-brand);
+  color: var(--bgx-color-text-inverse);
+}
+
+.inner {
+  position: relative;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 64px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 64px;
+  letter-spacing: -0.03em;
+  color: #f6f6f6;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin: 25px 320px 0 0;
+}
+
+.arrow {
+  display: block;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.arrowImage {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+.track {
+  display: flex;
+  gap: 12px;
+  margin: 80px 0 0;
+  padding: 0 40px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  flex: 0 0 352px;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 32px 29px;
+  background: var(--bgx-color-white);
+  color: var(--bgx-color-ink);
+  scroll-snap-align: start;
+}
+
+.media {
+  position: relative;
+  width: 288px;
+  height: 148px;
+}
+
+.image {
+  object-fit: contain;
+}
+
+.year {
+  margin: 32px 0 13px;
+  font-family: var(--bgx-font-ui);
+  font-size: 18px;
+  font-weight: var(--bgx-weight-regular);
+  line-height: 22px;
+  color: #707070;
+}
+
+.cardTitle {
+  margin: 0 0 14px;
+  font-family: var(--bgx-font-ui);
+  font-size: 26px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 32.5px;
+  letter-spacing: -0.04em;
+  color: var(--bgx-color-ink);
+}
+
+.cardBody {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 18px;
+  font-weight: var(--bgx-weight-regular);
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  color: #707070;
+}
+
+@media (max-width: 1199px) {
+  .section {
+    padding: 120px 0 80px;
+  }
+
+  .controls {
+    margin-right: 40px;
+  }
+
+  .title {
+    font-size: 48px;
+    line-height: 1.1;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 80px 0 60px;
+  }
+
+  .title {
+    font-size: 40px;
+  }
+
+  .track {
+    margin-top: 40px;
+  }
+
+  .card {
+    flex-basis: 280px;
+    padding: 24px 24px 24px;
+  }
+
+  .media {
+    width: 100%;
+    max-width: 232px;
+    height: 120px;
+  }
+}

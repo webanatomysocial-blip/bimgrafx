@@ -86,11 +86,12 @@
     padding: 0 var(--bgx-page-padding) 40px;
   }
 
+  /* titleFit overrides these per page (the reference fits some titles to the 680px copy width). */
   .title {
-    font-size: 215.813px;
+    font-size: var(--hero-title-size, 215.813px);
     font-weight: 500;
-    line-height: 183px;
-    letter-spacing: -15.1069px;
+    line-height: var(--hero-title-line, 183px);
+    letter-spacing: var(--hero-title-tracking, -15.1069px);
   }
 
   .intro {
