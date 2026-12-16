@@ -83,16 +83,18 @@
 }
 
 .year {
-  margin: 32px 0 13px;
-  font-family: var(--bgx-font-ui);
+  margin: 32px 0 12px;
+  font-family: var(--font-inter-display), var(--bgx-font-ui);
+  font-variation-settings: "opsz" 32;
   font-size: 18px;
   font-weight: var(--bgx-weight-regular);
-  line-height: 22px;
+  line-height: 23.76px;
+  letter-spacing: -0.02em;
   color: #707070;
 }
 
 .cardTitle {
-  margin: 0 0 14px;
+  margin: 0 0 11px;
   font-family: var(--bgx-font-ui);
   font-size: 26px;
   font-weight: var(--bgx-weight-medium);
@@ -103,10 +105,11 @@
 
 .cardBody {
   margin: 0;
-  font-family: var(--bgx-font-ui);
+  font-family: var(--font-inter-display), var(--bgx-font-ui);
+  font-variation-settings: "opsz" 32;
   font-size: 18px;
   font-weight: var(--bgx-weight-regular);
-  line-height: 24px;
+  line-height: 23.76px;
   letter-spacing: -0.02em;
   color: #707070;
 }

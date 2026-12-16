@@ -12,8 +12,11 @@
   column-gap: 0;
 }
 
+/* Reference: the label and title stay pinned at the top while the list scrolls past (sticky within the row height). */
 .copy {
-  position: relative;
+  position: sticky;
+  top: 0;
+  align-self: start;
   grid-column: 1;
 }
 

@@ -1,19 +1,20 @@
 import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import { Container } from "@/components/website/shared/Container/Container";
 import { Section } from "@/components/website/shared/Section/Section";
-import { InsightCard } from "@/components/website/insights/InsightCard/InsightCard";
 import { insightsList } from "@/content/website";
 import { getBlogs } from "@/lib/cms/cached";
 import { getSiteSettings } from "@/lib/website/site-settings";
+import { InsightsLoadMore } from "./InsightsLoadMore";
 import styles from "./InsightsList.module.css";
 
-// Published articles only: the API returns no drafts or archived posts. One page of articles (the reference has no pager).
+// Published articles only: the API returns no drafts or archived posts. The first page renders here; more load on request.
 // A CMS read that fails throws, so the route's error boundary shows the error state.
 export async function InsightsList() {
   const settings = await getSiteSettings();
   const pageSize = settings?.blogPageSize ?? insightsList.defaultPageSize;
   const envelope = await getBlogs({ page: 1, limit: pageSize });
   const posts = envelope?.data ?? [];
+  const totalPages = envelope?.pagination?.totalPages ?? 1;
 
   return (
     <Section className={styles.section} label="Articles">
@@ -28,13 +29,7 @@ export async function InsightsList() {
             {insightsList.empty}
           </p>
         ) : (
-          <ul className={styles.grid}>
-            {posts.map((post) => (
-              <li key={post.id}>
-                <InsightCard post={post} variant="overlay" />
-              </li>
-            ))}
-          </ul>
+          <InsightsLoadMore initialPosts={posts} initialTotalPages={totalPages} pageSize={pageSize} />
         )}
       </Container>
     </Section>

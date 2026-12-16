@@ -1,8 +1,9 @@
 /* Office section, measured on the reference at 1440px: label cell at x 40 (text at 61), office cells at 380, 720, 1060
    (content at 396, 736, 1076). Icon 36px, title Poppins 32/500, contacts Poppins 14/500. Grid lines use the page grid. */
+/* Reference (about page): 144px above the label row at 1200px and up; 76px above it when the offices stack (1120px and below). */
 .section {
   position: relative;
-  padding-bottom: 110px;
+  padding: 76px 0 82px;
   background: var(--bgx-color-white);
   color: var(--bgx-color-text);
 }
@@ -17,17 +18,23 @@
   z-index: 1;
 }
 
+/* Reference: the stacked offices sit 36px in from the edge (page text sits at 20px). Desktop keeps the container padding. */
+.section .inner {
+  padding-inline: 36px;
+}
+
 .list {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 48px;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Reference: the first office row starts 56px below the label. */
 .heading {
-  margin: 0;
+  margin: 0 0 56px;
 }
 
 .label {
@@ -59,6 +66,11 @@
   flex-direction: column;
 }
 
+/* Stacked offices (below 1200px): the next office starts 62px after the previous roll copy (reference pitch 269px at 1024). */
+.item + .item {
+  margin-top: 62px;
+}
+
 .head {
   display: flex;
   align-items: flex-start;
@@ -70,11 +82,12 @@
   flex: none;
   width: 36px;
   height: 36px;
-  margin-top: 3px;
+  margin-top: 0;
   object-fit: contain;
 }
 
-.region {
+/* Two classes: the global h1-h4 rule (0 specificity, same class count as .region) would win on weight. */
+.item .region {
   margin: 0;
   font-family: var(--bgx-font-heading);
   font-size: 32px;
@@ -85,8 +98,9 @@
 }
 
 /* Two classes for the margins: a global element rule resets p and h4 margins, which a single class loses to. */
+/* Reference: address 18px below the heading row, phone 19px below the address. */
 .item .address {
-  margin: 19px 0 18px;
+  margin: 18px 0 19px;
   font-family: var(--bgx-font-heading);
   font-size: 14px;
   font-weight: var(--bgx-weight-medium);
@@ -96,7 +110,7 @@
 }
 
 .item .phone {
-  margin: 0 0 18px;
+  margin: 0 0 17px;
   font-family: var(--bgx-font-heading);
   font-size: 14px;
   font-weight: var(--bgx-weight-medium);
@@ -125,7 +139,9 @@
   align-items: center;
   align-self: flex-start;
   gap: 6px;
-  margin-top: 20px;
+  margin-top: 19px;
+  /* The reference keeps the roll copy (21px below) in the flow, so the list is 21px taller than the visible line. */
+  margin-bottom: 21px;
   font-family: var(--bgx-font-ui);
   font-size: var(--bgx-text-button);
   font-weight: var(--bgx-weight-semibold);
@@ -173,8 +189,15 @@
 }
 
 @media (min-width: 1200px) {
+  .section .inner {
+    padding-inline: var(--bgx-page-padding);
+  }
+
+  /* Desktop frame is a fixed 460px (reference); the content sits from the 144px top padding. */
   .section {
-    padding-bottom: 110px;
+    box-sizing: border-box;
+    min-height: 460px;
+    padding: 144px 0 0;
   }
 
   .list {
@@ -183,7 +206,12 @@
   }
 
   .heading {
-    padding: 2px 0 0 9px;
+    margin: 0;
+    padding: 0 0 0 9px;
+  }
+
+  .item + .item {
+    margin-top: 0;
   }
 
   .item {

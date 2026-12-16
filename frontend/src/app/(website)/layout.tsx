@@ -24,6 +24,16 @@ const inter = Inter({
   display: "swap",
 });
 
+// Reference timeline text is "Inter Display": the same family at optical size 32. Only the timeline uses this variable
+// instance (--font-inter-display); all other Inter text keeps the static weights above.
+const interDisplay = Inter({
+  variable: "--font-inter-display",
+  subsets: ["latin"],
+  weight: "variable",
+  axes: ["opsz"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: { default: "Bimgrafx", template: "%s · Bimgrafx" },
 };
@@ -31,7 +41,7 @@ export const metadata: Metadata = {
 // Public root layout. Own <html> and <body>, so no admin CSS (Tailwind, shadcn) loads here.
 export default function WebsiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
+    <html lang="en" className={`${poppins.variable} ${inter.variable} ${interDisplay.variable}`}>
       <body className="website-body">
         <SiteStructuredData />
         <div className="website-root">

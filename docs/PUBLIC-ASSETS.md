@@ -143,6 +143,8 @@ Project covers, galleries and related project images come from the portfolio CMS
 
 The Framer file names end in .avif but the bytes are JPEG. The served files are WebP, converted from the decoded image. Overview copy and the four CMS service descriptions come from the reference and `content/website/services.ts`. The sub-page photos for CAD, Design BIM, Construction BIM and As-built are not separate assets: the overview uses the same four photos (`service-01` to `service-04`), and the sub-pages wait for their designs.
 
+Source check (this pass): the Framer hero asset `RAm9rd5H3FJ1vyG86wAgNenrU.avif` is 1170 x 780 at its original URL. Requests for larger widths return the same 1170 x 780 file, so no higher-resolution original is available. The served `services/overview/hero.webp` is that original, re-encoded, not upscaled. The reference's 1440 px box is therefore an upscale on its side.
+
 ## About
 
 Built from the About reference (`/version-2/about`). Team cards use the photos from the reference; LinkedIn icons are omitted (no approved URLs). The office photo is scroll-linked; the Life gallery is a time-based marquee.

@@ -286,3 +286,36 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Load more: shown only when the API reports more published projects. */
+.more {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 48px;
+}
+
+.moreButton {
+  height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--bgx-color-border);
+  background: var(--bgx-color-white);
+  color: var(--bgx-color-ink);
+  font-family: var(--bgx-font-ui);
+  font-size: var(--bgx-text-button);
+  font-weight: var(--bgx-weight-semibold);
+  cursor: pointer;
+}
+
+.moreButton:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.moreError {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  color: var(--bgx-color-body);
+}

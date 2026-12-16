@@ -1,12 +1,20 @@
 /* Photo band between the vision block and the team. No grid lines: the photo is not a solid background. */
+/* Reference: a 1200px frame holding a 900px sticky photo (top 0). The 300px after it is the scroll room the clip animation uses.
+   The room is an ::after inside the stage's content box, which is what sticky is limited to (padding would not work). */
 .stage {
   position: relative;
-  padding: 1px 0 300px;
-  overflow: hidden;
+  padding-top: 1px;
+}
+
+.stage::after {
+  content: "";
+  display: block;
+  height: 300px;
 }
 
 .media {
-  position: relative;
+  position: sticky;
+  top: 0;
   width: 100%;
   aspect-ratio: 1440 / 899;
   /* Initial state: the centred window the reference shows before scrolling. */

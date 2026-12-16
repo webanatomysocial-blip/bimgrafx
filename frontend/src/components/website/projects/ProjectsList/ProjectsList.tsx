@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import { Container } from "@/components/website/shared/Container/Container";
 import { Section } from "@/components/website/shared/Section/Section";
-import { ProjectCard } from "@/components/website/projects/ProjectCard/ProjectCard";
+import { ProjectsLoadMore } from "./ProjectsLoadMore";
 import { projectsList } from "@/content/website";
 import { getProjectCategories, getProjectFilters, getProjects, getServices } from "@/lib/cms/cached";
 import { getSiteSettings } from "@/lib/website/site-settings";
@@ -18,7 +18,7 @@ function pick(value: string | string[] | undefined): string | undefined {
 }
 
 // Filters, heading and grid, read from the URL. Published projects only (the API never returns drafts or archived projects).
-// One page of projects (the reference has no pager). A failed CMS read throws, so the route's error boundary shows the error state.
+// The first page renders here; more load on request with the same filters. A failed CMS read throws, so the route's error boundary shows the error state.
 export async function ProjectsList({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const params = await searchParams;
   const filters = { country: pick(params.country), category: pick(params.category), service: pick(params.service) };
@@ -32,6 +32,7 @@ export async function ProjectsList({ searchParams }: { searchParams: Promise<Sea
   const pageSize = settings?.portfolioPageSize ?? projectsList.defaultPageSize;
   const envelope = await getProjects({ page: 1, limit: pageSize, ...filters });
   const projects = envelope?.data ?? [];
+  const totalPages = envelope?.pagination?.totalPages ?? 1;
 
   const groups: Group[] = [
     { field: "country", label: projectsList.groups.country, options: (facets?.data.countries ?? []).map((c) => ({ value: c, label: c })) },
@@ -82,13 +83,7 @@ export async function ProjectsList({ searchParams }: { searchParams: Promise<Sea
                 {projectsList.empty}
               </p>
             ) : (
-              <ul className={styles.grid}>
-                {projects.map((project) => (
-                  <li key={project.id}>
-                    <ProjectCard project={project} />
-                  </li>
-                ))}
-              </ul>
+              <ProjectsLoadMore initialProjects={projects} initialTotalPages={totalPages} pageSize={pageSize} filters={filters} />
             )}
           </div>
         </div>
