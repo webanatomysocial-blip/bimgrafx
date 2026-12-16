@@ -74,6 +74,18 @@ The menu toggle square is not a file. It is drawn inline in `SiteMenu.tsx` from 
 
 Social platforms without a glyph (X and any other) show their CMS label as text. The footer "Follow" list shows the reference's four platform names as text; each becomes a link only when the CMS holds a URL for it.
 
+## Contact
+
+| Local path | Original URL | Format | Original size | Served size | Usage | Original vs served |
+| --- | --- | --- | --- | --- | --- | --- |
+| `contact/hero.webp` | `https://framerusercontent.com/images/uBBAplfPyIWicTCsVvWg7UU.jpg` | Original JPEG (650 KB). Served: WebP q80 | 1600 x 2400 | 1600 x 2400 (265 KB) | Contact hero photo (concrete structure). Covers the 1440 x 900 band, centre crop. Preloaded | Optimised (format only, no resize) |
+| `contact/map.webp` | `https://framerusercontent.com/images/wdz15Vu8v8jkB2vvEofbqb8k8.png` | Original PNG (274 KB). Served: WebP q88 | 1488 x 1057 | 1488 x 1057 (102 KB) | World map with India, UAE and USA highlighted. Shown at 612 px wide inside a 1px frame | Optimised (format only, no resize) |
+| `contact/business-development/vijay-s.webp` | `https://framerusercontent.com/images/HIbnVZBIfjeXb8GCw0l2bMyRXw.webp` | Original JPEG with a .webp name. Served: WebP q85 | 381 x 381 | 381 x 381 (11 KB) | Business development card photo, shown 88 x 108 (cover, top aligned) | Optimised |
+| `contact/business-development/naresh-m.webp` | `https://framerusercontent.com/images/kEWKxAgDzxd0sFfYhJqIyfdUqF4.jpg` | Original JPEG (32 KB). Served: WebP q85 | 381 x 381 | 381 x 381 (17 KB) | Business development card photo, shown 88 x 108 | Optimised |
+| `contact/business-development/shambaditya-d.webp` | `https://framerusercontent.com/images/eJZdFVwUHSKewnMPoVkoah40zkY.jpg` | Original JPEG (28 KB). Served: WebP q85 | 381 x 381 | 381 x 381 (12 KB) | Business development card photo, shown 88 x 108 | Optimised |
+
+The Follow row uses the existing social icons in `icons/social/`. Business development photos and the map need client confirmation of reuse rights (see Reuse).
+
 ## Not downloaded
 
 | Reference asset | Why not |

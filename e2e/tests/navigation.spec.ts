@@ -52,7 +52,7 @@ test.describe("navigation between built pages", () => {
     await openHome(page);
     await page.getByRole("link", { name: "Start a Project" }).click();
     await expect(page).toHaveURL(/\/contact$/);
-    await expect(page.getByRole("heading", { level: 1, name: "Contact us" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Contact" })).toBeVisible();
     await expectCurtainIdle(page);
   });
 
@@ -73,7 +73,7 @@ test.describe("navigation between built pages", () => {
     await expect(page.getByRole("link", { name: "Start a Project" })).toBeVisible();
     await page.goForward();
     await expect(page).toHaveURL(/\/contact$/);
-    await expect(page.getByRole("heading", { level: 1, name: "Contact us" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Contact" })).toBeVisible();
     await expectCurtainIdle(page);
     expect(await page.evaluate(() => (window as unknown as { __lockSeen: number[] }).__lockSeen)).toEqual([]);
   });
@@ -105,7 +105,7 @@ test.describe("navigation between built pages", () => {
     });
     await recordPhases(page);
     await page.getByRole("link", { name: "Start a Project" }).click();
-    await expect(page.getByRole("heading", { level: 1, name: "Contact us" })).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByRole("heading", { level: 1, name: "Contact" })).toBeVisible({ timeout: 10_000 });
     await expectCurtainIdle(page);
     expect(await phases(page)).toEqual(["covering", "revealing", "idle"]);
   });
@@ -189,7 +189,7 @@ test.describe("mobile transitions", () => {
     await recordPhases(page);
     await page.getByRole("link", { name: "Start a Project" }).click();
     await expect(page).toHaveURL(/\/contact$/);
-    await expect(page.getByRole("heading", { level: 1, name: "Contact us" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Contact" })).toBeVisible();
     await expectCurtainIdle(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });

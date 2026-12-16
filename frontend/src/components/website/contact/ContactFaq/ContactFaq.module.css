@@ -1,0 +1,197 @@
+/* Measured on the reference at 1440px: label and title in the left 45% column, eight questions in the right 50% column.
+   Closed rows are 71.4px (24px padding, 18px question). The open row is 179px (white answer block on #f6f6f6). */
+.section {
+  position: relative;
+}
+
+.section .gridLines {
+  --grid-line: rgb(0 0 0 / 0.11);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.label {
+  position: relative;
+  margin: 0;
+  padding-left: 12px;
+  font-family: var(--bgx-font-heading);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+  text-transform: uppercase;
+  color: var(--bgx-color-text);
+}
+
+.label::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: #bfbfbf;
+}
+
+.title {
+  margin: 24px 0 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 64px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 64px;
+  letter-spacing: -1.92px;
+  color: var(--bgx-color-text);
+}
+
+.intro {
+  margin: 24px 0 0;
+  max-width: 360px;
+  font-family: var(--bgx-font-ui);
+  font-size: 18px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 23.4px;
+  letter-spacing: -0.54px;
+  color: var(--bgx-color-body);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+}
+
+/* Divider drawn outside the row so it adds no height. */
+.item::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: rgb(0 0 0 / 0.11);
+}
+
+.item.open {
+  background: var(--bgx-color-button);
+}
+
+.item.open::after {
+  background: transparent;
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+}
+
+.trigger {
+  display: grid;
+  grid-template-columns: 37px 1fr 16px;
+  align-items: start;
+  width: 100%;
+  margin: 0;
+  padding: 24px 24px 24px 2px;
+  border: 0;
+  border-radius: var(--bgx-radius-none);
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--bgx-color-text);
+  cursor: pointer;
+}
+
+.item.open .trigger {
+  padding-bottom: 0;
+}
+
+.number {
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 22.4px;
+  letter-spacing: -0.64px;
+  color: var(--bgx-color-body);
+}
+
+.question {
+  font-family: var(--bgx-font-ui);
+  font-size: 18px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 23.4px;
+  letter-spacing: -0.54px;
+  color: var(--bgx-color-text);
+}
+
+/* Plus sign built from two bars. It turns to a cross while the row is open. */
+.icon {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  transition: transform var(--bgx-duration-plus) var(--bgx-ease-standard);
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 1.5px;
+  background: var(--bgx-color-text);
+  transform: translateY(-50%);
+}
+
+.icon::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.item.open .icon {
+  transform: rotate(45deg);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--bgx-color-ink);
+  outline-offset: -2px;
+}
+
+.panel {
+  padding: 20px 24px 66px 39px;
+}
+
+.answer {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 22.4px;
+  letter-spacing: -0.64px;
+  color: var(--bgx-color-body);
+}
+
+@media (min-width: 1200px) {
+  .split {
+    grid-template-columns: 45% 1fr;
+    column-gap: 5%;
+  }
+}

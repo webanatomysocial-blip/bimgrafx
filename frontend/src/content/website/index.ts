@@ -8,3 +8,4 @@ export * from "./process";
 export * from "./company";
 export * from "./services";
 export * from "./offices";
+export * from "./contact";

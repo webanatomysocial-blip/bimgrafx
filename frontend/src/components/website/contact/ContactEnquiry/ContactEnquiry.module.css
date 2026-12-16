@@ -1,0 +1,245 @@
+/* Measured on the reference at 1440px: left column 612px (45%), 68px gap (5%), form 680px (50%). The lines sit on the page lanes.
+   Form: label 14px with a 26px step to the field, 47px fields on #f6f6f6, 16px between fields, 160px message box, 52px submit. */
+.section {
+  position: relative;
+}
+
+.section .gridLines {
+  --grid-line: rgb(0 0 0 / 0.11);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.follow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.followLabel {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+  color: var(--bgx-color-body);
+}
+
+.socialList {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.socialLink {
+  display: block;
+  color: var(--bgx-color-text);
+  font-size: 14px;
+  line-height: 16px;
+}
+
+.mapFrame {
+  border: 1px solid rgb(0 0 0 / 0.11);
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field:has(textarea) {
+  margin-bottom: 0;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+  color: var(--bgx-color-body);
+}
+
+.input,
+.textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--bgx-radius-none);
+  background: var(--bgx-color-button);
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.48px;
+  color: var(--bgx-color-text);
+}
+
+.input {
+  height: 47px;
+}
+
+.textarea {
+  height: 160px;
+  padding-block: 14px;
+  resize: vertical;
+  line-height: 22.4px;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--bgx-color-body);
+  opacity: 1;
+}
+
+.input:focus-visible,
+.textarea:focus-visible,
+.select:focus-visible {
+  outline: 2px solid var(--bgx-color-ink);
+  outline-offset: 2px;
+}
+
+.selectWrap {
+  position: relative;
+  display: block;
+}
+
+.select {
+  appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+/* Chevron drawn in CSS. The reference chevron was not captured as an asset. */
+.selectWrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--bgx-color-ink);
+  border-bottom: 1.5px solid var(--bgx-color-ink);
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;
+}
+
+.submitRow {
+  margin-top: 16px;
+}
+
+/* Black label block and square arrow block, 4px apart, as on the reference (52px tall). */
+.submit {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  height: var(--bgx-button-height);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--bgx-radius-none);
+  background: none;
+  font: inherit;
+  cursor: not-allowed;
+}
+
+.submitLabel {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  padding-left: 20px;
+  background: var(--bgx-color-ink);
+  font-family: var(--bgx-font-ui);
+  font-size: var(--bgx-text-button);
+  font-weight: var(--bgx-weight-semibold);
+  letter-spacing: -0.48px;
+  color: var(--bgx-color-white);
+}
+
+.submitArrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--bgx-button-height);
+  background: var(--bgx-color-ink);
+}
+
+.submitIcon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);
+}
+
+.notice {
+  margin: 16px 0 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+  color: var(--bgx-color-body);
+}
+
+.consent {
+  margin: 12px 0 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+  color: var(--bgx-color-body);
+}
+
+.consentLink {
+  color: var(--bgx-color-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.consentText {
+  color: var(--bgx-color-text);
+}
+
+@media (min-width: 1200px) {
+  .split {
+    grid-template-columns: 45% 1fr;
+    column-gap: 5%;
+    row-gap: 0;
+  }
+}

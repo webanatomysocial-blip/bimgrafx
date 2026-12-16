@@ -1,0 +1,107 @@
+/* Measured on the reference at 1440px: the row runs 1824 to 1963, between a 40px and a 25px gap. Label text at 61px (bullet at 49px).
+   Cards are 340px wide, with 16px padding, an 88 x 108 photo, and the name and title aligned to the bottom of the photo. */
+.section {
+  position: relative;
+  padding-block: 40px 25px;
+  background: var(--bgx-color-white);
+  color: var(--bgx-color-text);
+}
+
+.section .gridLines {
+  --grid-line: rgb(0 0 0 / 0.11);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+}
+
+.label {
+  position: relative;
+  margin: 0;
+  padding-left: 21px;
+  font-family: var(--bgx-font-heading);
+  font-size: 14px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+  text-transform: uppercase;
+  color: var(--bgx-color-text);
+}
+
+.label::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  width: 6px;
+  height: 6px;
+  background: #bfbfbf;
+}
+
+.card {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 16px;
+  border-block: 1px solid rgb(0 0 0 / 0.11);
+}
+
+.photo {
+  position: relative;
+  flex: 0 0 88px;
+  height: 108px;
+  overflow: hidden;
+  background: var(--bgx-color-placeholder);
+}
+
+.image {
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+
+/* 160px measured: the reference wraps "Sr. Business Development / Manager USA" at this width. */
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 160px;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 15px;
+  font-weight: var(--bgx-weight-semibold);
+  line-height: 21px;
+  color: var(--bgx-color-text);
+}
+
+.role {
+  margin: 0;
+  font-family: var(--bgx-font-ui);
+  font-size: 12px;
+  font-weight: var(--bgx-weight-regular);
+  line-height: 16.8px;
+  color: var(--bgx-color-text);
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
