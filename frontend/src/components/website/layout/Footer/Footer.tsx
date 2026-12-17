@@ -33,7 +33,7 @@ export async function Footer() {
   return (
     <footer className={styles.footer}>
       <section className={styles.cta} aria-labelledby="footer-cta-heading">
-        <ArchitecturalGrid variant="dark" columns="footer" className={styles.ctaLines} />
+        <ArchitecturalGrid variant="dark" columns="footer-split" />
         <div className={styles.ctaInner}>
           <h2 id="footer-cta-heading" className={joinClasses("type-h2", styles.headline)}>
             {footerCopy.headline}
@@ -111,7 +111,6 @@ export async function Footer() {
       </div>
 
       <div className={styles.bottom}>
-        <ArchitecturalGrid variant="dark" columns="footer" />
         <div className={styles.frame}>
           <ul className={styles.services}>
             {footerServiceLinks.map((item) => (

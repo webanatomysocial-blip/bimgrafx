@@ -23,7 +23,7 @@ export function ServiceShowcase({
 }) {
   return (
     <Section tone="dark" className={styles.section} label={whatWeDo.title}>
-      <ArchitecturalGrid variant="dark" className={styles.gridLines} />
+      <ArchitecturalGrid variant="dark" columns="frame" className={styles.gridLines} />
       <Container variant="wide" className={styles.inner}>
         <div className={styles.heading}>
           <p className={styles.label}>{whatWeDo.label}</p>

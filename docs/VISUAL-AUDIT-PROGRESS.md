@@ -222,6 +222,27 @@ Open, not changed in this round:
 - Footer "Subscribe" (orange, 210 x 56): no backend, so not built.
 - The Featured and Process hover curves were not measured separately; they share the filled rule.
 
+### Architectural grid (milestone 3 to 5, 1440)
+Method: every vertical 1px element (DOM scan, both sites), then rendered pixels at each band (full-page captures, sampled per row). Results per band:
+
+| Band | Reference lines | Ours before | Change |
+|---|---|---|---|
+| Hero (0 to 900) | Present in the DOM, behind the photograph (not visible) | none | none (matches) |
+| About (900 to 1747) | 40, 379.8, 719.5, 1059.3, 1399 at #e3e3e3 | same x, 230 grey | colour left at 230 (3 levels) |
+| Events (1747 to 2431) | none | none | matches |
+| Featured (2431 to 3386) and reveal | 5 lines, visible | same x, ends 2px short | matches; ends 2px short |
+| Services (5785 to 10039) | outer lines only (40 and 1399); inner lines hidden | all five visible | `frame` variant: outer lines only (inner page also hides them on the reference) |
+| Process (10039 to 11345) | none (column edges only) | full-height grid | removed |
+| Team, FAQ, Careers | none | none | matches |
+| Blog (13873 to 14727) | 5 lines | same x | matches (1.6px) |
+| Offices (14727 to 15187) | 5 lines | same x | matches (1px) |
+| Footer CTA row | one line at 705, from the footer top | three lines (380, 706, 1033): the `.ctaLines` rule never matched | `footer-split` variant: centre line only |
+| Footer nav row (15784 to 16267) | 359, 705, 1050 | 380, 706, 1033 | footer lines use the page width: 360, 705.6, 1051.2 (within 1px) |
+| Footer bottom row | none | lines at 380, 706, 1033 | removed |
+
+Residual: the Services photograph covers the 1399 line (the stage is 680px, the reference's is 679px). Colour differences are 2 to 3 levels in About and Offices. Not changed.
+Line geometry from the DOM is recorded in `visual-audit/homepage/grid/` (gitignored), with the full-page captures.
+
 ### Services (milestone 3)
 Measured at 1440 against the reference DOM (section top 5785 reference, 5784 local; height 4254 both):
 - Heading: label, title and intro use Poppins (reference). Title tracking -1.2px, intro and label as the reference. Copy positions: heading 5948 (ref 5949), intro 6036 (6037), list 6187, numbers and titles 6460/6497 (6459/6496), summaries 6561 (6560), capabilities 6655 (6654), "View all services" 6085 (6086). All within 1 px.
