@@ -36,7 +36,7 @@ Statuses: **Pending**, **In progress**, **Corrected**, **Video verified**, **Int
 | About and statistics (counters, stagger, grid) | Pending | Grid colour changed by the shared token (now darker). Re-verify. |
 | Events (tabs, photo, rows) | Pending | |
 | Services (sticky images, card hover) | Pending | Dark band (`#121212`). Grid lines present in the reference; ours not re-measured. |
-| Process | Corrected (colour and band), layout pending | Was black; the `Section` dark rule overrode the module background. New `brand` tone. Blue `#1b75bb` now matches the reference. Lines `rgb(255 255 255 / 0.2)` match the reference's `rgb(73 145 201)`. Vertical step placement still differs (position-based comparison needed). |
+| Process | Corrected (verified at rest) | Band colour (brand blue, was black through a cascade bug). Steps: numerals, titles and icons match the reference at the same offsets (dy 0, measured at 2.5 s settle). Title weight 500. CTA box moved to column 4 start (x 1060, y 208). Section height 1309 vs 1306 (bottom padding 120, reference-measured; 3 px from the reference's still-moving step text). Entrance motion of step text not yet compared (Mode B). |
 | Team | Corrected (grid removed), layout pending | Reference shows no lines on the white Team section. Ours removed. Card alignment, hover and portrait crop pending. |
 | FAQ | Corrected (grid removed), accordion pending | Reference shows no lines. Accordion duration, easing and icon movement pending. |
 | Careers | Pending | |
@@ -121,3 +121,43 @@ Viewports 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320�
 3. Measure each remaining homepage section (Priority 3), starting with the Hero and the Services pin.
 4. Re-check the grid on every page that uses the shared light token.
 5. Inner pages, responsive, transitions, then the final verification and docs.
+
+## Round 4 (this session): cascade fix, recording tools, Process
+
+### Root cause found: public reset beat component modules
+- `styles/website/reset.css` and `typography.css` used `.website-root :where(h1, …, p) { margin: 0 }`. `.website-root` gives specificity 0,1,0, so the reset equalled every module class and won by load order. Module `margin-top` values on headings and paragraphs were silently zeroed across the site (for example Process title and summary, Team names, About stats, Events and Contact titles). Some weights were also overridden (step titles 600 instead of 500).
+- Fix: `:where(.website-root) :where(…)` (specificity 0), which is what the reset's own header comment describes.
+- Effect, measured on the audit build at 1440: homepage section tops now within 1–3 px of the reference for every section from About to Locations. Page height 16581 px vs reference 16582 px (before: 16572 with Process 128 px short and other sections misplaced). Full E2E: 126 passed, 13 skipped.
+
+### Recording tools (Priority 1)
+- **Mode A** `scripts/visual-audit/position-capture.mjs`: scrolls to section-relative progress (0–100 %), waits for scroll to settle, records rects, opacity, transform, scale, translate and clip-path per probe, and one screenshot per step. Forward and reverse. Validated on the Featured reveal: clip progress matches the reference to 4 decimals in both directions (`visual-audit/homepage/desktop/position-featured-ref/` and `position-featured-local/`). Options: `--sel-ref`, `--sel-local`, `--scope`, `--probe`, `--domain-end-px`.
+- **Mode B** `scripts/visual-audit/record.mjs` with `--target-ref` / `--target-local`, plus `scripts/visual-audit/scripts/hover-target.mjs` (fixed pointer path, marks `enter-n` and `leave-n` in `window.__marks`) and `scripts/visual-audit/probe-summary.py` (start latency, settle time, distance per mark). Test: `visual-audit/interactions/hero-cta/{reference,local}`.
+- Hero CTA hover, Mode B: both sites roll the label out of a clipped box on hover (frames at 120 ms show the label dropping under the box edge on both). Timing and distance not yet measured: DOM probes saw no descendant change on the reference, so the reference measurement needs a pixel-based probe.
+
+### Process (Priority 5), measured at rest
+- Heading block: label, title, lead and CTA positions match (title y 120, lead y 213, CTA box y 208 on the reference).
+- Steps: numerals and titles at the same y (339, 459, 580, 702 and titles 682, 802, 923, 1045). Icons 256×144 at numeral+167. Offsets measured, not guessed. Titles: 24px / 500 / 28.8px.
+- Open: reference step text drifts by up to 9 px between a 0.6 s and a 2.5 s settle, so the reference has a motion still running after scroll. Compare with Mode B before changing the step entrance.
+- Open: label x (reference 52, ours 40). Not changed.
+
+### Section-by-section status after the cascade fix (homepage, 1440)
+| Section | Top (ref / local) | Height (ref / local) | Status |
+|---|---|---|---|
+| Hero | 0 / 0 | 900 / 900 | Pending: crop, wordmark and ticker not re-measured |
+| Stats (About) | 900 / 900 | 847 / 847 | Pending: headline wraps differently (reference breaks after "expertise."; ours after "One"). Stat values are CMS-provisional. |
+| Events | (not a section in reference) / 1747 | — / 684 | Pending: event image is a CMS flyer on ours, a photo on the reference. Tabs and rows not measured. |
+| Featured Projects | 2431 / 2431 | 954 / 953 | Corrected (reveal verified) |
+| Services | 5785 / 5784 | 4254 / 4253 | Pending: pinned services not re-measured |
+| Process | 10039 / 10037 | 1306 / 1309 | Corrected at rest (see above) |
+| Team | 11345 / 11342 | 1012 / 1012 | Layout matches; grid absent (matches reference). Button style differs. |
+| FAQ | 12357 / 12354 | 919 / 920 | Grid absent (matches). Accordion not measured. Button style differs. |
+| Careers | 13276 / 13274 | 597 / 597 | Pending |
+| Blog | 13873 / 13871 | 855 / 855 | Card row about 12 px higher on ours. Button style differs. |
+| Locations | 14728 / 14726 | 460 / 460 | Matches (lines and columns checked in screenshot) |
+| Footer | 15188 / 15186 | — | Pending |
+
+### Button style (new finding)
+The reference uses plain text links with an arrow for secondary calls to action ("More about us", "View the team", "Ask a question", "All articles"). Ours render a grey box. This is a button variant issue for the shared Button component. Pending: confirm each reference variant with a pixel check before adding one.
+
+### Not verified this round
+Header, menu, footer, inner pages, responsive breakpoints, page transitions, the Services pin, Team and FAQ interactions, Blog and Events image effects, backend tests, production build checks.
