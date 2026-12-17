@@ -128,6 +128,12 @@ Viewports 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320�
 - E2E: two CTA roll tests in `e2e/tests/navigation.spec.ts` described the old copy roll. They now check the enter-only settle (getAnimations, then rest).
 - Verified: typecheck, lint, homepage E2E (25 passed), full E2E before the test update: 124 passed, 2 failed (the two old roll assertions), 13 skipped. After the update, the hover and focus group passes (5 of 5). A full run after the update has not been repeated yet. Audit build rebuilt and served on 3400.
 
+### Homepage stack after the button change (Round 5, 1440)
+- About: the 52px filled CTA became a 23px link, which shrank the section by 29px. The bottom padding (49px) had been tuned to the filled block. Now 80px, with the link row 80px below the tiles (reference 80px). Headline wraps after "expertise." (title max-width 760px). Lead is 690px wide (reference line 2 is 681px). The label marker sits at the top of the row, not the middle.
+- Team and Blog: the same 29px loss from their link CTAs. Bottom padding now 154px and 149px at desktop widths. Narrower breakpoints are not yet checked.
+- Result: every homepage section top is within 2px of the reference, and every height within 3px (How We Work +3, already recorded). The Process "Get in Touch" box and the footer CTA are 2px from the reference. The earlier 31px and 86px offsets were the About shortfall.
+- Featured "View More Projects" box top: 2580 (reference 2580), after moving its offset from 55px to 38px.
+
 ## Round 4 (this session): cascade fix, recording tools, Process
 
 ### Root cause found: public reset beat component modules
@@ -185,8 +191,7 @@ Pixel check (2x element screenshots at rest): "More about us" mean difference 0.
 Also applied: Services "View all services" is now the plain link in the inverse tone (white text, white arrow): 146 x 23 with the arrow at 128px, matching the reference. The Featured carousel buttons were a separate component: the disabled state is now #eeeeee with the arrow at half strength, and the enabled Next is pure black (measured on the reference). The local test data has one featured project, so Next is disabled locally and the enabled state cannot be compared here.
 
 Open, not changed in this round:
-- Process "Get in Touch": 340 x 52 on both sites, but the local box is 31px higher (y 10216 vs 10247).
-- Footer "Get in Touch": 280 x 52 on both sites at x 32, but the local box is 86px higher (y 15518 vs 15604).
+- Services "View all services": the link is at y 6119 against the reference's 6084 (35px). The heading-to-intro gap is 60px on ours and 24px on the reference, but the service list is spaced around it too. Changing the gap moves the list the wrong way, so this waits for the pinned Services work (milestone 3).
 - A reference "View All Services" filled block at x 720, y 9867 has not been identified on the page.
 - Events "Event details" and "Read More": spans, not buttons (milestone 2).
 - Locations "Get directions": styled separately (milestone 5).

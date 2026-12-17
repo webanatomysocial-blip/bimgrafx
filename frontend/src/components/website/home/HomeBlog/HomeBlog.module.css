@@ -3,7 +3,8 @@
 
 .section {
   position: relative;
-  padding-block: 120px 120px;
+  /* Bottom 149px: the reference link row is 23px tall (the 52px filled block this replaced was 29px taller). */
+  padding-block: 120px 149px;
   overflow: hidden;
 }
 

@@ -3,7 +3,8 @@
 
 .section {
   position: relative;
-  padding-block: 120px 49px;
+  /* Bottom 80px: the reference link row is 23px tall (the filled block it replaced was 52px). */
+  padding-block: 120px 80px;
   overflow: hidden;
 }
 
@@ -26,11 +27,15 @@
 .heading > :global(p:first-child) {
   grid-column: 1;
   grid-row: 1;
+  /* The label marker sits at the top of the row, as on the reference (stretch centred it in the 128px title row). */
+  align-self: start;
 }
 
 .title {
   grid-column: 2 / span 3;
   grid-row: 1;
+  /* Reference wraps after "expertise.": that line is 753px, and adding "One" would make 893px. */
+  max-width: 760px;
   font-family: var(--bgx-font-heading);
   font-size: 64px;
   line-height: 64px;
@@ -42,7 +47,8 @@
 .lead {
   grid-column: 2 / span 3;
   grid-row: 2;
-  max-width: 800px;
+  /* The reference's second line is 681px wide, and its first line plus "complex" would be about 697px. */
+  max-width: 690px;
   font-family: var(--bgx-font-heading);
   font-size: 20px;
   line-height: 26px;
@@ -108,7 +114,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
-  margin-top: 82px;
+  margin-top: 80px;
 }
 
 .cta {
