@@ -43,7 +43,7 @@ export function ServiceShowcase({ items, cta }: { items: readonly ServiceOvervie
             <p className={styles.intro}>{whatWeDo.intro}</p>
             <div className={styles.headingAside}>
               {cta ? (
-                <Button href={cta.href} className={styles.cta}>
+                <Button href={cta.href} variant="link" tone="inverse">
                   {cta.label}
                 </Button>
               ) : null}

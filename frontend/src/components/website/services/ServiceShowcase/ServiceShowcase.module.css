@@ -62,22 +62,6 @@
   gap: 40px;
 }
 
-/* A plain text link on the dark section, not the grey shared button. */
-.cta {
-  min-height: 0;
-  padding-inline: 0;
-  background: none;
-  color: var(--bgx-color-white);
-}
-
-.cta:is(a, button, span) {
-  color: var(--bgx-color-white);
-}
-
-.cta img {
-  filter: invert(1);
-}
-
 .aside {
   width: 340px;
   flex: none;

@@ -182,7 +182,16 @@ Applied in Round 5 (shared `Button`, `variant="link"` for plain links):
 
 Pixel check (2x element screenshots at rest): "More about us" mean difference 0.33 out of 255. Hover curves sampled per frame: local and reference agree within about 1 px at each sampled time (filled and link).
 
-Not yet done: Services "View all services" (reference plain link 146 x 23; local white 190 x 52, a different element); a reference "View All Services" filled block at x 720, y 9867 (location not identified); Events "Event details" and "Read More", which are spans; Locations "Get directions"; carousel icon colours; the Featured and Process hover curves were not measured separately (they share the filled rule).
+Also applied: Services "View all services" is now the plain link in the inverse tone (white text, white arrow): 146 x 23 with the arrow at 128px, matching the reference. The Featured carousel buttons were a separate component: the disabled state is now #eeeeee with the arrow at half strength, and the enabled Next is pure black (measured on the reference). The local test data has one featured project, so Next is disabled locally and the enabled state cannot be compared here.
+
+Open, not changed in this round:
+- Process "Get in Touch": 340 x 52 on both sites, but the local box is 31px higher (y 10216 vs 10247).
+- Footer "Get in Touch": 280 x 52 on both sites at x 32, but the local box is 86px higher (y 15518 vs 15604).
+- A reference "View All Services" filled block at x 720, y 9867 has not been identified on the page.
+- Events "Event details" and "Read More": spans, not buttons (milestone 2).
+- Locations "Get directions": styled separately (milestone 5).
+- Footer "Subscribe" (orange, 210 x 56): no backend, so not built.
+- The Featured and Process hover curves were not measured separately; they share the filled rule.
 
 ### Not verified this round
 Header, menu, footer, inner pages, responsive breakpoints, page transitions, the Services pin, Team and FAQ interactions, Blog and Events image effects, backend tests, production build checks.

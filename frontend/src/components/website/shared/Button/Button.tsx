@@ -11,8 +11,8 @@ type ButtonProps = {
   href?: string | null;
   /** Shows the square arrow block, as in the reference CTA. */
   arrow?: boolean;
-  /** footer: the white block of the reference footer CTA (fixed label cell). */
-  tone?: "default" | "footer";
+  /** footer: the white block of the reference footer CTA (fixed label cell). inverse: a plain link on a dark section (white ink). */
+  tone?: "default" | "footer" | "inverse";
   /** filled: the light block (reference "Start a Project"). link: plain text with an arrow (reference "More about us"). */
   variant?: "filled" | "link";
   onClick?: () => void;
@@ -21,7 +21,8 @@ type ButtonProps = {
 };
 
 export function Button({ href, arrow = true, tone = "default", variant = "filled", onClick, className, children }: ButtonProps) {
-  const classes = joinClasses("type-button", styles.button, variant === "link" && styles.link, tone === "footer" && styles.footer, className);
+  const classes = joinClasses("type-button", styles.button, variant === "link" && styles.link, tone === "footer" && styles.footer, tone === "inverse" && styles.inverse, className);
+  const arrowSrc = variant !== "link" ? "/assets/icons/cta-arrow.svg" : tone === "inverse" ? "/assets/icons/cta-arrow-light.svg" : "/assets/icons/cta-arrow-text.svg";
   const content = (
     <>
       <span className={styles.label}>
@@ -29,8 +30,8 @@ export function Button({ href, arrow = true, tone = "default", variant = "filled
       </span>
       {arrow ? (
         <span className={styles.arrow} aria-hidden="true">
-          {/* Original reference vector (sprite symbol 2047441354). Filled CTA: stroke #222a35. Plain link: stroke #0a0a0a (cta-arrow-text.svg). */}
-          <Image src={variant === "link" ? "/assets/icons/cta-arrow-text.svg" : "/assets/icons/cta-arrow.svg"} alt="" width={variant === "link" ? 18 : 20} height={variant === "link" ? 18 : 20} unoptimized className={styles.arrowIcon} />
+          {/* Original reference vector (sprite symbol 2047441354). Filled CTA: stroke #222a35. Plain link: stroke #0a0a0a (cta-arrow-text.svg), or white on dark (cta-arrow-light.svg). */}
+          <Image src={arrowSrc} alt="" width={variant === "link" ? 18 : 20} height={variant === "link" ? 18 : 20} unoptimized className={styles.arrowIcon} />
         </span>
       ) : null}
     </>

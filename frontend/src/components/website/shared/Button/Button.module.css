@@ -107,6 +107,11 @@
   background: none;
 }
 
+/* Plain link on a dark section (reference "View all services"): white text and a white arrow. */
+.button.link.inverse:is(a, button, span) {
+  color: var(--bgx-color-white);
+}
+
 .link .face {
   padding-inline: 0;
 }

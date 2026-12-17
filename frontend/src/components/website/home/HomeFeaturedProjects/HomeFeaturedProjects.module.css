@@ -158,13 +158,19 @@
   cursor: pointer;
 }
 
+/* Disabled, measured on the reference (first card): a #eeeeee circle with the arrow at half strength. */
 .arrow:disabled {
-  opacity: 0.4;
+  background: #eeeeee;
   cursor: default;
 }
 
+.arrow:disabled .arrowPrev {
+  opacity: 0.5;
+}
+
+/* Enabled next circle: pure black on the reference (the ink token is #0a0a0a). */
 .arrowNext {
-  background: var(--bgx-color-ink);
+  background: #000;
 }
 
 .arrowIcon,
