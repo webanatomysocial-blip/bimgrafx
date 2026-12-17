@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
+import { Button } from "@/components/website/shared/Button/Button";
 import { Container } from "@/components/website/shared/Container/Container";
 import { Section } from "@/components/website/shared/Section/Section";
 import { whatWeDo, type ServiceOverviewItem } from "@/content/website";
@@ -12,7 +13,8 @@ import styles from "./ServiceShowcase.module.css";
 // Each service fills a 900px block. The photo on the right stays pinned while the blocks scroll, and changes to the
 // service whose block crosses the middle of the viewport. There is no animation between photos, as in the reference.
 // Services without a page show "Read More" as text: their pages are not built or approved yet.
-export function ServiceShowcase({ items }: { items: readonly ServiceOverviewItem[] }) {
+// The homepage passes a "View all services" link; the inner Services page has none, so it renders without one.
+export function ServiceShowcase({ items, cta }: { items: readonly ServiceOverviewItem[]; cta?: { label: string; href: string | null } }) {
   const [active, setActive] = useState(0);
   const blocks = useRef<(HTMLLIElement | null)[]>([]);
 
@@ -39,7 +41,14 @@ export function ServiceShowcase({ items }: { items: readonly ServiceOverviewItem
           <h2 className={styles.title}>{whatWeDo.title}</h2>
           <div className={styles.headingRow}>
             <p className={styles.intro}>{whatWeDo.intro}</p>
-            <p className={styles.aside}>{whatWeDo.aside}</p>
+            <div className={styles.headingAside}>
+              {cta ? (
+                <Button href={cta.href} className={styles.cta}>
+                  {cta.label}
+                </Button>
+              ) : null}
+              <p className={styles.aside}>{whatWeDo.aside}</p>
+            </div>
           </div>
         </div>
         <div className={styles.showcase}>

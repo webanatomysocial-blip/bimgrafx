@@ -216,6 +216,17 @@ Built from the Project Delivery reference (`/version-2/project-delivery`). The e
 | `assets/project-delivery/engage-photo.webp` | `https://framerusercontent.com/images/I5DdxNR1hLU5HFE1NAecy0YZE.webp` | Original WebP bytes (2000 x 1600). Served: WebP q80 | 2000 x 1600 | 2000 x 1600 (90 KB) | Centre photo of the engage grid, shown 370 x 556 with object-fit cover | Not upscaled. Re-encoded to WebP q80 |
 
 ---
+## Homepage
+
+Files under `frontend/public/assets/home/`, taken from the approved reference homepage and served from this site.
+
+- `about/stat-clients.webp`, `stat-projects.webp`, `stat-professionals.webp`, `stat-countries.webp`: the four About statistic tiles. Each tile is 340 px wide on desktop, 460 px at 1920, and a full-width 150 px row below 1200px.
+- `careers/careers.webp`: the Careers photograph. It covers the section at 1200px and up. Below 1200px it is a centred column, 428 px wide, with the green panel on top.
+- `process/icon-01-discover.svg` to `icon-04-deliver.svg`: the four Process isometric icons, shown at 256 x 144. These are SVG files, so they are not converted.
+- `hero/hero-aerial.webp`: the hero photograph (see Home (hero) above).
+
+Not from this folder: the Featured reveal photograph and the Featured covers come from the portfolio CMS (the lead project's cover). In the test database they are synthetic fixtures (`e2e/fixtures/e2e-sample.png`), so the Mosque photograph shown in the reference is not reproduced in this repository. The Services photographs are the static files under `assets/services/overview/`, listed in the Services overview section.
+
 ## Not downloaded
 
 | Reference asset | Why not |

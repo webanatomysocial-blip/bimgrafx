@@ -7,8 +7,8 @@ import styles from "./Button.module.css";
 
 // The one button style in the reference: a light block with the label and a square arrow.
 type ButtonProps = {
-  /** When set, renders a link. Otherwise renders a button of type "button". */
-  href?: string;
+  /** When set, renders a link. Otherwise renders a button of type "button". Copy uses null for an unknown target. */
+  href?: string | null;
   /** Shows the square arrow block, as in the reference CTA. */
   arrow?: boolean;
   /** footer: the white block of the reference footer CTA (fixed label cell). */

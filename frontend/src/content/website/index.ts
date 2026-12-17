@@ -15,3 +15,4 @@ export * from "./projects";
 export * from "./services-overview";
 export * from "./about";
 export * from "./project-delivery";
+export * from "./home";

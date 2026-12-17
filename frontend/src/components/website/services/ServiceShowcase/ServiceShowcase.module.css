@@ -53,10 +53,35 @@
   color: #8a8a8a;
 }
 
+/* The reference puts the homepage link in the third grid column (50% of the container) with the aside at the right edge. */
+.headingAside {
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: 50%;
+  gap: 40px;
+}
+
+/* A plain text link on the dark section, not the grey shared button. */
+.cta {
+  min-height: 0;
+  padding-inline: 0;
+  background: none;
+  color: var(--bgx-color-white);
+}
+
+.cta:is(a, button, span) {
+  color: var(--bgx-color-white);
+}
+
+.cta img {
+  filter: invert(1);
+}
+
 .aside {
   width: 340px;
   flex: none;
-  margin: 0;
+  margin: 0 0 0 auto;
   font-family: var(--bgx-font-ui);
   font-size: 14px;
   font-weight: var(--bgx-weight-medium);
@@ -70,12 +95,12 @@
   grid-template-columns: 640px 679px;
   column-gap: 40px;
   align-items: start;
-  margin-top: 45px;
+  margin-top: var(--service-showcase-top, 45px);
 }
 
 .list {
   margin: 0;
-  padding: 0;
+  padding: 0 0 var(--service-showcase-bottom, 0);
   list-style: none;
 }
 
@@ -175,11 +200,11 @@
 }
 
 @media (max-width: 1199px) {
-  /* Reference: the heading is 54px at 1024 and 34px at 768 and below. */
+  /* Reference: the heading is 54px at 1024 and 34px at 768 and below. The homepage sets its own size through these variables. */
   .title {
-    font-size: 54px;
-    line-height: 54px;
-    letter-spacing: -2.7px;
+    font-size: var(--service-title-size, 54px);
+    line-height: var(--service-title-size, 54px);
+    letter-spacing: var(--service-title-tracking, -2.7px);
   }
 
   /* Reference (1024 and 390): label 60px from the section top, intro and aside stacked 24px apart, photo 39px below. */
@@ -195,10 +220,14 @@
     margin-top: 24px;
   }
 
-  /* Reference: the aside sits at the right edge of the container at 1024 and 390. */
+  /* Reference: the link sits at the left edge and the aside at the right edge of the container at 1024 and 390. */
+  .headingAside {
+    width: 100%;
+  }
+
   .aside {
     width: auto;
-    align-self: flex-end;
+    align-self: center;
     text-align: right;
   }
 
@@ -256,9 +285,9 @@
 
 @media (max-width: 1023px) {
   .title {
-    font-size: 34px;
-    line-height: 34px;
-    letter-spacing: -1.7px;
+    font-size: var(--service-title-size-narrow, 34px);
+    line-height: var(--service-title-size-narrow, 34px);
+    letter-spacing: var(--service-title-tracking-narrow, -1.7px);
   }
 }
 

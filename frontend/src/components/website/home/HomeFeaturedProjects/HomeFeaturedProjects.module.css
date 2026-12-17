@@ -1,0 +1,272 @@
+/* Homepage Featured Projects. Measured at 1440 (reference, section top 2431): heading box at y 111, track at y 310 (674 x 379
+   cards, 12 px gap, the track runs to the viewport edges), arrows at y 744, section ends at 954. The reveal below is 2400 px:
+   a 900 px sticky stage over 1500 px of scroll (reference 3385 to 5785). */
+
+.section {
+  position: relative;
+  padding-block: 111px 170px;
+  overflow: hidden;
+}
+
+.gridLines {
+  z-index: 0;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 100px;
+}
+
+/* The reference sets this heading inside an SVG, so it scales with the viewport: 68px at 1280, 81px at 1440, 121px at 1920. */
+.title {
+  font-family: var(--bgx-font-heading);
+  font-size: 81.4px;
+  line-height: 97.7px;
+  font-weight: var(--bgx-weight-semibold);
+  letter-spacing: -0.05em;
+  color: var(--bgx-color-text);
+}
+
+@media (min-width: 1200px) {
+  .title {
+    font-size: calc(8.23vw - 37px);
+    line-height: calc(1.2 * (8.23vw - 37px));
+  }
+}
+
+.more {
+  flex: none;
+  position: relative;
+  top: 55px;
+}
+
+.empty {
+  padding: 24px 0 0;
+  font-family: var(--bgx-font-heading);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--bgx-color-body);
+}
+
+/* Full-bleed track: the page padding is added back inside, so the first card lines up with the grid. */
+.track {
+  display: flex;
+  gap: 12px;
+  margin-inline: calc(-1 * var(--bgx-page-padding));
+  padding-inline: var(--bgx-page-padding);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--bgx-page-padding);
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Two cards fill the half of the page that the reference uses (674 px at 1440, 914 px at 1920), with the 12 px gap. */
+.card {
+  flex: 0 0 calc((100vw - 2 * var(--bgx-page-padding) - 12px) / 2);
+  max-width: calc((100vw - 2 * var(--bgx-page-padding) - 12px) / 2);
+  scroll-snap-align: start;
+}
+
+.cardLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardMedia {
+  position: relative;
+  aspect-ratio: 674 / 379;
+  overflow: hidden;
+  background: var(--bgx-color-placeholder);
+}
+
+.cardImage {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.cardLink:hover .cardImage {
+  transform: scale(1.02);
+}
+
+.cardRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.cardTitle {
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  line-height: 22.4px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.64px;
+  color: var(--bgx-color-text);
+}
+
+.cardYear {
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  line-height: 19.6px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.56px;
+  color: var(--bgx-color-body);
+}
+
+/* Not in the reference; shown when the CMS has a location. */
+
+/* The reference fixes the carousel block at 474 px: the controls sit 434 px below the top of the cards at every width. */
+.carousel {
+  position: relative;
+  height: 474px;
+}
+
+.controls {
+  position: absolute;
+  top: 434px;
+  right: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bgx-color-button);
+  cursor: pointer;
+}
+
+.arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.arrowNext {
+  background: var(--bgx-color-ink);
+}
+
+.arrowIcon,
+.arrowPrev {
+  width: 18px;
+  height: 18px;
+}
+
+.arrowNext .arrowIcon {
+  filter: invert(1);
+}
+
+.arrowPrev {
+  transform: rotate(180deg);
+}
+
+.arrow:focus-visible {
+  outline: 2px solid var(--bgx-color-primary);
+  outline-offset: 2px;
+}
+
+/* Reveal */
+.reveal {
+  position: relative;
+  height: calc(100svh + 1500px);
+  background: var(--bgx-color-white);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .frame {
+    clip-path: inset(25.58% 26.73% 25.58% 26.73%);
+  }
+}
+
+.frameImage {
+  object-fit: cover;
+}
+
+.tag {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 12px 16px;
+  background: var(--bgx-color-white);
+  font-family: var(--bgx-font-heading);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bgx-color-ink);
+}
+
+@media (max-width: 1199px) {
+  .section {
+    padding-block: 80px 80px;
+  }
+
+  .carousel {
+    height: auto;
+    padding-bottom: 56px;
+  }
+
+  .controls {
+    position: static;
+    margin-top: 25px;
+  }
+
+  .heading {
+    margin-bottom: 56px;
+  }
+
+  .title {
+    font-size: 56px;
+    line-height: 60px;
+  }
+
+  .card {
+    flex-basis: 80vw;
+    max-width: none;
+  }
+
+  /* The reference stays pinned below 1200px too: a 100svh stage over about 900 px of scroll (1800 px in total at 1024). */
+  .reveal {
+    height: calc(100svh + 900px);
+  }
+}
+
+@media (max-width: 767px) {
+  .title {
+    font-size: 40px;
+    line-height: 44px;
+  }
+}

@@ -1,0 +1,168 @@
+/* Homepage FAQ. Measured at 1440 (reference, section top 12357): label at y 120, title at y 164, lead at y 252, CTA at y 324,
+   the accordion starts at y 120 in the right column (x 720 to 1400), the open item is grey (#f6f6f6), section ends at 919. */
+
+.section {
+  position: relative;
+  padding-block: 120px 112px;
+  overflow: hidden;
+}
+
+.gridLines {
+  z-index: 0;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.copy {
+  padding-right: 40px;
+}
+
+.title {
+  margin-top: 24px;
+  font-family: var(--bgx-font-heading);
+  font-size: 64px;
+  line-height: 64px;
+  font-weight: var(--bgx-weight-semibold);
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-text);
+}
+
+.lead {
+  max-width: 600px;
+  margin-top: 24px;
+  font-family: var(--bgx-font-heading);
+  font-size: 18px;
+  line-height: 23.4px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-body);
+}
+
+.cta {
+  margin-top: 24px;
+}
+
+.list {
+  list-style: none;
+  border-top: 0;
+}
+
+.item,
+.itemOpen {
+  border-bottom: 1px solid var(--bgx-color-grey-200);
+}
+
+.itemOpen {
+  background: var(--bgx-color-button);
+}
+
+.question {
+  margin: 0;
+  font: inherit;
+}
+
+.trigger {
+  display: grid;
+  grid-template-columns: 39px minmax(0, 1fr) 20px;
+  align-items: center;
+  width: 100%;
+  padding: 24px 40px 24px 4px;
+  background: none;
+  border: 0;
+  text-align: left;
+  color: var(--bgx-color-text);
+  cursor: pointer;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--bgx-color-primary);
+  outline-offset: -2px;
+}
+
+.number {
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  line-height: 22.4px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.64px;
+  color: var(--bgx-color-body);
+}
+
+.label {
+  font-family: var(--bgx-font-ui);
+  font-size: 18px;
+  line-height: 23.4px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.54px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.itemOpen .icon {
+  transform: rotate(45deg);
+}
+
+.answer {
+  padding: 24px 24px 40px 39px;
+}
+
+.answer[hidden] {
+  display: none;
+}
+
+.answer p {
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  line-height: 22.4px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.64px;
+  color: var(--bgx-color-body);
+}
+
+/* Below 1200px the reference uses a 40px title, 60px top padding, and no bottom padding: the Careers image follows the list. */
+@media (max-width: 1199px) {
+  .section {
+    padding-block: 60px 0;
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 26px;
+  }
+
+  .copy {
+    padding-right: 0;
+  }
+
+  .cta {
+    margin-top: 9px;
+  }
+
+  .title {
+    font-size: 40px;
+    line-height: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .title {
+    font-size: 40px;
+    line-height: 40px;
+  }
+
+  .trigger {
+    padding-right: 16px;
+  }
+}

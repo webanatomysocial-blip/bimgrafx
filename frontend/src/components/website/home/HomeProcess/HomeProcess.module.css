@@ -1,0 +1,232 @@
+/* Homepage Process. Measured at 1440 (reference, section top 10039): label and title at y 120, lead at y 213, CTA at y 224,
+   steps start at y 340 and step n starts 120 px lower than the one before it, section ends at 1306. */
+
+.section {
+  position: relative;
+  padding-block: 120px 108px;
+  overflow: hidden;
+  background: var(--bgx-color-primary);
+  color: var(--bgx-color-white);
+}
+
+.gridLines {
+  z-index: 0;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.heading {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+}
+
+.heading > :global(p:first-child) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.title {
+  grid-column: 2 / span 3;
+  grid-row: 1;
+  font-family: var(--bgx-font-heading);
+  font-size: 64px;
+  line-height: 64px;
+  font-weight: var(--bgx-weight-semibold);
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-white);
+}
+
+.lead {
+  grid-column: 2 / span 2;
+  grid-row: 2;
+  max-width: 600px;
+  margin-top: 29px;
+  font-family: var(--bgx-font-heading);
+  font-size: 18px;
+  line-height: 23.4px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-white);
+}
+
+.cta {
+  grid-column: 4;
+  grid-row: 2;
+  justify-self: end;
+  margin-top: 40px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 68px;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.step:nth-child(2) {
+  margin-top: 120px;
+}
+
+.step:nth-child(3) {
+  margin-top: 243px;
+}
+
+.step:nth-child(4) {
+  margin-top: 367px;
+}
+
+/* The column's top rule with a small orange marker, and the vertical rule down the step. */
+.step::before,
+.step::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.step::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgb(255 255 255 / 0.35);
+}
+
+.step::after {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: rgb(255 255 255 / 0.25);
+}
+
+.number {
+  position: relative;
+  height: 167px;
+  font-family: var(--bgx-font-heading);
+  font-size: 120px;
+  line-height: 102px;
+  font-weight: 300;
+  letter-spacing: -6px;
+  color: var(--bgx-color-accent-yellow);
+}
+
+.number::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -16px;
+  width: 8px;
+  height: 8px;
+  background: var(--bgx-color-accent-orange);
+  transform: translateY(-50%);
+}
+
+.icon {
+  display: block;
+  width: 256px;
+  height: 144px;
+}
+
+.stepTitle {
+  max-width: 300px;
+  margin-top: 32px;
+  font-family: var(--bgx-font-heading);
+  font-size: 24px;
+  line-height: 28.8px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.72px;
+}
+
+.summary {
+  max-width: 300px;
+  margin-top: 14px;
+  font-family: var(--bgx-font-heading);
+  font-size: 16px;
+  line-height: 22.4px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.64px;
+}
+
+.subLabel {
+  margin-top: 14px;
+  font-family: var(--bgx-font-heading);
+  font-size: 14px;
+  line-height: 19.6px;
+  font-weight: 700;
+  letter-spacing: -0.56px;
+  color: var(--bgx-color-accent-orange);
+}
+
+/* Below 1200px the reference stacks the four steps in one column: 72px numbers, a 40px row gap and a 414px pitch. */
+@media (max-width: 1199px) {
+  .section {
+    padding-block: 60px;
+  }
+
+  .title {
+    margin-top: 24px;
+    font-size: 40px;
+    line-height: 40px;
+  }
+
+  .lead {
+    margin-top: 16px;
+  }
+
+  .stepTitle,
+  .summary {
+    max-width: none;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+    margin-top: 40px;
+  }
+
+  .step:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .number {
+    height: 93px;
+    margin-top: 16px;
+    font-size: 72px;
+    line-height: 61.2px;
+  }
+
+  .icon {
+    margin-top: 3px;
+  }
+
+  .stepTitle {
+    margin-top: 19px;
+  }
+
+  .heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heading > :global(p:first-child),
+  .title,
+  .lead,
+  .cta {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+
+  .cta {
+    margin-top: 24px;
+  }
+}

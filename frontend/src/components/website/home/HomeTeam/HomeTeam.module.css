@@ -1,0 +1,149 @@
+/* Homepage Team. Measured at 1440 (reference, section top 11345): label at y 120, title at y 164, lead at y 252, CTA at y 301
+   (right column), photos at y 410 (324 x 397, one per 340 px column, 8 px inset), names at y 815, section ends at 1012. */
+
+.section {
+  position: relative;
+  padding-block: 120px 125px;
+  overflow: hidden;
+}
+
+.gridLines {
+  z-index: 0;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.heading {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+}
+
+.heading > :global(p:first-child) {
+  grid-column: 1 / span 4;
+  grid-row: 1;
+}
+
+.title {
+  grid-column: 1 / span 4;
+  grid-row: 2;
+  margin-top: 24px;
+  font-family: var(--bgx-font-heading);
+  font-size: 64px;
+  line-height: 64px;
+  font-weight: var(--bgx-weight-semibold);
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-text);
+}
+
+.lead {
+  grid-column: 1 / span 2;
+  grid-row: 3;
+  max-width: 600px;
+  margin-top: 24px;
+  font-family: var(--bgx-font-heading);
+  font-size: 18px;
+  line-height: 23.4px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-body);
+}
+
+.cta {
+  grid-column: 4;
+  grid-row: 3;
+  justify-self: end;
+  align-self: start;
+  margin-top: 72px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 58px;
+  list-style: none;
+}
+
+.card {
+  padding-inline: 8px;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 324 / 397;
+  overflow: hidden;
+  background: var(--bgx-color-placeholder);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.name {
+  margin-top: 18px;
+  padding-inline: 8px;
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  line-height: 22.4px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.64px;
+  color: var(--bgx-color-text);
+}
+
+.role,
+.location {
+  padding-inline: 8px;
+  font-family: var(--bgx-font-ui);
+  font-size: 14px;
+  line-height: 19.6px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.56px;
+  color: var(--bgx-color-body);
+}
+
+/* Below 1200px the reference shows one leader per row, with a 968 x 1185 portrait, the link right-aligned above the cards. */
+@media (max-width: 1199px) {
+  .section {
+    padding-block: 60px 68px;
+  }
+
+  .title {
+    font-size: 40px;
+    line-height: 40px;
+  }
+
+  .lead {
+    grid-column: 1 / span 4;
+  }
+
+  .cta {
+    grid-column: 1;
+    grid-row: 4;
+    justify-self: end;
+    margin-top: 0;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 22px;
+    margin-top: 60px;
+  }
+
+  .photo {
+    aspect-ratio: 968 / 1185;
+  }
+
+  .name {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 767px) {
+  .title {
+    font-size: 40px;
+    line-height: 40px;
+  }
+}

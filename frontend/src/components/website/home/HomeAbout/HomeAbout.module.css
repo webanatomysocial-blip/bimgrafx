@@ -1,0 +1,193 @@
+/* Homepage About. Measured at 1440 (reference, section top 900): label and title at y 120, lead at y 272, tiles at y 404,
+   CTA row at y 746, section ends at 847. Tiles are 340 x 260, one per page column, with no lines over the photographs. */
+
+.section {
+  position: relative;
+  padding-block: 120px 49px;
+  overflow: hidden;
+}
+
+.gridLines {
+  z-index: 0;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.heading {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 0;
+  row-gap: 24px;
+}
+
+.heading > :global(p:first-child) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.title {
+  grid-column: 2 / span 3;
+  grid-row: 1;
+  font-family: var(--bgx-font-heading);
+  font-size: 64px;
+  line-height: 64px;
+  font-weight: var(--bgx-weight-semibold);
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-text);
+}
+
+.lead {
+  grid-column: 2 / span 3;
+  grid-row: 2;
+  max-width: 800px;
+  font-family: var(--bgx-font-heading);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-body);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 80px;
+}
+
+.tile {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  background: var(--bgx-color-secondary-brand);
+  color: var(--bgx-color-white);
+}
+
+.tileImage {
+  object-fit: cover;
+}
+
+.value {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: inline-flex;
+  align-items: flex-start;
+  font-family: var(--bgx-font-ui);
+  font-weight: var(--bgx-weight-semibold);
+}
+
+.number {
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -2px;
+}
+
+.plus {
+  margin-left: 1px;
+  font-size: 32px;
+  line-height: 38.4px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.64px;
+}
+
+.tileLabel {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  font-family: var(--bgx-font-ui);
+  font-size: 18px;
+  line-height: 23.4px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.54px;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  margin-top: 82px;
+}
+
+.cta {
+  grid-column: 2;
+}
+
+.year {
+  grid-column: 4;
+  font-family: var(--bgx-font-heading);
+  font-size: 14px;
+  line-height: 19.6px;
+  letter-spacing: -0.56px;
+  color: var(--bgx-color-body);
+}
+
+/* Below 1200px the reference keeps the title at 40px on one line where it fits, puts the "More about us" row above
+   the stats, and stacks the stats as full-width 150px rows (6px apart) with 32px values. */
+@media (max-width: 1199px) {
+  .section {
+    padding-block: 60px;
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .heading {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .lead {
+    margin-top: 24px;
+  }
+
+  .title,
+  .lead,
+  .heading > :global(p:first-child) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .title {
+    font-size: 40px;
+    line-height: 40px;
+  }
+
+  .footer {
+    order: 1;
+    margin-top: 22px;
+  }
+
+  .stats {
+    order: 2;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 6px;
+    margin-top: 26px;
+  }
+
+  .tile {
+    height: 150px;
+  }
+
+  .number {
+    font-size: 32px;
+    line-height: 38.4px;
+  }
+}
+
+/* Below 768px the reference keeps the 20px lead, uses 17px tile labels and a 24px plus sign. */
+@media (max-width: 767px) {
+  .tileLabel {
+    font-size: 17px;
+    line-height: 22.1px;
+  }
+
+  .plus {
+    font-size: 24px;
+    line-height: 28.8px;
+  }
+}

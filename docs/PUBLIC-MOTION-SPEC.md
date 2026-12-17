@@ -121,3 +121,19 @@ Keyboard focus: the same roll and underline apply on `:focus-visible`, and the p
 
 Not verified: the reference's menu-link duration (300ms is from one probe run), and whether the events social icon has a hover effect. Both need a check in a real browser.
 
+
+## 9. Homepage sections
+
+Implemented in `frontend/src/components/website/home/` and `services/ServiceShowcase/`. Reduced motion is respected in each one.
+
+| Element | Behaviour | Where | Check |
+| --- | --- | --- | --- |
+| About statistics | Each figure counts up from 0 once it scrolls into view. Reduced motion shows the final figure at once, with no count. | `HomeAbout/HomeStatistics.tsx` | `homepage.spec.ts`: count-up on scroll, and final values with reduced motion |
+| Featured Mosque reveal | The lead project's cover opens from a centred window (`inset(25.58% 26.73%)`) to full bleed, scrubbed across the scroll. Eased with `power3.inOut`. | `HomeFeaturedProjects/ProjectReveal.tsx` | Pin height measured against the reference: 2400 px at 1440 (900 px stage, 1500 px scroll), 1800 px at 1024 and about 1860 px at 768 and 390 (900 px scroll). Reduced motion shows the full photo. |
+| Services photo | Desktop: the photo stays pinned and changes to the service whose block crosses the middle of the viewport. There is no animation between photos. Below 1200px each service is a full-width 900 px block with the photo behind the copy. | `services/ServiceShowcase/ServiceShowcase.tsx` (shared with the Services page) | IntersectionObserver with a 45% top and bottom margin |
+| Events tabs | Switching a tab changes the event shown for that status. | `HomeEvents/HomeEventsTabs.tsx` | `homepage.spec.ts`: the tabs filter by status |
+| FAQ | The first answer is open at load. A click on a second question opens it. | `HomeFaq/` | `homepage.spec.ts`: first open, second click opens |
+
+Cleanup: the reveal's ScrollTrigger and inline clip-path are removed by `gsap.matchMedia()` when the motion preference changes and on unmount. The reveal stage is `position: sticky`, so no pin spacer is left when the section is out of view. The horizontal overflow test checks for `.pin-spacer` on the homepage.
+
+Not verified against the reference in this pass: section entrance motion (the Reveal component on each section), Featured carousel drag, and Process and Team hover states. They keep their existing behaviour and were not re-measured.
