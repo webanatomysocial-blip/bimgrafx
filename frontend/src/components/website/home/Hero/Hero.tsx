@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/website/shared/Button/Button";
 import { heroClients, heroCopy } from "@/content/website/home-hero";
+import { heroStatistic } from "@/content/website/company";
 import styles from "./Hero.module.css";
 
 function ClientLogo({ client, decorative = false }: { client: (typeof heroClients)[number]; decorative?: boolean }) {
@@ -40,6 +41,14 @@ export function Hero() {
           className={styles.wordmark}
         />
         <p data-intro-copy className={styles.description}>{heroCopy.description}</p>
+      </div>
+
+      <div data-intro-clients className={styles.figure}>
+        <p className={styles.figureValue}>
+          {heroStatistic.value}
+          {heroStatistic.suffix}
+        </p>
+        <p className={styles.figureLabel}>{heroStatistic.label}</p>
       </div>
 
       <div data-intro-clients className={styles.clients}>

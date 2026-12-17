@@ -42,6 +42,41 @@
 
 /* Client ticker: the reference loops the logos to the left at 20px/s, linear, with no pause on hover (measured). */
 /* One loop = 546px of logo boxes + 6 x 40px gaps = 786px (5 gaps inside a set, plus the 40px gap between sets). 786 / 20px/s = 39.3s. */
+/* Statistic figure (reference: 315 x 61 box at x 40, bottom 40; 8px padding; translucent grey; 32px number, 16px label). */
+.figure {
+  position: absolute;
+  left: var(--bgx-page-padding);
+  bottom: 40px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  background: rgb(138 138 138 / 0.7);
+  color: var(--bgx-color-white);
+}
+
+.figureValue {
+  margin: 0;
+  font-family: var(--bgx-font-heading);
+  font-size: 32px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 44.8px;
+}
+
+.figureLabel {
+  margin: 0;
+  width: 231px;
+  /* The reference breaks after "to": this padding gives a 161px measure inside the 231px box. */
+  padding-right: 70px;
+  box-sizing: border-box;
+  font-family: var(--bgx-font-heading);
+  font-size: 16px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 22.4px;
+  letter-spacing: -0.04em;
+}
+
 .clients {
   position: absolute;
   right: var(--bgx-page-padding);

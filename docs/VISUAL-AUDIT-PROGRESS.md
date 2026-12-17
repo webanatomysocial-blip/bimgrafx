@@ -32,7 +32,7 @@ Statuses: **Pending**, **In progress**, **Corrected**, **Video verified**, **Int
 | Section | Status | Evidence / note |
 |---|---|---|
 | Loading animation | Pending re-check | Approved earlier. Intro timing corrected in `d096b51`. |
-| Hero (crop, wordmark, ticker speed, CTA hover, transition) | Pending | Not re-measured this round. |
+| Hero (crop, wordmark, ticker speed, CTA hover, transition) | Partly corrected (Round 5) | The "80+ Clients trust us" figure was missing: `heroStatistic` was defined but not rendered. Built now: 315 x 61 at x 40, bottom 40, translucent grey, label broken after "to", fades in with the clients row. Wordmark, lead, logo row and CTA line up. Photo crop, ticker speed and the intro timing not compared this round. |
 | About and statistics (counters, stagger, grid) | Pending | Grid colour changed by the shared token (now darker). Re-verify. |
 | Events (tabs, photo, rows) | Pending | |
 | Services (sticky images, card hover) | Pending | Dark band (`#121212`). Grid lines present in the reference; ours not re-measured. |
@@ -133,6 +133,7 @@ Viewports 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320�
 - Team and Blog: the same 29px loss from their link CTAs. Bottom padding now 154px and 149px at desktop widths. Narrower breakpoints are not yet checked.
 - Result: every homepage section top is within 2px of the reference, and every height within 3px (How We Work +3, already recorded). The Process "Get in Touch" box and the footer CTA are 2px from the reference. The earlier 31px and 86px offsets were the About shortfall.
 - Featured "View More Projects" box top: 2580 (reference 2580), after moving its offset from 55px to 38px.
+- Hero: statistic figure added (see the Hero row). Reference 315 x 61 box at (40, 799), its label starts at x 116.
 
 ## Round 4 (this session): cascade fix, recording tools, Process
 

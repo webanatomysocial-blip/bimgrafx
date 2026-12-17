@@ -86,8 +86,9 @@ export function HomepageIntro() {
       const startY = (viewportHeight - rect.height) / 2;
       const copy = document.querySelector<HTMLElement>("[data-intro-copy]");
       const cta = document.querySelector<HTMLElement>("[data-intro-cta]");
-      const clients = document.querySelector<HTMLElement>("[data-intro-clients]");
-      const hidden = [copy, cta, clients].filter((el): el is HTMLElement => el !== null);
+      // The clients group is the logo track and the statistic figure: both fade in together.
+      const clients = Array.from(document.querySelectorAll<HTMLElement>("[data-intro-clients]"));
+      const hidden = [copy, cta, ...clients].filter((el): el is HTMLElement => el !== null);
 
       gsap.set(mark, { width: rect.width, height: rect.height, x: startX, y: startY + 200, opacity: 0, transformOrigin: "0 0" });
       gsap.set(lines, { scaleY: 0, transformOrigin: "50% 0" });
