@@ -38,6 +38,10 @@ export const PLANNED_PAGES = [
 
 // Folders that never become public routes. Their page.tsx files are reported, not registered.
 const EXCLUDED_SEGMENTS = new Set(["api", "admin", "preview", "cms-revalidate"]);
+// Test-only routes (the E2E transition probe) are written and removed by the test run. They are never registered,
+// and any earlier entry is dropped, so a test run cannot change the committed manifest.
+const isTestOnlySegment = (segment) => segment.startsWith("e2e-");
+const isTestOnlyPath = (path) => path.split("/").some(isTestOnlySegment);
 const KEY_PATTERN = /^[a-z0-9-]+$/;
 
 /** Reads the pageSeo object literal from a seo.ts source file. Returns null when there is no pageSeo export. */
@@ -101,7 +105,7 @@ export function discoverAppPages(appDir = APP_WEBSITE_DIR) {
     const pageFile = join(dir, "page.tsx");
     if (existsSync(pageFile)) {
       const route = "/" + segments.join("/");
-      const reason = segments.some((s) => EXCLUDED_SEGMENTS.has(s)) ? "excluded folder" : null;
+      const reason = segments.some((s) => EXCLUDED_SEGMENTS.has(s)) ? "excluded folder" : segments.some(isTestOnlySegment) ? "test-only route" : null;
       if (reason) excluded.push({ path: route, reason });
       else pages.push(loadPage(dir, pageFile, segments, route));
     }
@@ -174,7 +178,7 @@ export function buildManifestPages({ discovered, previousPages = [] }) {
   }
 
   for (const previous of previousPages) {
-    if (byKey.has(previous.key) || byPath.has(previous.path)) continue;
+    if (isTestOnlyPath(previous.path) || byKey.has(previous.key) || byPath.has(previous.path)) continue;
     add({ ...previous, status: "retired", seoIntegrated: false });
   }
 

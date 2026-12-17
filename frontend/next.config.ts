@@ -1,4 +1,8 @@
 import type { NextConfig } from "next";
+import { fileURLToPath } from "node:url";
+
+// Pins Turbopack to this app. Without it Next guesses the root from the parent folder's lockfile and warns.
+const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 
 // Express runs separately. Same-origin /api and /uploads requests are proxied to it, so the
 // HTTP-only session cookie and CSRF rules work without CORS. BACKEND_URL is read when `next build` runs.
@@ -16,10 +20,13 @@ const nextConfig: NextConfig = {
     ];
   },
   turbopack: {
+    root: projectRoot,
     rules: {
+      // Tailwind is used by the admin only (src/app/(admin)/globals.css). The public site is plain CSS and CSS Modules.
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
+        condition: { path: /[\\/]\(admin\)[\\/]/ },
       },
     },
   },

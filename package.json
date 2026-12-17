@@ -3,7 +3,7 @@
   "private": true,
   "description": "Bimgrafx website: public Next.js site, Express API and admin CMS.",
   "scripts": {
-    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm run dev:backend\" \"node scripts/wait-for-api.mjs && npm run dev:frontend\"",
     "dev:backend": "npm --prefix backend run dev",
     "dev:frontend": "npm --prefix frontend run dev",
     "build": "npm --prefix backend run build && npm --prefix frontend run build",

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { renderLiveOrFailBuild } from "@/lib/cms/fallback";
+import { readCms } from "@/lib/cms/fallback";
 import { getSeoPages } from "@/lib/cms/cached";
 import { getSiteOrigin, isIndexingEnabled } from "@/lib/seo/config";
 import { UNDER_DEVELOPMENT_PATHS } from "@/lib/website/routes";
@@ -10,16 +10,10 @@ import { UNDER_DEVELOPMENT_PATHS } from "@/lib/website/routes";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = getSiteOrigin();
   if (!origin || !isIndexingEnabled()) return [];
-  let envelope;
-  try {
-    envelope = await getSeoPages();
-  } catch (error) {
-    // Serve an empty sitemap rather than a broken one. The error type is logged, not its message.
-    console.error("Sitemap SEO read failed:", error instanceof Error ? error.name : "unknown");
-    await renderLiveOrFailBuild("sitemap"); // an empty sitemap must not become the built sitemap.xml
-    return [];
-  }
-  return (envelope?.data ?? [])
+  // An outage gives an empty sitemap for this request only; readCms stops a build, so an empty sitemap is never built.
+  const read = await readCms("sitemap", () => getSeoPages());
+  if (read.status === "unavailable") return [];
+  return (read.value?.data ?? [])
     .filter((page) => page.sitemapEligible && !UNDER_DEVELOPMENT_PATHS.has(page.path))
     .map((page) => ({ url: new URL(page.path, origin).toString() }));
 }

@@ -62,6 +62,9 @@ Metadata, site settings and the sitemap read the API during the build. If the AP
 - `next build` stops with the message `CMS API unreachable during the production build`. A build never stores fallback title, description, robots or settings as static pages. The helper is `frontend/src/lib/cms/fallback.ts`.
 - At request time, a page that falls back renders live (`connection()`), so the fallback is not stored as the static page.
 - Failed reads are not cached: `fetchPublic` throws, and Next never caches a thrown result.
+- At request time, a temporary outage (refused connection, network error, 5xx) logs one warning with the error code, such as `CMS unavailable for site settings: ECONNREFUSED`, and uses the fallback for that request only. Other failures (401/403, other 4xx, a response that is not the `{ success, data }` envelope, code errors) are thrown and stay visible.
+- The homepage Featured Projects and Latest Insights sections are left out during an outage. The Insights and Projects listings show the route's error state.
+- In `npm run dev`, Next still reports a failed read on a cold cache, because a thrown result cannot be stored. The message names the failing request. Once the API is back, the next request is live again.
 
 Verified in round 6: with the API down, the build fails with that message. With the API up, `/`, `/about` and `/contact` prerender as static (○) with their own metadata, and no `ECONNREFUSED` line appears in the build output.
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Inter, Poppins } from "next/font/google";
 import { Header } from "@/components/website/layout/Header/Header";
 import { Footer } from "@/components/website/layout/Footer/Footer";
@@ -34,19 +35,26 @@ export default function WebsiteLayout({ children }: Readonly<{ children: React.R
   return (
     <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
       <body className="website-body">
-        <SiteStructuredData />
+        {/* Components that read CMS settings sit in Suspense: an outage then streams them at request time, never blocks the shell. */}
+        <Suspense fallback={null}>
+          <SiteStructuredData />
+        </Suspense>
         <div className="website-root">
           <SmoothScroll>
             <PageTransitionProvider>
               <SkipLink />
-              <Header />
+              <Suspense fallback={null}>
+                <Header />
+              </Suspense>
               <main id="main" tabIndex={-1} className="website-main">
                 {children}
               </main>
               <SiteOffices>
                 <OfficeLocations />
               </SiteOffices>
-              <Footer />
+              <Suspense fallback={null}>
+                <Footer />
+              </Suspense>
             </PageTransitionProvider>
           </SmoothScroll>
         </div>

@@ -121,3 +121,16 @@ describe("checkPages", () => {
     assert.deepEqual(checkPages(pages, pages), []);
   });
 });
+
+describe("test-only routes", () => {
+  it("never registers an e2e- route and drops an earlier entry for one", () => {
+    const root = makeApp({ "(website)/page.tsx": plain, "(website)/seo.ts": seoTs("home"), "(website)/e2e-transition-probe/page.tsx": plain });
+    const { pages, excluded } = discoverAppPages(join(root, "(website)"));
+    assert.deepEqual(pages.map((p) => p.key), ["home"]);
+    assert.ok(excluded.some((e) => e.path === "/e2e-transition-probe" && e.reason === "test-only route"));
+    const previous = [{ key: "e2e-transition-probe", name: "Probe", path: "/e2e-transition-probe", status: "retired", seoIntegrated: false, defaults: { title: "Probe", description: null, indexable: true, follow: true } }];
+    const built = buildManifestPages({ discovered: pages, previousPages: previous });
+    assert.ok(!built.some((p) => p.path.includes("e2e")));
+    rmSync(root, { recursive: true, force: true });
+  });
+});

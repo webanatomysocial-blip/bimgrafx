@@ -5,7 +5,7 @@ import { ContactFaq } from "@/components/website/contact/ContactFaq/ContactFaq";
 import { OfficeLocations } from "@/components/website/shared/OfficeLocations/OfficeLocations";
 import { PageHero } from "@/components/website/shared/PageHero/PageHero";
 import { contactHero } from "@/content/website";
-import { renderLiveOrFailBuild } from "@/lib/cms/fallback";
+import { readCms } from "@/lib/cms/fallback";
 import { getServices } from "@/lib/cms/cached";
 import { getPageMetadata } from "@/lib/seo/metadata";
 import { getSiteSettings } from "@/lib/website/site-settings";
@@ -18,13 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage() {
-  const [settings, services] = await Promise.all([
+  const [settings, servicesRead] = await Promise.all([
     getSiteSettings(),
-    getServices().catch(async () => {
-      await renderLiveOrFailBuild("services for the contact form");
-      return null;
-    }),
+    readCms("services for the contact form", () => getServices()),
   ]);
+  const services = servicesRead.status === "ok" ? servicesRead.value : null;
 
   return (
     <>

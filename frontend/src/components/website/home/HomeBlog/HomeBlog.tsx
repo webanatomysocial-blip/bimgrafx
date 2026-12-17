@@ -8,14 +8,17 @@ import { SectionLabel } from "@/components/website/shared/SectionLabel/SectionLa
 import { blogCopy } from "@/content/website";
 import type { BlogSummary } from "@/lib/api/types";
 import { getBlogs } from "@/lib/cms/cached";
+import { readCms } from "@/lib/cms/fallback";
 import { formatPublicDate } from "@/lib/website/format-date";
 import styles from "./HomeBlog.module.css";
 
 // Latest published articles from the blog CMS (newest first, as the Insights page sorts them). Drafts and scheduled
 // posts never appear: the public API filters them. Each card links to its article; "All articles" goes to /insights.
+// During a temporary CMS outage the section is left out for that request (never shown as "no posts").
 export async function HomeBlog() {
-  const envelope = await getBlogs({ limit: 4 });
-  const posts: BlogSummary[] = envelope?.data ?? [];
+  const read = await readCms("latest insights", () => getBlogs({ limit: 4 }));
+  if (read.status === "unavailable") return null;
+  const posts: BlogSummary[] = read.value?.data ?? [];
 
   return (
     <Section className={styles.section} label={blogCopy.eyebrow}>

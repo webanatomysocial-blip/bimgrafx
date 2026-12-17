@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { renderLiveOrFailBuild } from "@/lib/cms/fallback";
+import { readCms } from "@/lib/cms/fallback";
 import { getSeoPage } from "@/lib/cms/cached";
 import type { ImageRef, SeoPublicPage } from "@/lib/api/types";
 import { getSiteSettings } from "@/lib/website/site-settings";
@@ -12,14 +12,9 @@ const FALLBACK_SITE_NAME = "Bimgrafx";
 type PageRead = { status: "ok"; page: SeoPublicPage } | { status: "missing" } | { status: "unavailable" };
 
 async function readPage(pageKey: string): Promise<PageRead> {
-  try {
-    const envelope = await getSeoPage(pageKey);
-    return envelope ? { status: "ok", page: envelope.data } : { status: "missing" };
-  } catch (error) {
-    // Log the error type only: the message can contain a server address.
-    console.error(`SEO read failed for "${pageKey}":`, error instanceof Error ? error.name : "unknown");
-    return { status: "unavailable" };
-  }
+  const read = await readCms(`SEO for "${pageKey}"`, () => getSeoPage(pageKey));
+  if (read.status === "unavailable") return read;
+  return read.value ? { status: "ok", page: read.value.data } : { status: "missing" };
 }
 
 /** Turns an image from the API into an absolute URL, or null when it has no public address. */
@@ -45,8 +40,7 @@ export async function getPageMetadata(pageKey: string): Promise<Metadata> {
   };
 
   if (read.status !== "ok") {
-    // A fallback must not be prerendered: an outage at build time would otherwise be stored as the page's metadata.
-    if (read.status === "unavailable") await renderLiveOrFailBuild(`SEO for "${pageKey}"`);
+    // readCms stops a build on an outage, so a fallback is never prerendered as the page's metadata.
     const indexable = read.status === "unavailable" && indexingOn;
     return {
       title: { absolute: FALLBACK_TITLE },

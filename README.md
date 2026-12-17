@@ -24,7 +24,7 @@ npm run db:migrate -- --dry-run   # lists pending migrations, changes nothing
 npm run db:migrate -- --target=<DB_NAME>   # applies database/migrations/*.sql once each (target must match DB_NAME)
 npm run db:reset-test              # rebuilds the disposable *_test database only
 npm run create-admin             # creates the first admin from ADMIN_* in backend/.env
-npm run dev                      # API on :5000, site and admin on :3000
+npm run dev                      # API on :5000; the site and admin on :3000 start once the API reports a connected database
 ```
 
 Open http://localhost:3000/admin and sign in. `BACKEND_URL` in `frontend/.env.local` must point at the API (default `http://localhost:5000`).
@@ -35,7 +35,7 @@ Create the base tables on a brand-new database with `database/schema.sql` before
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | API (`tsx watch`) and frontend (`next dev`) together |
+| `npm run dev` | API (`tsx watch`) first, then the frontend (`next dev`) once `/api/health` reports a connected database. Gives up with the reason after 60 s (`DEV_API_TIMEOUT_MS`). `npm --prefix backend run dev` and `npm --prefix frontend run dev` still run each side alone |
 | `npm run build` | Compiles the API to `backend/dist` and builds the frontend |
 | `npm start` | Runs the compiled API (`node dist/server.js`) |
 | `npm run typecheck` | `tsc` for the API (including tests) and the frontend |
