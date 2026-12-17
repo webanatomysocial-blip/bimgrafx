@@ -36,7 +36,7 @@ Statuses: **Pending**, **In progress**, **Corrected**, **Video verified**, **Int
 | About and statistics (counters, stagger, grid) | Corrected (Round 6, milestone 2) | Tile imagery and gradients match the reference (mean difference 1 to 2.5 levels per channel on the three tiles checked). Counters: the reference shows static figures (300 at all times, no animation on the element, checked per frame), so the count-up was removed. The clients figure is withheld by decision (`homeStatistics`, value null) while 80+ and 25+ are provisional. The reference label "Skilled Professionalsds" is a typo and is not copied. |
 | Events (tabs, photo, rows) | Corrected (Round 5, milestone 2) | Tab row, date row, title, description, link and grid lines measured against the reference at 1440 (see "Events (milestone 2)"). Photo and Instagram overlay are data differences (CMS flyer; no Instagram link in the test settings). |
 | Services (sticky images, card hover) | Corrected at 1440 (milestone 3, see "Services (milestone 3)") | Copy elements within 1 px of the reference, photos pin and slide over each other on the reference timing, section height 4254 (reference 4254). Mobile and tablet not yet checked. |
-| Process | Corrected (verified at rest) | Band colour (brand blue, was black through a cascade bug). Steps: numerals, titles and icons match the reference at the same offsets (dy 0, measured at 2.5 s settle). Title weight 500. CTA box moved to column 4 start (x 1060, y 208). Section height 1309 vs 1306 (bottom padding 120, reference-measured; 3 px from the reference's still-moving step text). Entrance motion of step text not yet compared (Mode B). |
+| Process | Corrected (milestone 3, see "Process (milestone 3)") | Band colour (brand blue). Column layout, numerals, rules and edges match the reference within 2px at 1440. Entrance added: the four columns rise 40px and fade in, starting about 125ms apart (settle times within 15ms of the reference). Full-height grid lines removed (the reference has none here). Section height 1304.6 vs 1305.6. Hover: none on either site. |
 | Team | Corrected (grid removed), layout pending | Reference shows no lines on the white Team section. Ours removed. Card alignment, hover and portrait crop pending. |
 | FAQ | Corrected (grid removed), accordion pending | Reference shows no lines. Accordion duration, easing and icon movement pending. |
 | Careers | Pending | |
@@ -151,8 +151,30 @@ Viewports 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320�
 ### Process (Priority 5), measured at rest
 - Heading block: label, title, lead and CTA positions match (title y 120, lead y 213, CTA box y 208 on the reference).
 - Steps: numerals and titles at the same y (339, 459, 580, 702 and titles 682, 802, 923, 1045). Icons 256×144 at numeral+167. Offsets measured, not guessed. Titles: 24px / 500 / 28.8px.
-- Open: reference step text drifts by up to 9 px between a 0.6 s and a 2.5 s settle, so the reference has a motion still running after scroll. Compare with Mode B before changing the step entrance.
-- Open: label x (reference 52, ours 40). Not changed.
+- Resolved in milestone 3 (below): the drift was the column entrance, not a text effect. The label x difference was a measurement error: the reference's marker is at x 40 and its label text at x 52, the same as ours.
+
+### Process (milestone 3)
+Reference inspection (DOM, Mode A and Mode B on the reference, 1440):
+- Static layout: four columns of 340px at x 40, 380, 720, 1060. Column tops at 340, 460, 580 and 700 from the section top (the reference uses 120px steps, not the earlier 121/123). Each column has a 1px top rule, an 8px orange marker on its top-left corner, and a 1px vertical edge 486px long (x 40, 379, 719, 1059). Numerals start 32px below the column top; icons follow at 166px.
+- The reference draws no full-height architectural lines in this band. Ours did (the shared grid). Removed.
+- Entrance (only the four column wrappers animate; the heading, rules, numerals and text do not move on their own): opacity 0 → 1 and y 40px → 0, power4.out, settling about 0.88s after its start. Fitted to about 60 reference samples per run (two runs): power4.out (RMS 0.007 of the progress range) and the site standard curve (RMS 0.003); the duration is the measured settle time.
+- Starts are about 125ms apart (reference starts at 24, 140, 258 and 393ms after the same scroll jump).
+- Trigger: on desktop, one trigger point for all four columns (the reference's columns share one top, so the stagger is a delay). Reference: first column starts at scroll 9620 (column top at 84% of the viewport). Below 1200px the columns are stacked, and each column triggers at its own top (reference: 84 to 88% of the viewport, measured at 390px).
+- Plays once. Scrolling back up and down again does nothing (reference and local).
+- Hover: none on the columns on either site (no changes detected).
+- Transition into Team: the reference section ends at 11345 (height 1305.6); ours 11342 (height 1304.6).
+
+Implemented: `ProcessSteps.tsx` (client component, GSAP `matchMedia`): desktop uses the list as the trigger with a 0.125s stagger; below 1200px each column has its own trigger. The grid is removed from the Process section, the step tops are 120/240/360px, the numerals have a 32px top offset, and the edges are 486px long.
+
+Measured after the change (1440 unless stated):
+- Column start and settle times: local 835 / 951 / 1085 / 1202ms; reference 841 / 956 / 1091 / 1210ms (within about 15ms).
+- Column tops: local 340 / 460 / 580 / 700 (reference 340 / 460 / 580 / 700 from the section top; the section top is 1.2px higher on our side, so child positions read 2px higher).
+- Section height: 1304.6 (reference 1305.6). Section heights at 390, 768 and 1024: 2200.7 / 2065.2 / 1998.0 against 2201.0 / 2065.6 / 1998.4.
+- Mobile (390): the reference columns are stacked with the same rule, edge and text positions (side-by-side in the evidence folder). The mobile section on our side starts 705px lower, because an upstream section is taller at this width. This is not a Process difference, and it goes to the responsive pass.
+- E2E: homepage spec 25 passed. Console: no errors or warnings while scrolling the homepage.
+
+Evidence (gitignored): `visual-audit/homepage/process/` (reference and local captures, the side-by-side at 390, the reference jump timeline).
+Not checked: tablet 768 and 1024 entrance timing; reduced-motion rendering was tested only through the existing homepage spec; Process at 1920 and 1280.
 
 ### Section-by-section status after the cascade fix (homepage, 1440)
 | Section | Top (ref / local) | Height (ref / local) | Status |
@@ -162,7 +184,7 @@ Viewports 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320�
 | Events | 1747 / 1747 | 684 / 684 | Tabs, date row, title, description, link: within 1 px. Image is a CMS flyer on ours, a photo on the reference. |
 | Featured Projects | 2431 / 2431 | 954 / 953 | Corrected (reveal verified) |
 | Services | 5785 / 5784 | 4254 / 4254 | Copy, photo pin and "View All Services" within 1 px at 1440. Mobile (≤1199) not checked. |
-| Process | 10039 / 10037 | 1306 / 1309 | Corrected at rest (see above) |
+| Process | 10039 / 10038 | 1306 / 1305 | Corrected (milestone 3) |
 | Team | 11345 / 11342 | 1012 / 1012 | Section top and height measured. Grid absent (matches reference). Card alignment and portrait crop: screenshot-only, not measured. "View the team" now the plain link (Round 5). |
 | FAQ | 12357 / 12354 | 919 / 920 | Grid absent (matches). Accordion not measured. "Ask a question" now the plain link (Round 5). |
 | Careers | 13276 / 13274 | 597 / 597 | Pending |

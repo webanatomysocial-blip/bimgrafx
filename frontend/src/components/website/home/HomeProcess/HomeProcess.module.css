@@ -1,5 +1,5 @@
 /* Homepage Process. Measured at 1440 (reference, section top 10039): label and title at y 120, lead at y 213, CTA at y 224,
-   steps start at y 340 and step n starts 120 px lower than the one before it, section ends at 1306. */
+   steps start at y 340 and column n starts 120n px below the first (340, 460, 580, 700), section ends at 1306. */
 
 .section {
   position: relative;
@@ -7,10 +7,6 @@
   overflow: hidden;
   background: var(--bgx-color-primary);
   color: var(--bgx-color-white);
-}
-
-.gridLines {
-  z-index: 0;
 }
 
 .inner {
@@ -81,11 +77,11 @@
 }
 
 .step:nth-child(3) {
-  margin-top: 241px;
+  margin-top: 240px;
 }
 
 .step:nth-child(4) {
-  margin-top: 363px;
+  margin-top: 360px;
 }
 
 /* The column's top rule with a small orange marker, and the vertical rule down the step. */
@@ -106,15 +102,22 @@
 
 .step::after {
   top: 0;
-  bottom: 0;
   left: 0;
   width: 1px;
+  height: 486px;
   background: rgb(255 255 255 / 0.25);
+}
+
+/* Reference: the edge of columns 2 to 4 sits one pixel left of the column start (x 379, 719, 1059). */
+.step:nth-child(n + 2)::after {
+  left: -1px;
 }
 
 .number {
   position: relative;
-  height: 167px;
+  height: 166px;
+  /* Reference: the numeral box starts 32px below the column top; the icon follows at 166px. */
+  padding-top: 32px;
   font-family: var(--bgx-font-heading);
   font-size: 120px;
   line-height: 102px;
@@ -204,6 +207,7 @@
   .number {
     height: 93px;
     margin-top: 16px;
+    padding-top: 0;
     font-size: 72px;
     line-height: 61.2px;
   }

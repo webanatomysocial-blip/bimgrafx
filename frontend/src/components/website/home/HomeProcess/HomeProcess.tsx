@@ -1,14 +1,15 @@
 import Image from "next/image";
-import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import { Button } from "@/components/website/shared/Button/Button";
 import { Container } from "@/components/website/shared/Container/Container";
 import { Section } from "@/components/website/shared/Section/Section";
 import { SectionLabel } from "@/components/website/shared/SectionLabel/SectionLabel";
 import { processCopy, processSteps } from "@/content/website";
+import { ProcessSteps } from "./ProcessSteps";
 import styles from "./HomeProcess.module.css";
 
 // Homepage process: four steps in staggered columns on the solid brand blue. Each step has its own isometric icon
-// (SVG from the reference). The lines are subtle light lines, as on other solid backgrounds.
+// (SVG from the reference). The reference draws no full-height architectural lines here: only each column's top rule
+// and a short vertical edge (see the CSS).
 const ICONS: Record<string, string> = {
   discover: "/assets/home/process/icon-01-discover.svg",
   define: "/assets/home/process/icon-02-define.svg",
@@ -19,7 +20,6 @@ const ICONS: Record<string, string> = {
 export function HomeProcess() {
   return (
     <Section tone="brand" className={styles.section} label={processCopy.eyebrow}>
-      <ArchitecturalGrid variant="brand" className={styles.gridLines} />
       <Container variant="wide" className={styles.inner}>
         <div className={styles.heading}>
           <SectionLabel tone="dark">{processCopy.eyebrow}</SectionLabel>
@@ -31,7 +31,7 @@ export function HomeProcess() {
             </Button>
           ) : null}
         </div>
-        <ol className={styles.steps}>
+        <ProcessSteps>
           {processSteps.map((step) => (
             <li key={step.id} className={styles.step}>
               <p className={styles.number}>{step.number}</p>
@@ -41,7 +41,7 @@ export function HomeProcess() {
               <p className={styles.subLabel}>{step.subLabel}</p>
             </li>
           ))}
-        </ol>
+        </ProcessSteps>
       </Container>
     </Section>
   );

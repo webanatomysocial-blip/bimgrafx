@@ -136,4 +136,6 @@ Implemented in `frontend/src/components/website/home/` and `services/ServiceShow
 
 Cleanup: the reveal's ScrollTrigger and inline clip-path are removed by `gsap.matchMedia()` when the motion preference changes and on unmount. The reveal stage is `position: sticky`, so no pin spacer is left when the section is out of view. The horizontal overflow test checks for `.pin-spacer` on the homepage.
 
-Not verified against the reference in this pass: section entrance motion (the Reveal component on each section), Featured carousel drag, and Process and Team hover states. They keep their existing behaviour and were not re-measured.
+Not verified against the reference in this pass: section entrance motion (the Reveal component on each section), Featured carousel drag, and Team hover states. They keep their existing behaviour and were not re-measured.
+
+Process entrance (measured, implemented in `ProcessSteps.tsx`): the four step columns rise 40px and fade in (opacity 0 to 1), power4.out, about 0.88s. Desktop: one trigger for all columns (the list top at 85% of the viewport), with a 0.125s stagger. Below 1200px: each column triggers at its own top. Plays once; no hover change; reduced motion shows the final state.
