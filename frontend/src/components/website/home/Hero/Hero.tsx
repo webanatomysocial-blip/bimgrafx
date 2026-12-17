@@ -39,10 +39,10 @@ export function Hero() {
           priority
           className={styles.wordmark}
         />
-        <p className={styles.description}>{heroCopy.description}</p>
+        <p data-intro-copy className={styles.description}>{heroCopy.description}</p>
       </div>
 
-      <div className={styles.clients}>
+      <div data-intro-clients className={styles.clients}>
         <div className={styles.track}>
           <ul className={styles.set} aria-label="Clients">
             {heroClients.map((client) => (
@@ -62,7 +62,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className={styles.cta}>
+      <div data-intro-cta className={styles.cta}>
         <Button href={heroCopy.ctaHref} className={styles.ctaButton}>{heroCopy.ctaLabel}</Button>
       </div>
     </section>

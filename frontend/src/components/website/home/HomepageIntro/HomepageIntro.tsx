@@ -8,21 +8,25 @@ import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import styles from "./HomepageIntro.module.css";
 
-// One timeline, in seconds. Provisional values: the reference recording is desktop only (docs/PUBLIC-MOTION-SPEC.md).
+// One timeline, in seconds, measured on the Framer reference (1440 px, per-frame geometry of the same layers).
+// Source: visual-audit/homepage/desktop (see docs/FINAL-VISUAL-MOTION-AUDIT.md). Times are from navigation start.
 export const introTiming = {
-  startScale: 1.5, // the wordmark starts larger, centred, then settles to the hero size
-  linesAt: 0,
-  linesDuration: 0.5,
-  markInAt: 0.5,
-  markInDuration: 1,
-  moveAt: 1.5,
-  moveDuration: 1,
-  settleAt: 2.5,
-  settleDuration: 1,
-  retractAt: 3.5,
-  retractDuration: 1,
-  colourAt: 4.5,
-  colourDuration: 0.5,
+  linesAt: 0, // the architectural line rises from below the viewport to the top: 1600 px in 0.84 s
+  linesDuration: 0.85,
+  markInAt: 1.1, // the wordmark, centred, fades in and rises 200 px into place (1.09 s to 2.0 s)
+  markInDuration: 0.9,
+  moveAt: 2.9, // it glides, horizontally and vertically together, to the hero wordmark (2.9 s to 4.2 s)
+  moveDuration: 1.3,
+  retractAt: 4.0, // the photograph is revealed from the bottom edge as the white layer lifts (4.0 s to 4.75 s); the header appears with it
+  retractDuration: 0.75,
+  colourAt: 4.5, // the wordmark changes from black to white once it overlaps the photograph (4.5 s to 4.9 s)
+  colourDuration: 0.4,
+  copyAt: 1.2, // the hero description, client row and CTA fade in behind the layer and show after the reveal
+  copyDuration: 0.8,
+  ctaAt: 1.5,
+  ctaDuration: 1.4,
+  clientsAt: 1.6,
+  clientsDuration: 1.4,
   ease: "power2.inOut",
 } as const;
 
@@ -76,14 +80,21 @@ export function HomepageIntro() {
       const rect = target.getBoundingClientRect();
       const viewportWidth = document.documentElement.clientWidth;
       const viewportHeight = document.documentElement.clientHeight;
-      const { startScale } = introTiming;
-      const startX = (viewportWidth - rect.width * startScale) / 2;
-      const startY = (viewportHeight - rect.height * startScale) / 2;
 
-      gsap.set(mark, { width: rect.width, height: rect.height, x: startX, y: startY, scale: startScale, opacity: 0, transformOrigin: "0 0" });
+      // Start: the wordmark at the centre of the viewport, at its final size, 200 px lower (it rises into place).
+      const startX = (viewportWidth - rect.width) / 2;
+      const startY = (viewportHeight - rect.height) / 2;
+      const copy = document.querySelector<HTMLElement>("[data-intro-copy]");
+      const cta = document.querySelector<HTMLElement>("[data-intro-cta]");
+      const clients = document.querySelector<HTMLElement>("[data-intro-clients]");
+      const hidden = [copy, cta, clients].filter((el): el is HTMLElement => el !== null);
+
+      gsap.set(mark, { width: rect.width, height: rect.height, x: startX, y: startY + 200, opacity: 0, transformOrigin: "0 0" });
       gsap.set(lines, { scaleY: 0, transformOrigin: "50% 0" });
       gsap.set(white, { opacity: 0 });
       gsap.set(black, { opacity: 1 });
+      gsap.set(hidden, { opacity: 0 });
+      if (copy) gsap.set(copy, { y: 80 });
 
       document.documentElement.setAttribute(LOCK_ATTRIBUTE, "");
       window.dispatchEvent(new Event("bgx:intro-start"));
@@ -92,19 +103,22 @@ export function HomepageIntro() {
       const timeline = gsap.timeline({ defaults: { ease: t.ease }, onComplete: endIntro });
       run.timeline = timeline;
       timeline
-        // Stage 1: the lines draw in on the white layer.
-        .to(lines, { scaleY: 1, duration: t.linesDuration }, t.linesAt)
-        // Stage 2: the wordmark fades from grey to black at the centre.
-        .to(mark, { opacity: 1, duration: t.markInDuration }, t.markInAt)
-        // Stage 3: the wordmark moves horizontally to the hero content edge.
-        .to(mark, { x: rect.left, duration: t.moveDuration }, t.moveAt)
-        // Stage 4: it settles vertically into the hero position and reaches full size.
-        .to(mark, { y: rect.top, scale: 1, duration: t.settleDuration }, t.settleAt)
-        // Stage 5: the white layer, and its lines, retract upward and reveal the photo.
-        .to(layer, { yPercent: -100, duration: t.retractDuration }, t.retractAt)
-        // Stage 6: the aligned layers swap from black to white. Both sit at the same rect.
-        .to(white, { opacity: 1, duration: t.colourDuration }, t.colourAt)
-        .to(black, { opacity: 0, duration: t.colourDuration }, t.colourAt);
+        // Stage 1: the lines draw up across the white layer.
+        .to(lines, { scaleY: 1, duration: t.linesDuration, ease: "power2.inOut" }, t.linesAt)
+        // Stage 2: the wordmark fades in at the centre and rises into place.
+        .to(mark, { opacity: 1, duration: t.markInDuration, ease: "power1.out" }, t.markInAt)
+        .to(mark, { y: startY, duration: t.markInDuration, ease: "power2.out" }, t.markInAt)
+        // Stage 3: the wordmark glides to the hero position, horizontally and vertically together.
+        .to(mark, { x: rect.left, y: rect.top, duration: t.moveDuration, ease: "power2.out" }, t.moveAt)
+        // Stage 4: the photograph is revealed as the white layer lifts upward.
+        .to(layer, { yPercent: -100, duration: t.retractDuration, ease: "power2.inOut" }, t.retractAt)
+        // Stage 5: the wordmark changes from black to white over the photograph.
+        .to(white, { opacity: 1, duration: t.colourDuration, ease: "power1.inOut" }, t.colourAt)
+        .to(black, { opacity: 0, duration: t.colourDuration, ease: "power1.inOut" }, t.colourAt)
+        // Stage 6: the hero copy arrives: description, then CTA and client row.
+        .to(copy, { opacity: 1, y: 0, duration: t.copyDuration, ease: "power2.out" }, t.copyAt)
+        .to(cta, { opacity: 1, duration: t.ctaDuration, ease: "power1.out" }, t.ctaAt)
+        .to(clients, { opacity: 1, duration: t.clientsDuration, ease: "power1.out" }, t.clientsAt);
 
       // Bounded: if the timeline overruns for any reason, the overlay is still removed.
       run.fallback = window.setTimeout(endIntro, (timeline.duration() + 3) * 1000);
