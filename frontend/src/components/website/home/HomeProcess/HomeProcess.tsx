@@ -18,8 +18,8 @@ const ICONS: Record<string, string> = {
 
 export function HomeProcess() {
   return (
-    <Section tone="dark" className={styles.section} label={processCopy.eyebrow}>
-      <ArchitecturalGrid variant="dark" className={styles.gridLines} />
+    <Section tone="brand" className={styles.section} label={processCopy.eyebrow}>
+      <ArchitecturalGrid variant="brand" className={styles.gridLines} />
       <Container variant="wide" className={styles.inner}>
         <div className={styles.heading}>
           <SectionLabel tone="dark">{processCopy.eyebrow}</SectionLabel>

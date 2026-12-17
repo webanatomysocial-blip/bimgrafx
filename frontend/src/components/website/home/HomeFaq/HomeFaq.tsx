@@ -1,4 +1,3 @@
-import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import { Button } from "@/components/website/shared/Button/Button";
 import { Container } from "@/components/website/shared/Container/Container";
 import { Section } from "@/components/website/shared/Section/Section";
@@ -11,7 +10,6 @@ import styles from "./HomeFaq.module.css";
 export function HomeFaq() {
   return (
     <Section className={styles.section} label={faqCopy.eyebrow}>
-      <ArchitecturalGrid variant="light" className={styles.gridLines} />
       <Container variant="wide" className={styles.inner}>
         <div className={styles.copy}>
           <SectionLabel>{faqCopy.eyebrow}</SectionLabel>

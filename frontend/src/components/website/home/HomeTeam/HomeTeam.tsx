@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import { Button } from "@/components/website/shared/Button/Button";
 import { Container } from "@/components/website/shared/Container/Container";
 import { Section } from "@/components/website/shared/Section/Section";
@@ -11,7 +10,6 @@ import styles from "./HomeTeam.module.css";
 export function HomeTeam() {
   return (
     <Section className={styles.section} label={teamCopy.eyebrow}>
-      <ArchitecturalGrid variant="light" className={styles.gridLines} />
       <Container variant="wide" className={styles.inner}>
         <div className={styles.heading}>
           <SectionLabel>{teamCopy.eyebrow}</SectionLabel>

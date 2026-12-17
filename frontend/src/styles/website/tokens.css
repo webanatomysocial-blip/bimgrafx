@@ -130,8 +130,9 @@
   /* Architectural grid. Four columns: the lines sit at 0, 25, 50, 75 and 100% of the content width.
      Provisional colours (placeholder): the reference line colour was not sampled. Never used over images or video. */
   --bgx-grid-columns: 4;
-  --bgx-grid-line-light: rgb(0 0 0 / 0.06);
-  --bgx-grid-line-dark: rgb(255 255 255 / 0.06);
+  --bgx-grid-line-light: rgb(10 10 10 / 0.1); /* measured on the reference: #e3e3e3 to #e8e8e8 on white */
+  --bgx-grid-line-dark: rgb(255 255 255 / 0.07); /* measured on the reference: #232323 on #121212 */
+  --bgx-grid-line-brand: rgb(255 255 255 / 0.2); /* measured on the reference Process: rgb(73 145 201) on brand blue */
   /* Footer dividers, measured on the reference footer (rgba 255 at 0.14 over #0f0f0f). The homepage intro keeps the light token above. */
   --bgx-grid-line-footer: rgb(255 255 255 / 0.14);
   --bgx-grid-line-width: 1px;

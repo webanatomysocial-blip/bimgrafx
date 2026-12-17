@@ -5,8 +5,8 @@ import styles from "./Section.module.css";
 type SectionProps = {
   as?: ElementType;
   id?: string;
-  /** "light" uses the page surface. "dark" uses the near-black band with light text. */
-  tone?: "light" | "dark";
+  /** "light" uses the page surface. "dark" uses the near-black band with light text. "brand" uses the solid brand blue. */
+  tone?: "light" | "dark" | "brand";
   /** Accessible name for the region, when the section has no visible heading. */
   label?: string;
   className?: string;

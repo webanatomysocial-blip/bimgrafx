@@ -1,12 +1,12 @@
 import { joinClasses } from "@/lib/join-classes";
 import styles from "./ArchitecturalGrid.module.css";
 
-export type ArchitecturalGridVariant = "light" | "dark" | "none";
+export type ArchitecturalGridVariant = "light" | "dark" | "brand" | "none";
 /** page: lines at 25% steps of the page content (the office and intro grids). footer: lines on the footer cell edges (360, 706, 1050 at 1440px). */
 export type ArchitecturalGridColumns = "page" | "footer";
 
 type ArchitecturalGridProps = {
-  /** light: dark lines on white. dark: light lines on black. none: renders nothing. */
+  /** light: dark lines on white. dark: light lines on black. brand: light lines on the brand blue. none: renders nothing. */
   variant?: ArchitecturalGridVariant;
   columns?: ArchitecturalGridColumns;
   className?: string;
@@ -21,7 +21,7 @@ export function ArchitecturalGrid({ variant = "light", columns = "page", classNa
       aria-hidden="true"
       className={joinClasses(
         styles.grid,
-        variant === "dark" ? styles.dark : styles.light,
+        variant === "dark" ? styles.dark : variant === "brand" ? styles.brand : styles.light,
         columns === "footer" && styles.footerColumns,
         className,
       )}

@@ -32,6 +32,7 @@
 
 .light { --grid-line: var(--bgx-grid-line-light); }
 .dark { --grid-line: var(--bgx-grid-line-dark); }
+.brand { --grid-line: var(--bgx-grid-line-brand); }
 
 /* Footer geometry. The reference sets the lines at 25%, 49% and 73% of the page width: 360, 706 and 1050 at 1440px,
    and 480, 941 and 1402 at 1920px (both measured). Hidden below 1200px, where the footer stacks. */

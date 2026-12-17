@@ -10,3 +10,9 @@
   background: var(--bgx-color-surface-dark);
   color: var(--bgx-color-text-inverse);
 }
+
+/* Brand blue band (homepage Process). Same text colour as dark. Must be its own tone: a module background is overridden by the dark rule above. */
+.section[data-tone="brand"] {
+  background: var(--bgx-color-primary);
+  color: var(--bgx-color-text-inverse);
+}

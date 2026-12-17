@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "@/lib/animation/gsap";
+import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import styles from "./HomeFeaturedProjects.module.css";
 
 // The reference frame: the photo opens from a centred window (about 670 x 439 px on a 1440 x 900 page) to full bleed.
@@ -40,6 +41,8 @@ export function ProjectReveal({ src, alt, tag }: { src: string; alt: string; tag
 
   return (
     <section ref={wrap} className={styles.reveal} aria-label={tag || alt}>
+      {/* First in the DOM so the photo paints above the lines. The reference shows the lines on the white around the photo. */}
+      <ArchitecturalGrid variant="light" />
       <div className={styles.stage}>
         <div ref={frame} className={styles.frame}>
           <Image src={src} alt={alt} fill sizes="100vw" className={styles.frameImage} />
