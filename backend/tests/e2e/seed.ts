@@ -8,9 +8,10 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import bcrypt from "bcryptjs";
 import mysql from "mysql2/promise";
+import { databaseConnectionOptions } from "../../src/config/db-connection";
 import { assertConnectedDatabase, assertTestDatabase } from "../../src/config/db-safety";
 import { seedPaginationFixtures } from "./pagination-fixtures";
-import { seedBlogFixtures, seedProjectFixtures } from "./content-fixtures";
+import { seedBlogFixtures, seedImageFixtures, seedProjectFixtures } from "./content-fixtures";
 
 const TEST_DB = process.env.TEST_DB_NAME ?? "bimgrafx_test";
 assertTestDatabase(TEST_DB, "E2E seed");
@@ -32,10 +33,7 @@ const backendRoot = path.resolve(__dirname, "..", "..");
 
 async function main() {
   const conn = await mysql.createConnection({
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT),
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
+    ...databaseConnectionOptions(process.env),
     database: TEST_DB,
     charset: "utf8mb4",
     timezone: "Z",
@@ -59,12 +57,12 @@ async function main() {
   const { execFileSync } = await import("node:child_process");
   execFileSync(process.execPath, ["--import", "tsx", "src/scripts/migrate.ts"], { cwd: backendRoot, env: process.env, stdio: "pipe" });
 
+  // Only the dedicated E2E temp folder is emptied; real storage is never touched.
+  await fs.rm(UPLOAD_DIR, { recursive: true, force: true });
+  await fs.mkdir(UPLOAD_DIR, { recursive: true });
   // Synthetic content goes in after the migrations, so it uses the same tables the app uses.
   const content = await mysql.createConnection({
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT),
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
+    ...databaseConnectionOptions(process.env),
     database: TEST_DB,
     charset: "utf8mb4",
     timezone: "Z",
@@ -73,15 +71,13 @@ async function main() {
   try {
     await seedBlogFixtures(content);
     await seedProjectFixtures(content);
+    await seedImageFixtures(content, UPLOAD_DIR);
     // Load More tests need more records than one page; only added when asked (see pagination-fixtures.ts).
     if (process.env.BGX_E2E_PAGINATION === "1") await seedPaginationFixtures(content);
   } finally {
     await content.end();
   }
 
-  // Only the dedicated E2E temp folder is emptied; real storage is never touched.
-  await fs.rm(UPLOAD_DIR, { recursive: true, force: true });
-  await fs.mkdir(UPLOAD_DIR, { recursive: true });
   console.log(`E2E database ${TEST_DB} reset and seeded.`);
 }
 

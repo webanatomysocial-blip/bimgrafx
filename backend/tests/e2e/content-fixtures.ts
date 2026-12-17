@@ -2,6 +2,8 @@
  * Synthetic articles for the public Insights pages, written into the disposable E2E database only.
  * The text is invented for testing and is not BimgrafX content. Drafts and archived rows check that they stay private.
  */
+import fs from "node:fs/promises";
+import path from "node:path";
 import type mysql from "mysql2/promise";
 
 const BLOG_HTML = `<p>Synthetic test article. It exists only in the disposable E2E database.</p><h3>First heading</h3><p>Second paragraph with a <a href="https://example.test/">link</a>.</p>`;
@@ -58,4 +60,22 @@ export async function seedProjectFixtures(conn: mysql.Connection) {
   // Services on the first two published projects, so the Discipline filter has matches.
   await conn.query("INSERT INTO project_services (project_id, service_id) SELECT p.id, s.id FROM projects p JOIN services s ON s.slug = 'cad' WHERE p.slug = 'test-project-one'");
   await conn.query("INSERT INTO project_services (project_id, service_id) SELECT p.id, s.id FROM projects p JOIN services s ON s.slug = 'design-bim' WHERE p.slug = 'test-project-two'");
+}
+
+/**
+ * A synthetic cover image for the featured project and the published articles, so the homepage cards and the reveal
+ * render with real media. The file is the repository's E2E sample, copied into the disposable E2E upload folder.
+ */
+export async function seedImageFixtures(conn: mysql.Connection, uploadDir: string) {
+  const source = path.resolve(__dirname, "..", "..", "..", "e2e", "fixtures", "e2e-sample.png");
+  const relative = "portfolio/test-cover.png";
+  await fs.mkdir(path.join(uploadDir, "portfolio"), { recursive: true });
+  await fs.copyFile(source, path.join(uploadDir, relative));
+  const bytes = (await fs.stat(source)).size;
+  await conn.query(
+    "INSERT INTO media (original_name, file_name, file_path, thumbnail_path, mime_type, file_size, alt_text, width, height) VALUES (?, ?, ?, ?, 'image/png', ?, 'Synthetic test cover', 640, 420)",
+    ["test-cover.png", "test-cover.png", relative, relative, bytes],
+  );
+  await conn.query("UPDATE projects SET cover_image_id = (SELECT id FROM media WHERE file_path = ?) WHERE slug = 'test-project-one'", [relative]);
+  await conn.query("UPDATE blogs SET featured_image_id = (SELECT id FROM media WHERE file_path = ?) WHERE status = 'published'", [relative]);
 }
