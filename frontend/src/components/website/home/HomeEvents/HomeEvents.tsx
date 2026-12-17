@@ -1,4 +1,3 @@
-import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import { Container } from "@/components/website/shared/Container/Container";
 import { Section } from "@/components/website/shared/Section/Section";
 import { SectionLabel } from "@/components/website/shared/SectionLabel/SectionLabel";
@@ -15,6 +14,7 @@ const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "
 function describeEvent(today: string): HomeEventView {
   const [year, month, day] = homeEvent.date.split("-").map(Number);
   return {
+    id: homeEvent.id,
     day: String(day),
     monthYear: `${MONTHS[month - 1]} ${year}`,
     status: homeEvent.date < today ? "past" : "upcoming",
@@ -35,7 +35,6 @@ export async function HomeEvents() {
   const instagram = followListFor(settings?.socialLinks ?? []).find((link) => /instagram/i.test(link.label))?.url ?? null;
   return (
     <Section className={styles.section} label={eventsCopy.eyebrow}>
-      <ArchitecturalGrid variant="light" className={styles.gridLines} />
       <Container variant="wide" className={styles.inner}>
         <div className={styles.copy}>
           <SectionLabel>{eventsCopy.eyebrow}</SectionLabel>

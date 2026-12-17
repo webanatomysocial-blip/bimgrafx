@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { useId, useState } from "react";
+import { Button } from "@/components/website/shared/Button/Button";
 import styles from "./HomeEvents.module.css";
 
 export type HomeEventView = {
   day: string;
   monthYear: string;
+  id: string;
   status: "upcoming" | "past";
   title: string;
   category: string;
@@ -76,8 +78,10 @@ export function HomeEventsTabs({
                 <span aria-hidden="true">{event.flag} </span>
                 {event.location}
               </p>
-              {/* Event detail pages are not approved yet, so the link is plain text, as on the Events page. */}
-              <span className={styles.more}>Event details</span>
+              {/* Event detail pages are not built: the path has no route, so the link renders as plain text (not clickable). */}
+              <Button href={`/events/${event.id}`} variant="link" className={styles.more}>
+                Event details
+              </Button>
             </div>
           </article>
         ) : (

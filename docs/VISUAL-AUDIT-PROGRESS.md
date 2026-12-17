@@ -34,7 +34,7 @@ Statuses: **Pending**, **In progress**, **Corrected**, **Video verified**, **Int
 | Loading animation | Pending re-check | Approved earlier. Intro timing corrected in `d096b51`. |
 | Hero (crop, wordmark, ticker speed, CTA hover, transition) | Partly corrected (Round 5) | The "80+ Clients trust us" figure was missing: `heroStatistic` was defined but not rendered. Built now: 315 x 61 at x 40, bottom 40, translucent grey, label broken after "to", fades in with the clients row. Wordmark, lead, logo row and CTA line up. Photo crop, ticker speed and the intro timing not compared this round. |
 | About and statistics (counters, stagger, grid) | Pending | Grid colour changed by the shared token (now darker). Re-verify. |
-| Events (tabs, photo, rows) | Pending | |
+| Events (tabs, photo, rows) | Corrected (Round 5, milestone 2) | Tab row, date row, title, description, link and grid lines measured against the reference at 1440 (see "Events (milestone 2)"). Photo and Instagram overlay are data differences (CMS flyer; no Instagram link in the test settings). |
 | Services (sticky images, card hover) | Pending | Dark band (`#121212`). Grid lines present in the reference; ours not re-measured. |
 | Process | Corrected (verified at rest) | Band colour (brand blue, was black through a cascade bug). Steps: numerals, titles and icons match the reference at the same offsets (dy 0, measured at 2.5 s settle). Title weight 500. CTA box moved to column 4 start (x 1060, y 208). Section height 1309 vs 1306 (bottom padding 120, reference-measured; 3 px from the reference's still-moving step text). Entrance motion of step text not yet compared (Mode B). |
 | Team | Corrected (grid removed), layout pending | Reference shows no lines on the white Team section. Ours removed. Card alignment, hover and portrait crop pending. |
@@ -63,7 +63,8 @@ Statuses: **Pending**, **In progress**, **Corrected**, **Video verified**, **Int
 | Brand (blue) line colour | Corrected | New `brand` variant and token. |
 | Lines on Team and FAQ (white) | Corrected | Removed on the homepage. |
 | Lines behind the Featured reveal | Corrected | Added. |
-| Grid on other pages (About, Services, Contact, Projects, Insights, Events, Offices) | Pending | The shared light token changed, so these now render darker. Each page needs a measured check against the reference. |
+| Grid on the homepage Events band | Corrected | Reference shows no lines in the band (empty area reads 255 at x 40, 380, 720, 1060, 1399). Removed from the Events section. |
+| Grid on other pages (About, Services, Contact, Projects, Insights, Offices, Events page) | Pending | The shared light token changed, so these now render darker. Each page needs a measured check against the reference. |
 | Continuity across sections (gaps at 3304–5704 reveal, 12418–13015) | Partly addressed | Reveal gap closed. The remaining gap needs a section mapping. |
 | Diagnostic overlay for line coordinates | Pending | |
 
@@ -158,7 +159,7 @@ Viewports 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320�
 |---|---|---|---|
 | Hero | 0 / 0 | 900 / 900 | Pending: crop, wordmark and ticker not re-measured |
 | Stats (About) | 900 / 900 | 847 / 847 | Pending: headline wraps differently (reference breaks after "expertise."; ours after "One"). Stat values are CMS-provisional. |
-| Events | (not a section in reference) / 1747 | — / 684 | Pending: event image is a CMS flyer on ours, a photo on the reference. Tabs and rows not measured. |
+| Events | 1747 / 1747 | 684 / 684 | Tabs, date row, title, description, link: within 1 px. Image is a CMS flyer on ours, a photo on the reference. |
 | Featured Projects | 2431 / 2431 | 954 / 953 | Corrected (reveal verified) |
 | Services | 5785 / 5784 | 4254 / 4253 | Pending: pinned services not re-measured |
 | Process | 10039 / 10037 | 1306 / 1309 | Corrected at rest (see above) |
@@ -194,10 +195,24 @@ Also applied: Services "View all services" is now the plain link in the inverse 
 Open, not changed in this round:
 - Services "View all services": the link is at y 6119 against the reference's 6084 (35px). The heading-to-intro gap is 60px on ours and 24px on the reference, but the service list is spaced around it too. Changing the gap moves the list the wrong way, so this waits for the pinned Services work (milestone 3).
 - A reference "View All Services" filled block at x 720, y 9867 has not been identified on the page.
-- Events "Event details" and "Read More": spans, not buttons (milestone 2).
+- Events "Read More »" on the Events page list: still a span (milestone 7, inner page).
 - Locations "Get directions": styled separately (milestone 5).
 - Footer "Subscribe" (orange, 210 x 56): no backend, so not built.
 - The Featured and Process hover curves were not measured separately; they share the filled rule.
+
+### Events (milestone 2)
+Measured with the same probe on both sites (1440, section top 1747, reveals settled):
+- Tabs: the reference text sits at 305 and the tab row was at 328 (23 px low). The reference tab boxes are 8px padding with a 12px gap, a 2px underline under each tab (blue when selected, #eeeeee otherwise), and a 2px #f6f6f6 rule at 338. Inactive tabs are #4d4d4d. Now matched.
+- Date and event row: the row was 23 px low because the 524px photo stretched the first grid row. The first row now sizes to the copy and the second row takes the rest. Day and category at 357, title at 391, description at 449, link box at 549 (23 px tall, 117 px wide): all within 1 px.
+- Category: the reference shows "EXHIBITION · USA" in capitals. Applied as CSS uppercase; the stored text is unchanged.
+- Title colour #222a35. Description max-width 560px, which reproduces the reference wrap ("…education," then "and AEC automation solutions…").
+- Status line ("Past event") 8px below the month (reference 447, ours 446).
+- "Event details": now the shared plain link (`Button variant="link"`, 117 x 23, arrow 18px), text #222a35. It points to `/events/<id>`, which has no route, so it renders as a non-clickable span. Pointing it at `/events` would link to the unapproved Events page, which is active in the page manifest.
+- Architectural lines: the reference band has none, so the Events section no longer renders them.
+- Data differences, not changed: the photo is the CMS flyer (`/assets/events/aia-florida-2026.webp`) against the reference photo, and the "Follow us on Instagram" box is missing because the test settings have no Instagram link (it is data-driven).
+- Mobile (390): stacks correctly, no overlap. Reference lead type is larger at this width and its photo was still a lazy placeholder in the capture. Not fixed; milestone 6.
+- Not measured: tablet widths (the 1199 and below rules were not changed beyond the grid row reset), hover on the link (shared rule, see Button style), tab keyboard focus ring.
+- Verified: typecheck, lint, homepage E2E (25 passed), fixture reinstalled after the run.
 
 ### Not verified this round
 Header, menu, footer, inner pages, responsive breakpoints, page transitions, the Services pin, Team and FAQ interactions, Blog and Events image effects, backend tests, production build checks.

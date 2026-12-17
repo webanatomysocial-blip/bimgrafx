@@ -7,16 +7,12 @@
   overflow: hidden;
 }
 
-.gridLines {
-  z-index: 0;
-}
-
 .inner {
   position: relative;
   z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 416px;
-  grid-template-rows: auto auto;
+  grid-template-rows: auto minmax(0, 1fr);
 }
 
 .copy {
@@ -53,26 +49,34 @@
   min-width: 0;
 }
 
+/* Reference tab row: 12px between tabs, a 2px underline under each tab (blue when selected) and a faint 2px rule below. */
 .tabs {
   display: flex;
-  border-bottom: 1px solid var(--bgx-color-grey-200);
+  gap: 12px;
+  border-bottom: 2px solid #f6f6f6;
 }
 
 .tab {
-  padding: 0 8px 12px;
+  padding: 0 8px 13px;
   font-family: var(--bgx-font-heading);
   font-size: 14px;
   line-height: 19.6px;
   font-weight: var(--bgx-weight-regular);
-  color: var(--bgx-color-text);
+  color: var(--bgx-color-secondary);
   background: none;
   border: 0;
   cursor: pointer;
   position: relative;
 }
 
-.tab:first-child {
-  padding-left: 8px;
+.tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #eeeeee;
 }
 
 .tab[aria-selected="true"] {
@@ -80,12 +84,6 @@
 }
 
 .tab[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
   background: var(--bgx-color-primary);
 }
 
@@ -95,7 +93,7 @@
 }
 
 .panel {
-  padding-top: 20px;
+  padding-top: 18px;
 }
 
 .event {
@@ -127,6 +125,7 @@
 }
 
 .status {
+  margin-top: 8px;
   font-family: var(--bgx-font-heading);
   font-size: 16px;
   line-height: 24px;
@@ -143,21 +142,24 @@
   font-family: var(--bgx-font-heading);
   font-size: 14px;
   line-height: 19.6px;
+  text-transform: uppercase;
   color: var(--bgx-color-primary);
 }
 
 .eventTitle {
-  margin-top: 12px;
+  margin-top: 14px;
   font-family: var(--bgx-font-heading);
   font-size: 32px;
   line-height: 40px;
   font-weight: var(--bgx-weight-semibold);
   letter-spacing: -0.64px;
-  color: var(--bgx-color-text);
+  color: var(--bgx-color-secondary-brand);
 }
 
+/* The reference wraps the description at about 560px, before "and AEC". */
 .eventDescription {
-  margin-top: 8px;
+  max-width: 560px;
+  margin-top: 18px;
   font-family: var(--bgx-font-heading);
   font-size: 16px;
   line-height: 24px;
@@ -173,15 +175,10 @@
   color: var(--bgx-color-secondary);
 }
 
-.more {
-  display: inline-block;
+/* The plain link is Button variant "link". Its text is the reference event-link ink (#222a35), not the CTA ink. */
+.details .more:is(a, button, span) {
   margin-top: 16px;
-  font-family: var(--bgx-font-ui);
-  font-size: 16px;
-  line-height: 19.2px;
-  font-weight: var(--bgx-weight-semibold);
-  letter-spacing: -0.48px;
-  color: var(--bgx-color-text);
+  color: var(--bgx-color-secondary-brand);
 }
 
 .empty {
@@ -234,6 +231,7 @@
 
   .inner {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
   }
 
   .copy,
