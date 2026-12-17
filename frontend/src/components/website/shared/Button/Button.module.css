@@ -42,7 +42,7 @@
   box-sizing: border-box;
 }
 
-/* Hover enters only, as on the reference: the label starts 52px below its cell and settles (fitted to reference frames, see tokens).
+/* Hover enters only, as on the reference: the label starts 56px below its cell and settles (fitted to reference frames, see tokens).
    Leaving does nothing. Filled CTA only: the .link rules below replace this for plain links. */
 .button:is(a, button):hover .face,
 .button:is(a, button):focus-visible .face {
@@ -51,7 +51,7 @@
 
 @keyframes cta-enter {
   from {
-    transform: translateY(52px);
+    transform: translateY(56px);
   }
   to {
     transform: translateY(0);

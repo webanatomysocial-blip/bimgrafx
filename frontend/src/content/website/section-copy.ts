@@ -47,6 +47,9 @@ export const servicesCopy: SectionCopy = {
   ctaHref: "/services",
 };
 
+// The filled button under the last service on the homepage (reference "View All Services", one line below the photos).
+export const servicesEndCtaLabel = "View All Services";
+
 export const processCopy: SectionCopy = {
   eyebrow: "Process",
   title: "How We Work",

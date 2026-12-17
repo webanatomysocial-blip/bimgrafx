@@ -119,9 +119,10 @@
   /* Plain text link with arrow: enters on hover only. Fitted to reference frame data (about 625ms, decays from the start offset). */
   --bgx-duration-link-enter: 625ms;
   --bgx-ease-link-enter: cubic-bezier(0.3, 0.9, 0.3, 1);
-  /* Filled CTA label: enters on hover only, from 52px below. Fitted to reference frame data (about 525ms). */
-  --bgx-duration-cta-enter: 525ms;
-  --bgx-ease-cta-enter: cubic-bezier(0.25, 0.8, 0.25, 1);
+  /* Filled CTA roll: the label copy starts 56px below its cell (reference copies 56px apart, all filled buttons). Fit to the
+     reference per-frame samples at 440ms (RMS 0.5px); the previous 525ms, 52px curve was about 6px off at 100ms. */
+  --bgx-duration-cta-enter: 440ms;
+  --bgx-ease-cta-enter: cubic-bezier(0.25, 0.1, 0.2, 1);
   --bgx-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --bgx-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 

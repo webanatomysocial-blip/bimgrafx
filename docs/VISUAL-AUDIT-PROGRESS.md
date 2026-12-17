@@ -35,7 +35,7 @@ Statuses: **Pending**, **In progress**, **Corrected**, **Video verified**, **Int
 | Hero (crop, wordmark, ticker speed, CTA hover, transition) | Partly corrected (Round 5) | The "80+ Clients trust us" figure was missing: `heroStatistic` was defined but not rendered. Built now: 315 x 61 at x 40, bottom 40, translucent grey, label broken after "to", fades in with the clients row. Wordmark, lead, logo row and CTA line up. Photo crop and position match visually at 1440 (same framing, CTA box 1 px off horizontally). Mean pixel difference 4 to 10 levels over the photo, not chased. Ticker speed and intro timing not measured this round (the ticker moves, so a single frame is not comparable). |
 | About and statistics (counters, stagger, grid) | Corrected (Round 6, milestone 2) | Tile imagery and gradients match the reference (mean difference 1 to 2.5 levels per channel on the three tiles checked). Counters: the reference shows static figures (300 at all times, no animation on the element, checked per frame), so the count-up was removed. The clients figure is withheld by decision (`homeStatistics`, value null) while 80+ and 25+ are provisional. The reference label "Skilled Professionalsds" is a typo and is not copied. |
 | Events (tabs, photo, rows) | Corrected (Round 5, milestone 2) | Tab row, date row, title, description, link and grid lines measured against the reference at 1440 (see "Events (milestone 2)"). Photo and Instagram overlay are data differences (CMS flyer; no Instagram link in the test settings). |
-| Services (sticky images, card hover) | Pending | Dark band (`#121212`). Grid lines present in the reference; ours not re-measured. |
+| Services (sticky images, card hover) | Corrected at 1440 (milestone 3, see "Services (milestone 3)") | Copy elements within 1 px of the reference, photos pin and slide over each other on the reference timing, section height 4254 (reference 4254). Mobile and tablet not yet checked. |
 | Process | Corrected (verified at rest) | Band colour (brand blue, was black through a cascade bug). Steps: numerals, titles and icons match the reference at the same offsets (dy 0, measured at 2.5 s settle). Title weight 500. CTA box moved to column 4 start (x 1060, y 208). Section height 1309 vs 1306 (bottom padding 120, reference-measured; 3 px from the reference's still-moving step text). Entrance motion of step text not yet compared (Mode B). |
 | Team | Corrected (grid removed), layout pending | Reference shows no lines on the white Team section. Ours removed. Card alignment, hover and portrait crop pending. |
 | FAQ | Corrected (grid removed), accordion pending | Reference shows no lines. Accordion duration, easing and icon movement pending. |
@@ -161,7 +161,7 @@ Viewports 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320�
 | Stats (About) | 900 / 900 | 847 / 847 | Pending: headline wraps differently (reference breaks after "expertise."; ours after "One"). Stat values are CMS-provisional. |
 | Events | 1747 / 1747 | 684 / 684 | Tabs, date row, title, description, link: within 1 px. Image is a CMS flyer on ours, a photo on the reference. |
 | Featured Projects | 2431 / 2431 | 954 / 953 | Corrected (reveal verified) |
-| Services | 5785 / 5784 | 4254 / 4253 | Pending: pinned services not re-measured |
+| Services | 5785 / 5784 | 4254 / 4254 | Copy, photo pin and "View All Services" within 1 px at 1440. Mobile (≤1199) not checked. |
 | Process | 10039 / 10037 | 1306 / 1309 | Corrected at rest (see above) |
 | Team | 11345 / 11342 | 1012 / 1012 | Section top and height measured. Grid absent (matches reference). Card alignment and portrait crop: screenshot-only, not measured. "View the team" now the plain link (Round 5). |
 | FAQ | 12357 / 12354 | 919 / 920 | Grid absent (matches). Accordion not measured. "Ask a question" now the plain link (Round 5). |
@@ -172,7 +172,7 @@ Viewports 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320�
 
 ### Button style (corrected in Round 5)
 Reference variants, measured on the reference DOM and on video frames or pixels:
-- Filled CTA: label cell, 4px gap, 52px arrow cell. The label cell is a fixed width per instance: hero 242.7px (box 299px), Featured "View More Projects" 224px (box 280px), Process "Get in Touch" 284px (box 340px, white), footer 224px (box 280px, white). Arrow is the cta-arrow vector at 20px. Ink #222a35 (Process and footer: #0a0a0a). Hover: enter only, the label rises from 52px below and settles (fitted to reference frames, about 525ms, cubic-bezier(0.25, 0.8, 0.25, 1)). Leave does nothing.
+- Filled CTA: label cell, 4px gap, 52px arrow cell. The label cell is a fixed width per instance: hero 242.7px (box 299px), Featured "View More Projects" 224px (box 280px), Process "Get in Touch" 284px (box 340px, white), footer 224px (box 280px, white). Arrow is the cta-arrow vector at 20px. Ink #222a35 (Process and footer: #0a0a0a). Hover: enter only, the label rises from 56px below and settles (fitted to reference frames, 440ms, cubic-bezier(0.25, 0.1, 0.2, 1); RMS 0.5px against the reference samples, the previous 525ms / 52px curve was about 6px off). Leave does nothing.
 - Plain link with arrow: 23px box (2px padding), label 16px/600 in #0a0a0a, 6px gap, 18px arrow in #0a0a0a (cta-arrow-text.svg). Hover: enter only, the label starts 21px below and the arrow 20px above, about 625ms, cubic-bezier(0.3, 0.9, 0.3, 1). Leave does nothing.
 - Icon carousel buttons: 40 x 40, radius 40px on the reference. Local 40 x 40, radius 50%, colours not yet compared.
 - Footer "Subscribe" (orange, 210 x 56): no local equivalent. Memory says no newsletter backend, so not built.
@@ -193,12 +193,23 @@ Pixel check (2x element screenshots at rest): "More about us" mean difference 0.
 Also applied: Services "View all services" is now the plain link in the inverse tone (white text, white arrow): 146 x 23 with the arrow at 128px, matching the reference. The Featured carousel buttons were a separate component: the disabled state is now #eeeeee with the arrow at half strength, and the enabled Next is pure black (measured on the reference). The local test data has one featured project, so Next is disabled locally and the enabled state cannot be compared here.
 
 Open, not changed in this round:
-- Services "View all services": the link is at y 6119 against the reference's 6084 (35px). The heading-to-intro gap is 60px on ours and 24px on the reference, but the service list is spaced around it too. Changing the gap moves the list the wrong way, so this waits for the pinned Services work (milestone 3).
-- A reference "View All Services" filled block at x 720, y 9867 has not been identified on the page.
+- Services "View all services" (header link): resolved in milestone 3 (heading gap and list spacing now match the reference).
+- The reference "View All Services" filled block at x 720, y 9867 is now built: 340 x 52, label 284, at (720, 9866) locally.
 - Events "Read More »" on the Events page list: still a span (milestone 7, inner page).
 - Locations "Get directions": styled separately (milestone 5).
 - Footer "Subscribe" (orange, 210 x 56): no backend, so not built.
 - The Featured and Process hover curves were not measured separately; they share the filled rule.
+
+### Services (milestone 3)
+Measured at 1440 against the reference DOM (section top 5785 reference, 5784 local; height 4254 both):
+- Heading: label, title and intro use Poppins (reference). Title tracking -1.2px, intro and label as the reference. Copy positions: heading 5948 (ref 5949), intro 6036 (6037), list 6187, numbers and titles 6460/6497 (6459/6496), summaries 6561 (6560), capabilities 6655 (6654), "View all services" 6085 (6086). All within 1 px.
+- Summary widths differ per block on the reference (580, 495, 539, 530 px). Each reproduces the reference line breaks (3, 4, 3 and 3 lines). The inner Services page keeps its default width.
+- Photos: the reference uses a sticky stack. Each photo slides up over the previous one at 1:1 scroll and pins at the top; the last one leaves at about 9787 on both sites. Local frames match the reference per block (diagonal pixel differences 24 to 34, including the reference's "Made in Framer" badge and the header overlay). Implemented with `position: sticky` frames in a 4500px stage; the sticky frame wraps a relative container for `next/image fill`.
+- Filled "View All Services" under the list: 340 x 52, label 284 (#f6f6f6 button, #222a35 text), at (720, 9866) against the reference's (720, 9867). Hover follows the shared filled rule.
+- Hover on the reference: photo, title and "Read More" show no change on hover or leave. Local has no hover rule on these elements (code check only; not re-measured by Mode B).
+- Font check: Poppins for label, heading, intro and aside; Inter for numbers, titles, summaries, capabilities, "Read More", and the filled CTA label.
+- Not checked: mobile and tablet layouts (below 1200 the stage is hidden and the photos sit inline in the list), the 1199/1200 transition, Services at 1920, 1280, 1024, 768, 390 and 320, the Process section's entrance motion, and sticky behaviour under reverse scrolling.
+- Verified: typecheck, lint, homepage E2E (25 passed, all three projects), next/image warning on the sticky frames fixed (wrapper), fixture reinstalled.
 
 ### Events (milestone 2)
 Measured with the same probe on both sites (1440, section top 1747, reveals settled):

@@ -1,8 +1,27 @@
-/* Homepage placement of the shared ServiceShowcase. The reference starts the first block 10px nearer the heading and
-   keeps about 140px of scroll space after the last block before Process. The inner Services page keeps the shared values. */
+/* Homepage placement of the shared ServiceShowcase, measured on the reference at 1440: "What We Do" at y 5949, the intro
+   24px below it, the first block at y 6187 (the photo of block 1 starts one block higher), and the section ends 252px after
+   the last block. The inner Services page keeps the shared values. */
+/* Summary measure per block, from the reference line breaks (1: 580px, 2: 495px, 3: 539px, 4: 530px). */
+.services li:nth-child(1) {
+  --service-summary-width: 580px;
+}
+
+.services li:nth-child(2) {
+  --service-summary-width: 495px;
+}
+
+.services li:nth-child(3) {
+  --service-summary-width: 539px;
+}
+
+.services li:nth-child(4) {
+  --service-summary-width: 530px;
+}
+
 .services {
-  --service-showcase-top: 35px;
-  --service-showcase-bottom: 140px;
+  --service-heading-gap: 24px;
+  --service-showcase-top: 80px;
+  --service-showcase-bottom: 132px;
   /* The reference heading is 40px at 390, 768 and 1024 (the inner Services page keeps 54px and 34px). */
   --service-title-size: 40px;
   --service-title-size-narrow: 40px;

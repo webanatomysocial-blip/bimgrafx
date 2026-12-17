@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { homeServiceNumbers, serviceOverviewItems, servicesCopy } from "@/content/website";
+import { homeServiceNumbers, serviceOverviewItems, servicesCopy, servicesEndCtaLabel } from "@/content/website";
 import { Hero } from "@/components/website/home/Hero/Hero";
 import { HomeAbout } from "@/components/website/home/HomeAbout/HomeAbout";
 import { HomeBlog } from "@/components/website/home/HomeBlog/HomeBlog";
@@ -39,7 +39,11 @@ export default function HomePage() {
         <HomeFeaturedProjects />
       </Suspense>
       <div className={styles.services}>
-        <ServiceShowcase items={homeServices} cta={servicesCopy.ctaLabel ? { label: servicesCopy.ctaLabel, href: servicesCopy.ctaHref ?? null } : undefined} />
+        <ServiceShowcase
+          items={homeServices}
+          cta={servicesCopy.ctaLabel ? { label: servicesCopy.ctaLabel, href: servicesCopy.ctaHref ?? null } : undefined}
+          endCta={{ label: servicesEndCtaLabel, href: servicesCopy.ctaHref ?? null }}
+        />
       </div>
       <HomeProcess />
       <HomeTeam />

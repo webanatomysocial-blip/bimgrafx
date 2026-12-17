@@ -40,7 +40,7 @@ One GSAP timeline, one set of values, in `introTiming`. The source is the file i
 
 - Photo fills the hero (`object-fit: cover`), with no motion.
 - The hero client ticker moves. Verified on the reference: 20px/s to the left, linear, no pause on hover, seamless loop. Here: two identical sets, 786px loop, 39.3s, `translate3d`. Reduced motion stops it and shows a static row that can be scrolled.
-- The CTA uses the existing `Button`. Hover rolls the label up by 56px (a 52px box plus a 4px gap) over `--bgx-duration-roll` (450ms). The copy is identical, so the resting look is unchanged. The arrow and background stay static. See §8.
+- The CTA uses the existing `Button`. Hover rolls the label up by 56px (a 52px box plus a 4px gap) over about 440ms with cubic-bezier(0.25, 0.1, 0.2, 1), fitted to the reference frames. The copy is identical, so the resting look is unchanged. The arrow and background stay static. See §8.
 
 ## 3. Menu panel (`SiteMenu`)
 
@@ -105,7 +105,7 @@ Method: a per-frame probe of computed style and box geometry for each element, r
 
 | Element | Reference | Localhost | Status |
 | --- | --- | --- | --- |
-| "Start a Project" and footer "Get in Touch" | Label rolls up 56px, about 450ms, ease-out. Copy identical. | 808 to 752px and 423.8 to 367.8px, about 450ms | Matches |
+| "Start a Project" and footer "Get in Touch" | Label rolls up 56px, about 440ms, cubic-bezier(0.25, 0.1, 0.2, 1). Copy identical. | 808 to 752px and 423.8 to 367.8px, about 450ms | Matches |
 | "Get directions" | Text and arrow roll up 21px, about 450ms | 90.2 to 69.2px | Matches |
 | Menu link (header and mobile list) | Label rolls up about 20px, about 300ms | 18px, 300ms (the box is 18px here and 22px in the reference) | Approximation: 2px less travel |
 | Boxed plus (menu toggle) | Turns 90 degrees in about 300ms on hover, back on leave | Turns 90 degrees in about 317ms, back on leave | Matches. Open state keeps the cross (-45 degrees) |

@@ -2,9 +2,11 @@
    (600px wide), aside 14px at x 1060. Each service block is 900px: number 24px grey, title 40px 500 white, summary 18px
    #8a8a8a, five capabilities 14px #bfbfbf at x 91 with 24px pitch, then "Read More" 16px 600. Text column 640px at x 40,
    photo column 679px at x 720, 40px apart. The photo is sticky while the blocks scroll. */
+/* clip (not hidden) keeps the sticky photos working while the last photo is cut at the section edge, as on the reference. */
 .section {
   padding-top: 120px;
   padding-bottom: 120px;
+  overflow: clip;
 }
 
 .gridLines {
@@ -18,7 +20,7 @@
 
 .label {
   margin: 0 0 24px 12px;
-  font-family: var(--bgx-font-ui);
+  font-family: var(--bgx-font-heading);
   font-size: 14px;
   font-weight: var(--bgx-weight-medium);
   line-height: 19.6px;
@@ -27,11 +29,11 @@
 
 .title {
   margin: 0;
-  font-family: var(--bgx-font-ui);
+  font-family: var(--bgx-font-heading);
   font-size: 64px;
   font-weight: var(--bgx-weight-semibold);
   line-height: 64px;
-  letter-spacing: -3.2px;
+  letter-spacing: -1.92px;
 }
 
 .headingRow {
@@ -39,13 +41,13 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 40px;
-  margin-top: 60px;
+  margin-top: var(--service-heading-gap, 60px);
 }
 
 .intro {
   max-width: 600px;
   margin: 0;
-  font-family: var(--bgx-font-ui);
+  font-family: var(--bgx-font-heading);
   font-size: 18px;
   font-weight: var(--bgx-weight-medium);
   line-height: 23.4px;
@@ -66,7 +68,7 @@
   width: 340px;
   flex: none;
   margin: 0 0 0 auto;
-  font-family: var(--bgx-font-ui);
+  font-family: var(--bgx-font-heading);
   font-size: 14px;
   font-weight: var(--bgx-weight-medium);
   line-height: 19.6px;
@@ -75,11 +77,20 @@
 }
 
 .showcase {
+  position: relative;
   display: grid;
   grid-template-columns: 640px 679px;
   column-gap: 40px;
   align-items: start;
   margin-top: var(--service-showcase-top, 45px);
+}
+
+/* Filled button in the photo column, 80px below the last block (reference: 9867 after the last block at 9787). */
+.endAction {
+  --cta-label-width: 284px;
+  position: absolute;
+  top: 3680px;
+  left: 680px;
 }
 
 .list {
@@ -109,6 +120,7 @@
   font-size: 24px;
   font-weight: var(--bgx-weight-medium);
   line-height: 28.8px;
+  letter-spacing: -0.72px;
   color: #757575;
 }
 
@@ -118,11 +130,12 @@
   font-size: 40px;
   font-weight: var(--bgx-weight-medium);
   line-height: 48px;
-  letter-spacing: -1.2px;
+  letter-spacing: -1.6px;
 }
 
+/* The reference wraps each summary at its own measure; the homepage sets --service-summary-width per block. */
 .summary {
-  max-width: 599px;
+  max-width: var(--service-summary-width, 599px);
   margin: 16px 0 0;
   font-family: var(--bgx-font-ui);
   font-size: 18px;
@@ -133,7 +146,7 @@
 }
 
 .capabilities {
-  margin: 40px 0 0;
+  margin: 24px 0 0;
   padding-left: 10px;
   list-style: none;
   font-family: var(--bgx-font-ui);
@@ -145,7 +158,7 @@
 }
 
 .capabilities li + li {
-  margin-top: 4.4px;
+  margin-top: 3.9px;
 }
 
 .readMore {
@@ -158,29 +171,31 @@
   color: #ffffff;
 }
 
+/* Five 900px slots: four photos, and the last photo stays pinned for one more block before the section clips it.
+   The negative bottom margin keeps the grid row the height of the list. No overflow here, or the frames stop sticking. */
 .stage {
-  position: sticky;
-  top: 0;
   grid-column: 2;
   grid-row: 1;
-  height: min(900px, 100svh);
-  overflow: hidden;
-  background: var(--bgx-color-placeholder);
+  align-self: start;
+  position: relative;
+  height: 4500px;
+  margin-bottom: -900px;
 }
 
 .stageFrame {
-  position: absolute;
-  inset: 0;
+  position: sticky;
+  top: 0;
+  height: 900px;
+}
+
+.stageMedia {
+  position: relative;
+  height: 100%;
 }
 
 .stageImage {
   object-fit: cover;
   object-position: 50% 50%;
-  opacity: 0;
-}
-
-.stageImageActive {
-  opacity: 1;
 }
 
 @media (max-width: 1199px) {
@@ -224,6 +239,11 @@
   .showcase {
     grid-template-columns: minmax(0, 1fr);
     margin-top: 40px;
+  }
+
+  .endAction {
+    position: static;
+    margin-top: 60px;
   }
 
   .stage {
