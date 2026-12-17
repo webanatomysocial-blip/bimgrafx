@@ -4,7 +4,7 @@
  * Element defaults below only set the family and weight, so role classes always win.
  */
 
-.website-root :where(h1, h2, h3, h4) {
+:where(.website-root) :where(h1, h2, h3, h4) {
   font-family: var(--bgx-font-heading);
   font-weight: var(--bgx-weight-semibold);
 }

@@ -3,7 +3,7 @@
 
 .section {
   position: relative;
-  padding-block: 120px 108px;
+  padding-block: 120px 120px;
   overflow: hidden;
   background: var(--bgx-color-primary);
   color: var(--bgx-color-white);
@@ -53,17 +53,18 @@
   color: var(--bgx-color-white);
 }
 
+/* Reference (1440): the white CTA box starts at column 4 (x 1060), top at y 208, 284 x 52. */
 .cta {
   grid-column: 4;
   grid-row: 2;
-  justify-self: end;
-  margin-top: 40px;
+  justify-self: start;
+  margin-top: 24px;
 }
 
 .steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 68px;
+  margin-top: 79px;
   list-style: none;
 }
 
@@ -78,11 +79,11 @@
 }
 
 .step:nth-child(3) {
-  margin-top: 243px;
+  margin-top: 241px;
 }
 
 .step:nth-child(4) {
-  margin-top: 367px;
+  margin-top: 363px;
 }
 
 /* The column's top rule with a small orange marker, and the vertical rule down the step. */
