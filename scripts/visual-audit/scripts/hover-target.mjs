@@ -7,6 +7,9 @@ export default async function run(page, { log, width, height, targetSelector }) 
   await page.waitForTimeout(8000);
   const target = page.locator(targetSelector).first();
   await target.waitFor({ state: "visible", timeout: 20000 });
+  // Bring the target into view first: boundingBox is viewport-relative, so an off-screen target would never be hovered.
+  await target.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
   const box = await target.boundingBox();
   if (!box) throw new Error("Target has no box.");
   const x = box.x + box.width / 2;

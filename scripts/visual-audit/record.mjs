@@ -35,7 +35,8 @@ const page = await context.newPage();
 const videoStart = Date.now();
 
 // Samples the probe elements on every animation frame. Rows are wall-clock ms, so two recordings can be aligned.
-const probeSelectors = targetSelector ? { ...PROBES[site], target: targetSelector } : PROBES[site];
+// The sampler runs document.querySelector, which cannot take Playwright selectors such as :has-text, so the target is tagged after load.
+const probeSelectors = targetSelector ? { ...PROBES[site], target: "[data-bgx-target]" } : PROBES[site];
 await page.addInitScript((selectors) => {
   window.__probe = [];
   const sample = () => {
@@ -54,6 +55,11 @@ await page.addInitScript((selectors) => {
 }, probeSelectors);
 
 await page.goto(url, { waitUntil: "commit", timeout: 120000 });
+if (targetSelector) {
+  const t = page.locator(targetSelector).first();
+  await t.waitFor({ state: "attached", timeout: 60000 });
+  await t.evaluate((el) => el.setAttribute("data-bgx-target", ""));
+}
 const log = (msg) => console.log(`[${site}/${route}/${args.viewport ?? "1440x900"}/${scriptName}] ${msg}`);
 await runScript(page, { log, width, height, targetSelector });
 const probe = await page.evaluate(() => window.__probe);
