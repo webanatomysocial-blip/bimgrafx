@@ -128,7 +128,7 @@ Implemented in `frontend/src/components/website/home/` and `services/ServiceShow
 
 | Element | Behaviour | Where | Check |
 | --- | --- | --- | --- |
-| About statistics | Each figure counts up from 0 once it scrolls into view. Reduced motion shows the final figure at once, with no count. | `HomeAbout/HomeStatistics.tsx` | `homepage.spec.ts`: count-up on scroll, and final values with reduced motion |
+| About statistics | Static. Each figure shows its final value from the first paint; nothing counts up. The reference does the same: its figure text stays at the final value while the tile scrolls in (checked per frame). | `HomeAbout/HomeStatistics.tsx` | `homepage.spec.ts`: final figures on scroll, and final values with reduced motion |
 | Featured Mosque reveal | The lead project's cover opens from a centred window (`inset(25.58% 26.73%)`) to full bleed, scrubbed across the scroll. Eased with `power3.inOut`. | `HomeFeaturedProjects/ProjectReveal.tsx` | Pin height measured against the reference: 2400 px at 1440 (900 px stage, 1500 px scroll), 1800 px at 1024 and about 1860 px at 768 and 390 (900 px scroll). Reduced motion shows the full photo. |
 | Services photo | Desktop: the photo stays pinned and changes to the service whose block crosses the middle of the viewport. There is no animation between photos. Below 1200px each service is a full-width 900 px block with the photo behind the copy. | `services/ServiceShowcase/ServiceShowcase.tsx` (shared with the Services page) | IntersectionObserver with a 45% top and bottom margin |
 | Events tabs | Switching a tab changes the event shown for that status. | `HomeEvents/HomeEventsTabs.tsx` | `homepage.spec.ts`: the tabs filter by status |

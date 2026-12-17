@@ -15,11 +15,11 @@ test.describe("homepage", () => {
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
   });
 
-  test("the statistics count up to their figures when they scroll into view", async ({ page, watch }) => {
+  test("the statistics show their final figures when they scroll into view (no count-up, as on the reference)", async ({ page, watch }) => {
     await page.goto("/");
     const projects = page.locator("li", { hasText: "Projects Completed" }).locator("span").filter({ hasText: /^\d+$/ });
     await projects.scrollIntoViewIfNeeded();
-    await expect(projects).toHaveText("300", { timeout: 5_000 });
+    await expect(projects).toHaveText("300");
   });
 
   test("featured projects show only the featured, published project", async ({ page, watch }) => {
