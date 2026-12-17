@@ -3,7 +3,7 @@
 
 .section {
   position: relative;
-  padding-block: 120px 112px;
+  padding-block: 120px 118px;
   overflow: hidden;
 }
 
@@ -117,10 +117,10 @@
   transform: rotate(45deg);
 }
 
-/* The reference answer starts 2px inside the question row's bottom padding and ends 65px above the next row's top padding. */
+/* The reference answer starts 2px inside the question row's bottom padding and ends 67px above the next row's top padding. */
 .answer {
   margin-top: -2px;
-  padding: 0 24px 65px 39px;
+  padding: 0 24px 67px 39px;
 }
 
 .answer[hidden] {

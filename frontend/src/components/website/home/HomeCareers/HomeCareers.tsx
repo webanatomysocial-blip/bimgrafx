@@ -12,7 +12,7 @@ export function HomeCareers() {
     <Section className={styles.section} label={careersCopy.eyebrow}>
       <Image src="/assets/home/careers/careers.webp" alt="" fill sizes="(max-width: 1199px) 428px, 100vw" className={styles.photo} />
       <div className={styles.panel}>
-        <SectionLabel>{careersCopy.eyebrow}</SectionLabel>
+        <SectionLabel className={styles.eyebrow}>{careersCopy.eyebrow}</SectionLabel>
         <h2 className={styles.title}>{careersCopy.title}</h2>
         <p className={styles.body}>{careersCopy.body}</p>
         <Button href="/careers" className={styles.cta}>

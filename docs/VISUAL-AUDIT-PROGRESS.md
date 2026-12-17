@@ -39,7 +39,7 @@ Statuses: **Pending**, **In progress**, **Corrected**, **Video verified**, **Int
 | Process | Corrected (milestone 3, see "Process (milestone 3)") | Band colour (brand blue). Column layout, numerals, rules and edges match the reference within 2px at 1440. Entrance added: the four columns rise 40px and fade in, starting about 125ms apart (settle times within 15ms of the reference). Full-height grid lines removed (the reference has none here). Section height 1304.6 vs 1305.6. Hover: none on either site. |
 | Team | Corrected (milestone 4, see "Team and Blog (milestone 4)") | Title and grid spacing match the reference at 1440: image 410, name 815, role 842, location 865 from section top; section 1010.8 (reference 1012). Title fades in (opacity only). Photo hover: none on either site. Mobile not yet checked. |
 | FAQ | Corrected (milestone 4, see "FAQ (milestone 4)") | Accordion geometry at 1440 within 1 to 2 px: question column at x 759, icon at 1349 (reference 1349), answer 188, separators 369, 441, 512, 584 (reference the same). Mobile at 390: question 17px, answer and numbers 15px, label width 246, list 14px lower. Duration, easing and hover not yet measured. |
-| Careers | Pending | |
+| Careers | Corrected at 1440 and 1024 and 390 for layout (milestone 4, see "Careers (milestone 4)") | Panel, label, title, body, CTA box and photo box match the reference at 1440, 1024 and 390. Mobile photo zoom still differs (edge strips about 50 levels). Entrance and CTA hover not measured. |
 | Latest blogs | Corrected (milestone 4, see "Team and Blog (milestone 4)") | Card row offset (29px) fixed. Title, dates and images at the reference positions at 1440 (images 335, dates 347, titles 671, section 855). Image hover scales to 1.1 over 0.96s; date and title do not change. Mobile not yet checked. |
 | Offices | Pending | |
 | Footer | Pending | See Priority 4. |
@@ -64,6 +64,13 @@ Statuses: **Pending**, **In progress**, **Corrected**, **Video verified**, **Int
 - Open answer: starts 2px inside the question row (`margin-top: -2px`), text at 188 (reference 188), bottom padding 65px. The open row has no bottom separator, as on the reference.
 - Mobile (390): lead 318px wide, CTA 24px below the lead, list 14px lower, question 17px in a 246px column (two lines for the first question), answer and numbers 15px. Answer at 455 (reference 454).
 - Not measured: accordion height animation (duration and easing), plus icon rotation timing, hover, tablet (768 and 1024).
+
+### Careers (milestone 4)
+- Shared `SectionLabel` is now Poppins 500 14px (reference labels are Poppins on every homepage section; Services and Offices already matched). Inner pages that use the label will change: check them in the inner-page pass.
+- Careers: the label is uppercase on the reference ("CAREERS"), the bullet on the green panel is solid (not 45%). Title is 28px at 768 and 390, 36px at 1024, weight 500 below 1200. Body 31px below the title at 768 and below, body colour #121212 (reference). CTA: 280px box (224px label cell) and 32px below the body, black block, white label.
+- Photo: the reference box is 1587px wide at 1440 (110%, from x 0) and 543px wide below 1200, starting 214px left of centre. At 1440 the crop now matches (mean difference 7 levels on the right side). At 390 the crop still differs (edge strips about 50 levels, shift search found no offset), so the photo zoom is open.
+- Section height 572 at 768 and below, 582 from 769 to 1199.
+- Not measured: Careers entrance, CTA hover roll, mobile photo zoom, 1199 and 1200 boundary. The copy keeps the filled-in wording ("At Bimgrafx," where the reference reads "At ,").
 
 ## Architectural grid (design fidelity)
 
@@ -199,7 +206,7 @@ Not checked: tablet 768 and 1024 entrance timing; reduced-motion rendering was t
 | Process | 10039 / 10038 | 1306 / 1305 | Corrected (milestone 3) |
 | Team | 11345 / 11342 | 1012 / 1010.8 | Spacing corrected (milestone 4). Grid absent (matches reference). Portrait crop and hover: no change on either site. "View the team" now the plain link (Round 5). |
 | FAQ | 12357 / 12353 | 919 / 920 | Grid absent (matches). Accordion geometry corrected (milestone 4). "Ask a question" now the plain link (Round 5). |
-| Careers | 13276 / 13274 | 597 / 597 | Pending |
+| Careers | 13276 / 13272 | 597 / 597 | Layout corrected (milestone 4). Mobile photo zoom open. |
 | Blog | 13873 / 13870 | 855 / 855.2 | Card row corrected (milestone 4). "All articles" now the plain link (Round 5). |
 | Locations | 14728 / 14726 | 460 / 460 | Section top and height measured. Lines and columns: screenshot-only, not measured. "Get directions" links not yet measured. |
 | Footer | 15188 / 15186 | — | Pending |

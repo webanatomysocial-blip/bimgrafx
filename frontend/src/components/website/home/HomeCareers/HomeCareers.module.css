@@ -8,9 +8,25 @@
   background: var(--bgx-color-secondary-brand);
 }
 
+/* The reference photograph box is 1587 px wide at 1440 (110% of the section), from x 0, cover-fitted and centred. */
 .photo {
   object-fit: cover;
   object-position: center;
+}
+
+.photo {
+  right: auto !important;
+  width: 110% !important;
+  max-width: none !important;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+}
+
+/* On the green panel the reference bullet is solid black; the shared label uses 45% opacity. */
+.eyebrow::before {
+  opacity: 1;
 }
 
 .panel {
@@ -42,13 +58,15 @@
   line-height: 23.4px;
   font-weight: var(--bgx-weight-regular);
   letter-spacing: 0.3px;
-  color: var(--bgx-color-surface-ink);
+  color: #121212;
 }
 
 /* The reference CTA is a black block with a white label; the shared button is grey. Styled here, not in the shared file. */
+/* Reference CTA: 280 px box (224 px label cell, 4 px gap, 52 px arrow), 32 px below the body. The label and arrow cells take their fill from --cta-bg. */
 .panel .cta {
-  margin-top: 48px;
-  background: var(--bgx-color-ink);
+  --cta-label-width: 224px;
+  --cta-bg: var(--bgx-color-ink);
+  margin-top: 32px;
   color: var(--bgx-color-white);
 }
 
@@ -60,7 +78,8 @@
   filter: invert(1);
 }
 
-/* Below 1200px the reference shows a centred 428 px photograph on white, with a 348 px green panel 60 px from the top. */
+/* Below 1200px the reference shows a 543 px photograph on white, starting 214 px left of the centre (measured at 1024, 768 and 390),
+   with a 348 px green panel 60 px from the top. */
 @media (max-width: 1199px) {
   .section {
     height: 582px;
@@ -69,10 +88,10 @@
 
   /* next/image writes its fill position inline, so these need !important to override it. */
   .photo {
-    left: 50% !important;
+    left: calc(50% - 214px) !important;
     right: auto !important;
-    width: min(428px, calc(100% - 2 * var(--bgx-page-padding))) !important;
-    transform: translateX(-50%);
+    width: 543px !important;
+    max-width: none !important;
   }
 
   .panel {
@@ -85,6 +104,7 @@
   .title {
     font-size: 36px;
     line-height: 43.2px;
+    font-weight: var(--bgx-weight-medium);
   }
 
   .body {
@@ -97,9 +117,18 @@
   }
 }
 
-@media (max-width: 767px) {
+/* At 768 and 390 the reference title is 28 px, the section 572 px high and the body 31 px below the title. */
+@media (max-width: 768px) {
+  .section {
+    height: 572px;
+  }
+
   .title {
-    font-size: 40px;
-    line-height: 40px;
+    font-size: 28px;
+    line-height: 33.6px;
+  }
+
+  .body {
+    margin-top: 31px;
   }
 }
