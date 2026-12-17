@@ -22,7 +22,7 @@ export async function HomeAbout() {
         </div>
         <HomeStatistics items={homeStatistics} />
         <div className={styles.footer}>
-          <Button href={aboutCopy.ctaHref} className={styles.cta}>
+          <Button href={aboutCopy.ctaHref} variant="link" className={styles.cta}>
             {aboutCopy.ctaLabel}
           </Button>
           <p className={styles.year}>©{year}</p>

@@ -134,14 +134,20 @@ test.describe("hover and focus states", () => {
     await expect(link).toHaveCSS("text-decoration-line", "underline");
   });
 
-  test("the CTA label rolls up by one copy on hover", async ({ page, watch }) => {
+  test("the CTA label settles into place on hover and does not reverse on leave", async ({ page, watch }) => {
     await openHome(page);
     const link = page.getByRole("link", { name: "Start a Project" });
-    const copy = link.locator("[aria-hidden='true']").first();
-    const rest = await copy.evaluate((el) => getComputedStyle(el).transform);
+    // The label is the face inside the label cell. The reference starts it 52px below and settles, with no reverse on leave.
+    const face = link.locator("span").nth(1);
+    const running = () => face.evaluate((el) => el.getAnimations().length);
+    expect(await running()).toBe(0);
     await link.hover();
-    await expect.poll(() => copy.evaluate((el) => getComputedStyle(el).transform)).toBe("matrix(1, 0, 0, 1, 0, 0)");
-    expect(rest).not.toBe("matrix(1, 0, 0, 1, 0, 0)");
+    await expect.poll(running).toBeGreaterThan(0);
+    await expect.poll(() => face.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+    await page.mouse.move(1, 1);
+    await page.waitForTimeout(700);
+    expect(await running()).toBe(0);
+    await expect(face).toHaveCSS("transform", "none");
   });
 
   test("the boxed plus turns on hover and returns on leave", async ({ page, watch }) => {
@@ -164,7 +170,10 @@ test.describe("hover and focus states", () => {
     }
     await expect(link).toBeFocused();
     await expect(link).toHaveAttribute("href", "/contact");
-    await expect.poll(() => link.locator("[aria-hidden='true']").first().evaluate((el) => getComputedStyle(el).transform)).toBe("matrix(1, 0, 0, 1, 0, 0)");
+    // Keyboard focus plays the same settle as hover.
+    const face = link.locator("span").nth(1);
+    await expect.poll(() => face.evaluate((el) => el.getAnimations().length)).toBeGreaterThan(0);
+    await expect.poll(() => face.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
   });
 });
 

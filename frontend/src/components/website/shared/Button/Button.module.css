@@ -1,19 +1,20 @@
-/* Measured on the reference CTA at 1440px: background #f6f6f6, 52px tall, 20px side padding, Inter 16px 600, square arrow block. */
+/* Filled CTA (reference "Start a Project", "View More Projects", "Get in Touch"). Measured on the reference at 1440px:
+   a 52px label cell (20px side padding, Inter 16px 600), a 4px gap that shows the section behind, then a 52px arrow cell
+   with a 20px arrow. The label cell is auto-sized to its text, or fixed per instance with --cta-label-width. */
 .button {
   display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
   min-height: var(--bgx-button-height);
-  padding-inline: 20px 0;
+  padding: 0;
   border: 0;
   border-radius: var(--bgx-radius-none);
-  background: var(--bgx-color-button);
+  background: none;
   font-family: var(--bgx-font-ui);
   font-size: var(--bgx-text-button);
   font-weight: var(--bgx-weight-semibold);
   letter-spacing: -0.03em;
-  transition: background-color var(--bgx-duration-base) var(--bgx-ease-standard);
 }
 
 /* :is() raises the specificity above the global .website-root a rule, which would otherwise set the label to inherited white.
@@ -22,48 +23,45 @@
   color: var(--bgx-color-secondary-brand);
 }
 
-/* Label roll, measured on the reference CTA: the copy sits 56px below (52px box plus a 4px gap) and rolls up over --bgx-duration-roll. */
+/* The label sits in a clipped 52px cell. Only the top layer shows on the reference, so there is no second copy here. */
 .label {
   position: relative;
   display: block;
+  width: var(--cta-label-width, auto);
   height: var(--bgx-button-height);
   overflow: hidden;
   white-space: nowrap;
+  background: var(--cta-bg, var(--bgx-color-button));
 }
 
-.face,
-.copy {
+.face {
   display: flex;
   align-items: center;
   height: 100%;
-  transition: transform var(--bgx-duration-roll) var(--bgx-ease-standard);
+  padding-inline: 20px;
+  box-sizing: border-box;
 }
 
-.copy {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  transform: translateY(calc(100% + 4px));
-}
-
+/* Hover enters only, as on the reference: the label starts 52px below its cell and settles (fitted to reference frames, see tokens).
+   Leaving does nothing. Filled CTA only: the .link rules below replace this for plain links. */
 .button:is(a, button):hover .face,
 .button:is(a, button):focus-visible .face {
-  transform: translateY(calc(-100% - 4px));
+  animation: cta-enter var(--bgx-duration-cta-enter) var(--bgx-ease-cta-enter);
 }
 
-.button:is(a, button):hover .copy,
-.button:is(a, button):focus-visible .copy {
-  transform: translateY(0);
+@keyframes cta-enter {
+  from {
+    transform: translateY(52px);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
-/* Footer tone, measured on the reference footer CTA (280px wide at x 32). Two white cells with a 4px dark gap:
-   the label cell is 224px (text starts 20px in, at x 52) and the arrow cell is 52px. Label colour #0a0a0a. */
+/* Footer tone: the white CTA (reference footer block at 280px, and the Process "Get in Touch" block at 340px).
+   Label colour #0a0a0a. Its label cell defaults to 224px and each instance can set --cta-label-width. */
 .button.footer {
-  gap: 4px;
-  align-items: stretch;
-  padding: 0;
-  background: none;
+  --cta-bg: var(--bgx-color-white);
 }
 
 .button.footer:is(a, button) {
@@ -71,19 +69,7 @@
 }
 
 .button.footer .label {
-  width: 224px;
-  background: var(--bgx-color-white);
-}
-
-.button.footer .face,
-.button.footer .copy {
-  box-sizing: border-box;
-  width: 100%;
-  padding-left: 20px;
-}
-
-.button.footer .arrow {
-  background: var(--bgx-color-white);
+  width: var(--cta-label-width, 224px);
 }
 
 .arrow {
@@ -91,12 +77,90 @@
   place-items: center;
   flex: 0 0 auto;
   width: var(--bgx-button-height);
-  align-self: stretch;
+  background: var(--cta-bg, var(--bgx-color-button));
 }
 
-/* Hover: measured on the reference (background, label colour, arrow transform, running animations): no change. Static. */
+/* The reference filled CTA arrow is the cta-arrow vector at 20px (its glyph measures 15 x 11.7px). Static: no change on hover. */
 .arrow .arrowIcon {
   display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Plain text link with arrow (reference "More about us", "View the team", "Ask a question", "All articles").
+   Measured on the reference: a 23px box (2px vertical padding), label 16px/600 Inter in #0a0a0a, the arrow 6px after the text
+   and 18px square (the same vector at 18px, in #0a0a0a). No background and no block. */
+.link {
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 0;
+  padding: 2px 0;
+  background: none;
+}
+
+.link:is(a, button, span) {
+  color: var(--bgx-color-text);
+}
+
+.link .label {
+  height: 19.2px;
+  background: none;
+}
+
+.link .face {
+  padding-inline: 0;
+}
+
+.link .arrow {
+  width: 18px;
+  align-self: center;
+  overflow: hidden;
+  background: none;
+}
+
+.link .arrowIcon {
   width: 18px;
   height: 18px;
+}
+
+/* Hover enters only: the reference label starts 21px below and the arrow starts 20px above, and both settle to rest.
+   Leaving the link does nothing on the reference, so there is no reverse animation. Fitted to reference frames (see tokens). */
+.button.link:is(a, button):hover .face,
+.button.link:is(a, button):focus-visible .face {
+  transform: none;
+  animation: link-enter var(--bgx-duration-link-enter) var(--bgx-ease-link-enter);
+}
+
+.button.link:is(a, button):hover .arrowIcon,
+.button.link:is(a, button):focus-visible .arrowIcon {
+  animation: link-arrow-enter var(--bgx-duration-link-enter) var(--bgx-ease-link-enter);
+}
+
+@keyframes link-enter {
+  from {
+    transform: translateY(21px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes link-arrow-enter {
+  from {
+    transform: translateY(-20px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:is(a, button):hover .face,
+  .button:is(a, button):focus-visible .face,
+  .button.link:is(a, button):hover .face,
+  .button.link:is(a, button):focus-visible .face,
+  .button.link:is(a, button):hover .arrowIcon,
+  .button.link:is(a, button):focus-visible .arrowIcon {
+    animation: none;
+  }
 }

@@ -28,7 +28,7 @@ export async function HomeBlog() {
           <SectionLabel>{blogCopy.eyebrow}</SectionLabel>
           <h2 className={styles.title}>{blogCopy.title}</h2>
           <p className={styles.lead}>{blogCopy.description}</p>
-          <Button href={blogCopy.ctaHref} className={styles.cta}>
+          <Button href={blogCopy.ctaHref} variant="link" className={styles.cta}>
             {blogCopy.ctaLabel}
           </Button>
         </div>

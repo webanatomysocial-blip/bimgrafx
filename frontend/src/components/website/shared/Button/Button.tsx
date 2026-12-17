@@ -13,26 +13,24 @@ type ButtonProps = {
   arrow?: boolean;
   /** footer: the white block of the reference footer CTA (fixed label cell). */
   tone?: "default" | "footer";
+  /** filled: the light block (reference "Start a Project"). link: plain text with an arrow (reference "More about us"). */
+  variant?: "filled" | "link";
   onClick?: () => void;
   className?: string;
   children: ReactNode;
 };
 
-export function Button({ href, arrow = true, tone = "default", onClick, className, children }: ButtonProps) {
-  const classes = joinClasses("type-button", styles.button, tone === "footer" && styles.footer, className);
+export function Button({ href, arrow = true, tone = "default", variant = "filled", onClick, className, children }: ButtonProps) {
+  const classes = joinClasses("type-button", styles.button, variant === "link" && styles.link, tone === "footer" && styles.footer, className);
   const content = (
     <>
-      {/* Hover and focus roll the label up; the copy is identical and aria-hidden, so the name is read once. */}
       <span className={styles.label}>
         <span className={styles.face}>{children}</span>
-        <span className={styles.copy} aria-hidden="true">
-          {children}
-        </span>
       </span>
       {arrow ? (
         <span className={styles.arrow} aria-hidden="true">
-          {/* Original reference vector (sprite symbol 2047441354), stroke #222a35. */}
-          <Image src="/assets/icons/cta-arrow.svg" alt="" width={18} height={18} unoptimized className={styles.arrowIcon} />
+          {/* Original reference vector (sprite symbol 2047441354). Filled CTA: stroke #222a35. Plain link: stroke #0a0a0a (cta-arrow-text.svg). */}
+          <Image src={variant === "link" ? "/assets/icons/cta-arrow-text.svg" : "/assets/icons/cta-arrow.svg"} alt="" width={variant === "link" ? 18 : 20} height={variant === "link" ? 18 : 20} unoptimized className={styles.arrowIcon} />
         </span>
       ) : null}
     </>

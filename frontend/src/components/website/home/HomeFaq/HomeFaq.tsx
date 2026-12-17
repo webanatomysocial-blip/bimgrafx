@@ -15,7 +15,7 @@ export function HomeFaq() {
           <SectionLabel>{faqCopy.eyebrow}</SectionLabel>
           <h2 className={styles.title}>{faqCopy.title}</h2>
           <p className={styles.lead}>{faqIntro}</p>
-          <Button href="/contact" className={styles.cta}>
+          <Button href="/contact" variant="link" className={styles.cta}>
             {faqCopy.ctaLabel}
           </Button>
         </div>

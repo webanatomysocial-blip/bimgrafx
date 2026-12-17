@@ -59,6 +59,8 @@
   grid-row: 2;
   justify-self: start;
   margin-top: 24px;
+  /* Reference CTA box: 284px label cell, 4px gap, 52px arrow cell (340px in all). */
+  --cta-label-width: 284px;
 }
 
 .steps {

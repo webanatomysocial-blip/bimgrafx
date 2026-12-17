@@ -15,7 +15,7 @@ export function HomeTeam() {
           <SectionLabel>{teamCopy.eyebrow}</SectionLabel>
           <h2 className={styles.title}>{teamCopy.title}</h2>
           <p className={styles.lead}>{teamIntro}</p>
-          <Button href={teamCopy.ctaHref} className={styles.cta}>
+          <Button href={teamCopy.ctaHref} variant="link" className={styles.cta}>
             {teamCopy.ctaLabel}
           </Button>
         </div>

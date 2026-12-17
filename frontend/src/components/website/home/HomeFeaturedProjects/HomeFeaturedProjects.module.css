@@ -46,6 +46,8 @@
   flex: none;
   position: relative;
   top: 55px;
+  /* Reference "View More Projects" box: 224px label cell, 4px gap, 52px arrow cell (280px). */
+  --cta-label-width: 224px;
 }
 
 .empty {

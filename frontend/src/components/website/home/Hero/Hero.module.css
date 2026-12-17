@@ -112,6 +112,8 @@
 
 .ctaButton {
   width: 100%;
+  /* Reference label cell: 242.7px (text box 202.7px inside 20px padding), then the 4px gap and the 52px arrow cell (299px). */
+  --cta-label-width: 242.7px;
 }
 
 @media (min-width: 1200px) {
