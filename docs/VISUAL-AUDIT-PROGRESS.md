@@ -122,6 +122,12 @@ Viewports 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320�
 4. Re-check the grid on every page that uses the shared light token.
 5. Inner pages, responsive, transitions, then the final verification and docs.
 
+## Round 5: buttons (milestone 1)
+- Mode B hover recordings had two faults, both fixed in the tools: the probe sampler could not take Playwright selectors such as `:has-text` (rows were empty), and the hover target was never scrolled into view (the pointer missed it). `record.mjs` now tags the target after load; `hover-target.mjs` scrolls first.
+- Button variants are in `frontend/src/components/website/shared/Button/` (`variant="filled" | "link"`). The filled arrow changed from 18 to 20px; the filled label cell is now a separate cell with a 4px gap, not one continuous box.
+- E2E: two CTA roll tests in `e2e/tests/navigation.spec.ts` described the old copy roll. They now check the enter-only settle (getAnimations, then rest).
+- Verified: typecheck, lint, homepage E2E (25 passed), full E2E before the test update: 124 passed, 2 failed (the two old roll assertions), 13 skipped. After the update, the hover and focus group passes (5 of 5). A full run after the update has not been repeated yet. Audit build rebuilt and served on 3400.
+
 ## Round 4 (this session): cascade fix, recording tools, Process
 
 ### Root cause found: public reset beat component modules
@@ -149,15 +155,34 @@ Viewports 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320�
 | Featured Projects | 2431 / 2431 | 954 / 953 | Corrected (reveal verified) |
 | Services | 5785 / 5784 | 4254 / 4253 | Pending: pinned services not re-measured |
 | Process | 10039 / 10037 | 1306 / 1309 | Corrected at rest (see above) |
-| Team | 11345 / 11342 | 1012 / 1012 | Layout matches; grid absent (matches reference). Button style differs. |
-| FAQ | 12357 / 12354 | 919 / 920 | Grid absent (matches). Accordion not measured. Button style differs. |
+| Team | 11345 / 11342 | 1012 / 1012 | Section top and height measured. Grid absent (matches reference). Card alignment and portrait crop: screenshot-only, not measured. "View the team" now the plain link (Round 5). |
+| FAQ | 12357 / 12354 | 919 / 920 | Grid absent (matches). Accordion not measured. "Ask a question" now the plain link (Round 5). |
 | Careers | 13276 / 13274 | 597 / 597 | Pending |
-| Blog | 13873 / 13871 | 855 / 855 | Card row about 12 px higher on ours. Button style differs. |
-| Locations | 14728 / 14726 | 460 / 460 | Matches (lines and columns checked in screenshot) |
+| Blog | 13873 / 13871 | 855 / 855 | Card row about 12 px higher on ours (not fixed yet). "All articles" now the plain link (Round 5). |
+| Locations | 14728 / 14726 | 460 / 460 | Section top and height measured. Lines and columns: screenshot-only, not measured. "Get directions" links not yet measured. |
 | Footer | 15188 / 15186 | — | Pending |
 
-### Button style (new finding)
-The reference uses plain text links with an arrow for secondary calls to action ("More about us", "View the team", "Ask a question", "All articles"). Ours render a grey box. This is a button variant issue for the shared Button component. Pending: confirm each reference variant with a pixel check before adding one.
+### Button style (corrected in Round 5)
+Reference variants, measured on the reference DOM and on video frames or pixels:
+- Filled CTA: label cell, 4px gap, 52px arrow cell. The label cell is a fixed width per instance: hero 242.7px (box 299px), Featured "View More Projects" 224px (box 280px), Process "Get in Touch" 284px (box 340px, white), footer 224px (box 280px, white). Arrow is the cta-arrow vector at 20px. Ink #222a35 (Process and footer: #0a0a0a). Hover: enter only, the label rises from 52px below and settles (fitted to reference frames, about 525ms, cubic-bezier(0.25, 0.8, 0.25, 1)). Leave does nothing.
+- Plain link with arrow: 23px box (2px padding), label 16px/600 in #0a0a0a, 6px gap, 18px arrow in #0a0a0a (cta-arrow-text.svg). Hover: enter only, the label starts 21px below and the arrow 20px above, about 625ms, cubic-bezier(0.3, 0.9, 0.3, 1). Leave does nothing.
+- Icon carousel buttons: 40 x 40, radius 40px on the reference. Local 40 x 40, radius 50%, colours not yet compared.
+- Footer "Subscribe" (orange, 210 x 56): no local equivalent. Memory says no newsletter backend, so not built.
+
+Applied in Round 5 (shared `Button`, `variant="link"` for plain links):
+| Location | Reference | Local now |
+|---|---|---|
+| Hero "Start a Project" (filled) | 299 x 52, label 242.7 | 299 x 52, label 242.7 (matched) |
+| Featured "View More Projects" (filled) | 280 x 52, label 224 | 280 x 52, label 224 (matched) |
+| Process "Get in Touch" (white) | 340 x 52, label 284 | 340 x 52, label 284 (matched) |
+| About "More about us" (link) | 129 x 23 | 129 x 23, text and arrow positions match (matched) |
+| Team "View the team" (link) | 128 x 23 | 128 x 23 (matched) |
+| FAQ "Ask a question" (link) | 131 x 23 | 131 x 23 (matched) |
+| Blog "All articles" (link) | 100 x 23 | 100 x 23 (matched) |
+
+Pixel check (2x element screenshots at rest): "More about us" mean difference 0.33 out of 255. Hover curves sampled per frame: local and reference agree within about 1 px at each sampled time (filled and link).
+
+Not yet done: Services "View all services" (reference plain link 146 x 23; local white 190 x 52, a different element); a reference "View All Services" filled block at x 720, y 9867 (location not identified); Events "Event details" and "Read More", which are spans; Locations "Get directions"; carousel icon colours; the Featured and Process hover curves were not measured separately (they share the filled rule).
 
 ### Not verified this round
 Header, menu, footer, inner pages, responsive breakpoints, page transitions, the Services pin, Team and FAQ interactions, Blog and Events image effects, backend tests, production build checks.
