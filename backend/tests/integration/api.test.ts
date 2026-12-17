@@ -21,6 +21,7 @@ import { promisify } from "node:util";
 import bcrypt from "bcryptjs";
 import mysql from "mysql2/promise";
 import sharp from "sharp";
+import { databaseConnectionOptions } from "../../src/config/db-connection";
 import { assertConnectedDatabase, assertTestDatabase } from "../../src/config/db-safety";
 
 const TEST_DB = process.env.TEST_DB_NAME ?? "bimgrafx_test";
@@ -93,10 +94,7 @@ async function login(email: string, password: string): Promise<Session> {
 
 before(async () => {
   const dbConfig = {
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT),
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
+    ...databaseConnectionOptions(process.env),
     database: TEST_DB,
     charset: "utf8mb4",
     timezone: "Z",
@@ -686,7 +684,7 @@ describe("dashboard totals", () => {
   it("matches counts and storage read directly from the database", async () => {
     const res = await call("GET", "/api/admin/dashboard/stats", { session: admin });
     assert.equal(res.status, 200, JSON.stringify(res.body));
-    const conn = await mysql.createConnection({ host: process.env.DB_HOST, port: Number(process.env.DB_PORT), user: process.env.DB_USER, password: process.env.DB_PASSWORD, database: TEST_DB, timezone: "Z" });
+    const conn = await mysql.createConnection({ ...databaseConnectionOptions(process.env), database: TEST_DB, timezone: "Z" });
     try {
       const [[row]] = await conn.query<mysql.RowDataPacket[]>(
         `SELECT (SELECT COUNT(*) FROM blogs) AS blogs,

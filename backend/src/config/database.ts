@@ -1,11 +1,9 @@
 import mysql from "mysql2/promise";
 import { env } from "./env";
+import { databaseConnectionOptions } from "./db-connection";
 
 export const db = mysql.createPool({
-  host: env.DB_HOST,
-  port: env.DB_PORT,
-  user: env.DB_USER,
-  password: env.DB_PASSWORD,
+  ...databaseConnectionOptions(env),
   database: env.DB_NAME,
   waitForConnections: true,
   connectionLimit: 10,

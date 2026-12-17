@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import mysql from "mysql2/promise";
 import { env } from "../config/env";
+import { databaseConnectionOptions } from "../config/db-connection";
 import { assertConnectedDatabase, assertMigrationTarget, isTestRun, parseMigrateArgs } from "../config/db-safety";
 
 /**
@@ -20,13 +21,11 @@ async function migrate() {
   assertMigrationTarget({ dbName, testRun, testDbName: process.env.TEST_DB_NAME, confirmedTarget: args.target });
 
   const migrationsDir = path.resolve(__dirname, "..", "..", "..", "database", "migrations");
-  console.log(`Target database: "${dbName}" on ${env.DB_HOST}:${env.DB_PORT} (${testRun ? "test run" : "confirmed"}${args.dryRun ? ", dry run" : ""}).`);
+  const where = env.DB_SOCKET_PATH ? `socket ${env.DB_SOCKET_PATH}` : `${env.DB_HOST}:${env.DB_PORT}`;
+  console.log(`Target database: "${dbName}" on ${where} (${testRun ? "test run" : "confirmed"}${args.dryRun ? ", dry run" : ""}).`);
 
   const conn = await mysql.createConnection({
-    host: env.DB_HOST,
-    port: env.DB_PORT,
-    user: env.DB_USER,
-    password: env.DB_PASSWORD,
+    ...databaseConnectionOptions(env),
     database: dbName,
     charset: "utf8mb4",
     timezone: "Z",

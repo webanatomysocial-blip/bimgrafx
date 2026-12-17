@@ -4,6 +4,7 @@
  */
 import "dotenv/config";
 import mysql from "mysql2/promise";
+import { databaseConnectionOptions } from "../../src/config/db-connection";
 import { assertConnectedDatabase, assertTestDatabase } from "../../src/config/db-safety";
 
 const TEST_DB = process.env.TEST_DB_NAME ?? "bimgrafx_test";
@@ -17,7 +18,7 @@ if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(sess
 }
 
 async function main() {
-  const conn = await mysql.createConnection({ host: process.env.DB_HOST, port: Number(process.env.DB_PORT), user: process.env.DB_USER, password: process.env.DB_PASSWORD, database: TEST_DB, timezone: "Z" });
+  const conn = await mysql.createConnection({ ...databaseConnectionOptions(process.env), database: TEST_DB, timezone: "Z" });
   try {
     await assertConnectedDatabase(conn, TEST_DB);
     const [result] = await conn.query<mysql.ResultSetHeader>("UPDATE user_sessions SET expires_at = UTC_TIMESTAMP() - INTERVAL 1 MINUTE WHERE id = ?", [sessionId]);

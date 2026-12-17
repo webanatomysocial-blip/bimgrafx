@@ -14,6 +14,9 @@ const envSchema = z.object({
   DB_NAME: z.string().min(1),
   DB_USER: z.string().min(1),
   DB_PASSWORD: z.string().default(""),
+  // Local socket (preferred) or TLS CA file for the database connection. See db-connection.ts.
+  DB_SOCKET_PATH: z.string().min(1).optional(),
+  DB_SSL_CA_PATH: z.string().min(1).optional(),
 
   JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters"),
   JWT_EXPIRES_IN: z.string().min(2).default("1d"),

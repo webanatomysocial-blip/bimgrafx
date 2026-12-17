@@ -37,6 +37,7 @@ Set these in the Node.js application settings (or in `backend/.env` kept outside
 | `NODE_ENV` | `production` (enables `Secure` cookies) |
 | `PORT` | The port the host assigns |
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Production database |
+| `DB_SOCKET_PATH` (or `DB_SSL_CA_PATH` with TCP) | Recommended: the database socket on the same host. See the Connecting section of `docs/DATABASE.md` |
 | `JWT_SECRET` | 32+ random characters, different from every other environment |
 | `JWT_EXPIRES_IN` | `1d` (or shorter) |
 | `FRONTEND_URL` | Exact admin origin, for example `https://www.example.com`. Used for CORS and the CSRF origin check |

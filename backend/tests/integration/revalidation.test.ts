@@ -15,6 +15,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import bcrypt from "bcryptjs";
 import mysql from "mysql2/promise";
+import { databaseConnectionOptions } from "../../src/config/db-connection";
 import { assertConnectedDatabase, assertTestDatabase } from "../../src/config/db-safety";
 
 const TEST_DB = process.env.TEST_DB_NAME ?? "bimgrafx_test";
@@ -75,7 +76,7 @@ before(async () => {
   process.env.FRONTEND_REVALIDATE_URL = `http://127.0.0.1:${receiverPort}/cms-revalidate`;
   process.env.REVALIDATE_SECRET = secret;
 
-  const conn = await mysql.createConnection({ host: process.env.DB_HOST, port: Number(process.env.DB_PORT), user: process.env.DB_USER, password: process.env.DB_PASSWORD, database: TEST_DB, timezone: "Z" });
+  const conn = await mysql.createConnection({ ...databaseConnectionOptions(process.env), database: TEST_DB, timezone: "Z" });
   try {
     await assertConnectedDatabase(conn, TEST_DB);
     await conn.query("INSERT INTO users (name, email, password_hash, role, is_active) VALUES ('Reval Test', ?, ?, 'admin', 1)", [email, await bcrypt.hash(password, 12)]);

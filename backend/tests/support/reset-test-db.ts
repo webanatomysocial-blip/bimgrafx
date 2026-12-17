@@ -10,6 +10,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 import mysql from "mysql2/promise";
+import { databaseConnectionOptions } from "../../src/config/db-connection";
 import { assertConnectedDatabase, assertTestDatabase } from "../../src/config/db-safety";
 
 const run = promisify(execFile);
@@ -24,10 +25,7 @@ const backendRoot = path.resolve(__dirname, "..", "..");
 
 function connect() {
   return mysql.createConnection({
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT),
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
+    ...databaseConnectionOptions(process.env),
     database: TEST_DB,
     charset: "utf8mb4",
     timezone: "Z",

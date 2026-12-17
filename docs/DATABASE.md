@@ -2,6 +2,27 @@
 
 Written for: anyone creating, migrating or restoring the database.
 
+## Connecting
+
+The app, the migration runner, the integration tests and the E2E seed all open connections through `backend/src/config/db-connection.ts`. Settings come from the environment only:
+
+| Variable | Use |
+| --- | --- |
+| `DB_SOCKET_PATH` | Unix socket path. Preferred when the database runs on the same machine. Set to the server's socket, for example `/var/lib/mysql/mysql.sock` on cPanel/WHM or the Homebrew socket on macOS. |
+| `DB_SSL_CA_PATH` | Path to the CA certificate for a TCP connection that uses TLS. The certificate is verified (`rejectUnauthorized: true`). Never turn verification off. |
+| `DB_HOST`, `DB_PORT` | TCP host and port, used when no socket is set. Default `localhost:3306`. |
+
+Why the socket: MySQL 8 and 9 use `caching_sha2_password` by default. Over a plain TCP connection without TLS, the first login for a user needs the server's RSA public key. That key is only sent when the server's authentication cache is warm, so a fresh connection can fail with `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED` even with the right password. A Unix socket connection is allowed to use full authentication without TLS, so it does not hit this. The fix is the connection setting, not the account: do not switch the user to `mysql_native_password`, reset the password or change the server's TLS settings to make it pass.
+
+Check a fresh connection with the app's pool (the migration runner and the test reset use the same helper):
+
+```bash
+cd backend
+npx tsx -e "import('./src/config/database.ts').then(async (m) => { const [r] = await m.db.query('SELECT DATABASE() AS db'); console.log(r); await m.closeDatabase(); })"
+```
+
+The output names the database the connection is using. Run the migration dry run before any change: `npm run db:migrate -- --dry-run`.
+
 ## Setup
 
 1. Create the database and a user with privileges on it only:
