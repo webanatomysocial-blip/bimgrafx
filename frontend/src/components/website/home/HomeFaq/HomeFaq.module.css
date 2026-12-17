@@ -60,6 +60,9 @@
 
 .itemOpen {
   background: var(--bgx-color-button);
+  /* The reference open row has no separator under it; the grey stops at the row edge. */
+  border-bottom-color: transparent;
+  background-clip: padding-box;
 }
 
 .question {
@@ -69,10 +72,10 @@
 
 .trigger {
   display: grid;
-  grid-template-columns: 39px minmax(0, 1fr) 20px;
+  grid-template-columns: 35px minmax(0, 1fr) 20px;
   align-items: center;
   width: 100%;
-  padding: 24px 40px 24px 4px;
+  padding: 24px 27px 23px 4px;
   background: none;
   border: 0;
   text-align: left;
@@ -114,8 +117,10 @@
   transform: rotate(45deg);
 }
 
+/* The reference answer starts 2px inside the question row's bottom padding and ends 65px above the next row's top padding. */
 .answer {
-  padding: 24px 24px 40px 39px;
+  margin-top: -2px;
+  padding: 0 24px 65px 39px;
 }
 
 .answer[hidden] {
@@ -156,13 +161,38 @@
   }
 }
 
+/* Measured at 390 (reference): lead 318px wide, CTA 24px below the lead, list 14px lower, question 17px, answer and numbers 15px. */
 @media (max-width: 767px) {
   .title {
     font-size: 40px;
     line-height: 40px;
   }
 
+  .lead {
+    max-width: 318px;
+  }
+
+  .cta {
+    margin-top: 24px;
+  }
+
+  .list {
+    margin-top: 14px;
+  }
+
   .trigger {
-    padding-right: 16px;
+    grid-template-columns: 36px minmax(0, 1fr) 20px;
+    padding-right: 44px;
+  }
+
+  .number,
+  .answer p {
+    font-size: 15px;
+    line-height: 21px;
+  }
+
+  .label {
+    font-size: 17px;
+    line-height: 22.1px;
   }
 }

@@ -38,7 +38,7 @@ Statuses: **Pending**, **In progress**, **Corrected**, **Video verified**, **Int
 | Services (sticky images, card hover) | Corrected at 1440 (milestone 3, see "Services (milestone 3)") | Copy elements within 1 px of the reference, photos pin and slide over each other on the reference timing, section height 4254 (reference 4254). Mobile and tablet not yet checked. |
 | Process | Corrected (milestone 3, see "Process (milestone 3)") | Band colour (brand blue). Column layout, numerals, rules and edges match the reference within 2px at 1440. Entrance added: the four columns rise 40px and fade in, starting about 125ms apart (settle times within 15ms of the reference). Full-height grid lines removed (the reference has none here). Section height 1304.6 vs 1305.6. Hover: none on either site. |
 | Team | Corrected (milestone 4, see "Team and Blog (milestone 4)") | Title and grid spacing match the reference at 1440: image 410, name 815, role 842, location 865 from section top; section 1010.8 (reference 1012). Title fades in (opacity only). Photo hover: none on either site. Mobile not yet checked. |
-| FAQ | Corrected (grid removed), accordion pending | Reference shows no lines. Accordion duration, easing and icon movement pending. |
+| FAQ | Corrected (milestone 4, see "FAQ (milestone 4)") | Accordion geometry at 1440 within 1 to 2 px: question column at x 759, icon at 1349 (reference 1349), answer 188, separators 369, 441, 512, 584 (reference the same). Mobile at 390: question 17px, answer and numbers 15px, label width 246, list 14px lower. Duration, easing and hover not yet measured. |
 | Careers | Pending | |
 | Latest blogs | Corrected (milestone 4, see "Team and Blog (milestone 4)") | Card row offset (29px) fixed. Title, dates and images at the reference positions at 1440 (images 335, dates 347, titles 671, section 855). Image hover scales to 1.1 over 0.96s; date and title do not change. Mobile not yet checked. |
 | Offices | Pending | |
@@ -58,6 +58,12 @@ Statuses: **Pending**, **In progress**, **Corrected**, **Video verified**, **Int
 - Blog: card row margin 78px (was 49), section bottom padding 120px (was 149), text inset 12px top (was 16). Image hover is `scale(1.1)` over 0.96s with the standard ease (reference: starts about 130ms, ends about 880ms). Date and title do not change on hover. Titles wrapped in a `Reveal` opacity frame.
 - Section cascade (`Section.module.css`): the base `.section` padding rule was overriding module padding depending on bundle order. Importing `Reveal` into HomeTeam and HomeBlog changed that order: Events grew by 80px, Featured shrank by 42px and Team moved 39px down. The base rule is now `:where(.section)` (zero specificity). Section heights match the reference again within about 3px (see the section table). Inner pages that use the shared section need a visual recheck.
 - Test-data caveat: absolute section positions depend on the fixture (the Featured cover aspect and the E2E reseed). Team and Blog checks were made relative to the section top.
+
+### FAQ (milestone 4)
+- Row: question text at x 759 (number cell 35px, was 39px). Icon 28px box at x 1349 (padding-right 27px, was 40px). Closed row 71.4px (trigger bottom padding 23px with the 1px separator), matching the reference separators at 369, 441, 512, 584, 655, 726, 798 within 1 to 2 px.
+- Open answer: starts 2px inside the question row (`margin-top: -2px`), text at 188 (reference 188), bottom padding 65px. The open row has no bottom separator, as on the reference.
+- Mobile (390): lead 318px wide, CTA 24px below the lead, list 14px lower, question 17px in a 246px column (two lines for the first question), answer and numbers 15px. Answer at 455 (reference 454).
+- Not measured: accordion height animation (duration and easing), plus icon rotation timing, hover, tablet (768 and 1024).
 
 ## Architectural grid (design fidelity)
 
@@ -192,7 +198,7 @@ Not checked: tablet 768 and 1024 entrance timing; reduced-motion rendering was t
 | Services | 5785 / 5784 | 4254 / 4254 | Copy, photo pin and "View All Services" within 1 px at 1440. Mobile (≤1199) not checked. |
 | Process | 10039 / 10038 | 1306 / 1305 | Corrected (milestone 3) |
 | Team | 11345 / 11342 | 1012 / 1010.8 | Spacing corrected (milestone 4). Grid absent (matches reference). Portrait crop and hover: no change on either site. "View the team" now the plain link (Round 5). |
-| FAQ | 12357 / 12354 | 919 / 920 | Grid absent (matches). Accordion not measured. "Ask a question" now the plain link (Round 5). |
+| FAQ | 12357 / 12353 | 919 / 920 | Grid absent (matches). Accordion geometry corrected (milestone 4). "Ask a question" now the plain link (Round 5). |
 | Careers | 13276 / 13274 | 597 / 597 | Pending |
 | Blog | 13873 / 13870 | 855 / 855.2 | Card row corrected (milestone 4). "All articles" now the plain link (Round 5). |
 | Locations | 14728 / 14726 | 460 / 460 | Section top and height measured. Lines and columns: screenshot-only, not measured. "Get directions" links not yet measured. |
