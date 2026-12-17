@@ -62,3 +62,6 @@ tmp/
 
 # Temporary route written by the E2E suite for the page-transition tests (removed after each run).
 frontend/src/app/(website)/e2e-transition-probe/
+
+# Visual audit recordings, frames and comparison videos (large, client-owned reference captures). Never commit.
+/visual-audit/
