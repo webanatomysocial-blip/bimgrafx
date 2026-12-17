@@ -1,5 +1,7 @@
 // Full-page scroll at three speeds, a pause at each pass end, then a reverse pass. Wheel deltas and timing are fixed,
-// so every site gets the same input. Lenis (ours) smooths the wheel; the reference scrolls natively.
+// so every site gets the same input. Both sites run Lenis and respond identically to a single wheel step. Under a sustained
+// stream the page's main thread decides how fast each wheel call is accepted (about 125 ms per call on the reference, about
+// 106 ms locally), so timed passes reach different scroll positions. Use position-based capture for scroll-linked checks.
 const PASSES = [
   { name: "slow", dy: 40, steps: 120, every: 80 },
   { name: "normal", dy: 100, steps: 60, every: 40 },
