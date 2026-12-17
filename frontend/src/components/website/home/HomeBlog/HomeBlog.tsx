@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal } from "@/components/animations/Reveal/Reveal";
 import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import { Button } from "@/components/website/shared/Button/Button";
 import { Container } from "@/components/website/shared/Container/Container";
@@ -26,7 +27,9 @@ export async function HomeBlog() {
       <Container variant="wide" className={styles.inner}>
         <div className={styles.heading}>
           <SectionLabel>{blogCopy.eyebrow}</SectionLabel>
-          <h2 className={styles.title}>{blogCopy.title}</h2>
+          <Reveal variant="opacity" className={styles.titleFrame}>
+            <h2 className={styles.title}>{blogCopy.title}</h2>
+          </Reveal>
           <p className={styles.lead}>{blogCopy.description}</p>
           <Button href={blogCopy.ctaHref} variant="link" className={styles.cta}>
             {blogCopy.ctaLabel}

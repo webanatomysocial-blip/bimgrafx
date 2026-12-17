@@ -1,4 +1,6 @@
-.section {
+/* :where() keeps the base rule at zero specificity, so a section's own module padding wins whatever the bundle order.
+   (Importing another module into a section changed the order, and Events grew by 80px.) */
+:where(.section) {
   position: relative;
   width: 100%;
   padding-block: var(--bgx-section-padding-y);

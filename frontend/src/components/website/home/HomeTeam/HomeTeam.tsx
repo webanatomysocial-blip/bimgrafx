@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/website/shared/Button/Button";
+import { Reveal } from "@/components/animations/Reveal/Reveal";
 import { Container } from "@/components/website/shared/Container/Container";
 import { Section } from "@/components/website/shared/Section/Section";
 import { SectionLabel } from "@/components/website/shared/SectionLabel/SectionLabel";
@@ -13,7 +14,9 @@ export function HomeTeam() {
       <Container variant="wide" className={styles.inner}>
         <div className={styles.heading}>
           <SectionLabel>{teamCopy.eyebrow}</SectionLabel>
-          <h2 className={styles.title}>{teamCopy.title}</h2>
+          <Reveal variant="opacity" className={styles.titleFrame}>
+            <h2 className={styles.title}>{teamCopy.title}</h2>
+          </Reveal>
           <p className={styles.lead}>{teamIntro}</p>
           <Button href={teamCopy.ctaHref} variant="link" className={styles.cta}>
             {teamCopy.ctaLabel}

@@ -1,10 +1,11 @@
 /* Homepage Team. Measured at 1440 (reference, section top 11345): label at y 120, title at y 164, lead at y 252, CTA at y 301
-   (right column), photos at y 410 (324 x 397, one per 340 px column, 8 px inset), names at y 815, section ends at 1012. */
+   (right column), photos at y 410 (324 x 397, one per 340 px column, 8 px inset). Name at 8px under the photo (815),
+   designation 4px under the name (841), location 4px under the designation (865). Section ends at 1012. */
 
 .section {
   position: relative;
-  /* Bottom 154px: the reference link row is 23px tall (the 52px filled block this replaced was 29px taller). */
-  padding-block: 120px 154px;
+  /* Bottom 126px, so the section ends at 1012 with the photos at 410. */
+  padding-block: 120px 126px;
   overflow: hidden;
 }
 
@@ -28,10 +29,14 @@
   grid-row: 1;
 }
 
-.title {
+/* The heading fades in (Reveal, opacity only, as on the reference). The frame carries the grid placement. */
+.titleFrame {
   grid-column: 1 / span 4;
   grid-row: 2;
   margin-top: 24px;
+}
+
+.title {
   font-family: var(--bgx-font-heading);
   font-size: 64px;
   line-height: 64px;
@@ -64,7 +69,7 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 58px;
+  margin-top: 87px;
   list-style: none;
 }
 
@@ -84,7 +89,7 @@
 }
 
 .name {
-  margin-top: 18px;
+  margin-top: 8px;
   padding-inline: 8px;
   font-family: var(--bgx-font-ui);
   font-size: 16px;
@@ -97,6 +102,7 @@
 .role,
 .location {
   padding-inline: 8px;
+  margin-top: 4px;
   font-family: var(--bgx-font-ui);
   font-size: 14px;
   line-height: 19.6px;

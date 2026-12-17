@@ -7,7 +7,7 @@ import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { joinClasses } from "@/lib/join-classes";
 import styles from "./Reveal.module.css";
 
-export type RevealVariant = "fade" | "mask" | "clip" | "stagger";
+export type RevealVariant = "fade" | "opacity" | "mask" | "clip" | "stagger";
 
 type RevealProps = {
   variant?: RevealVariant;
@@ -31,13 +31,16 @@ export function Reveal({ variant = "fade", delay = 0, className, children }: Rev
       const target = variant === "mask" ? root.firstElementChild : variant === "stagger" ? Array.from(root.children) : root;
       if (!target) return;
 
+      // "opacity" fades in place: the reference section headings fade without moving.
       const from =
         variant === "clip" ? { clipPath: "inset(0 0 100% 0)" }
         : variant === "mask" ? { yPercent: 110 }
+        : variant === "opacity" ? { opacity: 0 }
         : { opacity: 0, y: 32 };
       const to =
         variant === "clip" ? { clipPath: "inset(0 0 0% 0)" }
         : variant === "mask" ? { yPercent: 0 }
+        : variant === "opacity" ? { opacity: 1 }
         : { opacity: 1, y: 0 };
 
       gsap.fromTo(target, from, {

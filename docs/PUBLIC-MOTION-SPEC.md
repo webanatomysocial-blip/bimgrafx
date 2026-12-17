@@ -133,6 +133,9 @@ Implemented in `frontend/src/components/website/home/` and `services/ServiceShow
 | Services photo | Desktop: the photo stays pinned and changes to the service whose block crosses the middle of the viewport. There is no animation between photos. Below 1200px each service is a full-width 900 px block with the photo behind the copy. | `services/ServiceShowcase/ServiceShowcase.tsx` (shared with the Services page) | IntersectionObserver with a 45% top and bottom margin |
 | Events tabs | Switching a tab changes the event shown for that status. | `HomeEvents/HomeEventsTabs.tsx` | `homepage.spec.ts`: the tabs filter by status |
 | FAQ | The first answer is open at load. A click on a second question opens it. | `HomeFaq/` | `homepage.spec.ts`: first open, second click opens |
+| Blog images | Hover: the image scales to 1.1 over 0.96s, standard ease (`--bgx-ease-standard`). The reference starts about 130ms in and ends about 880ms. Date and title do not change. | `home/HomeBlog/HomeBlog.module.css` | Measured on hover: start 119ms, end 1010ms, scale 1.1 |
+| Team and Blog headings | Opacity fade on entering view (`Reveal` variant `opacity`, no movement). Reference: opacity only, about 1.2s. | `animations/Reveal/Reveal.tsx`, `HomeTeam.tsx`, `HomeBlog.tsx` | Team trigger: opacity 0 at scroll 10000, 1 at 10800 (1440) |
+| Team photos | No hover change (both sites). | `home/HomeTeam/` | Measured on reference and local |
 
 Cleanup: the reveal's ScrollTrigger and inline clip-path are removed by `gsap.matchMedia()` when the motion preference changes and on unmount. The reveal stage is `position: sticky`, so no pin spacer is left when the section is out of view. The horizontal overflow test checks for `.pin-spacer` on the homepage.
 
