@@ -37,17 +37,11 @@
 /* Footer geometry. The reference sets the lines at 25%, 49% and 73% of the page width (not the content width):
    360, 705 and 1050 at 1440px (pixel-measured 359, 705, 1050), and 480, 941 and 1402 at 1920px (measured).
    The footer lines therefore span the full width. Hidden below 1200px, where the footer stacks. */
-.footerColumns .lanes,
 .footerSplit .lanes {
   left: 0;
   right: 0;
 }
 
-.footerColumns .line:nth-child(2) { left: 25%; }
-.footerColumns .line:nth-child(3) { left: 49%; }
-.footerColumns .line:nth-child(4) { left: 73%; }
-
-.footerColumns .line,
 .footerSplit .line {
   background: var(--bgx-grid-line-footer);
 }
@@ -63,8 +57,6 @@
 }
 
 /* The reference has no lines on the outer frame edges (16px and 1424px). */
-.footerColumns .line:nth-child(1),
-.footerColumns .line:nth-child(5),
 .footerSplit .line:nth-child(1),
 .footerSplit .line:nth-child(5) {
   display: none;
@@ -78,7 +70,6 @@
 }
 
 @media (max-width: 1199px) {
-  .footerColumns,
   .footerSplit {
     display: none;
   }
