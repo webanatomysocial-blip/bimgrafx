@@ -264,10 +264,11 @@
     padding: 0;
   }
 
+  /* Reference: the photo sits 21px in from each edge at 1199, 1024, 768, 390 and 320 (local item edge is 20px). */
   .inlineFigure {
     display: block;
     position: absolute;
-    inset: 0;
+    inset: 0 1px;
     margin: 0;
     background: var(--bgx-color-placeholder);
     overflow: hidden;
