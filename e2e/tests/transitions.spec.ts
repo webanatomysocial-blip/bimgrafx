@@ -8,7 +8,7 @@ async function openHome(page: Page) {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
   // The navbar-ready flag is set about 1.8 s into the hero intro. The lock is set only after hydration, so it can be missed.
-  await page.waitForFunction(() => document.documentElement.hasAttribute("data-intro-done"));
+  await page.waitForFunction(() => document.documentElement.hasAttribute("data-intro-done") && !document.documentElement.hasAttribute("data-intro-lock"));
 }
 
 // Adds a link to the probe route inside <main>, so it can be clicked like any site link.

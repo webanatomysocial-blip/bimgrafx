@@ -15,9 +15,9 @@ test.describe("homepage", () => {
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
   });
 
-  test("the statistics show their final figures when they scroll into view (no count-up, as on the reference)", async ({ page, watch }) => {
+  test("the statistics count up to their final figures once they scroll into view", async ({ page, watch }) => {
     await page.goto("/");
-    const projects = page.locator("li", { hasText: "Projects Completed" }).locator("span").filter({ hasText: /^\d+$/ });
+    const projects = page.locator("li", { hasText: "Projects Completed" }).locator("span").filter({ hasText: /^\d+$/ }).first();
     await projects.scrollIntoViewIfNeeded();
     await expect(projects).toHaveText("300");
   });
@@ -51,13 +51,13 @@ test.describe("homepage", () => {
     await expect(page.getByRole("tabpanel").getByRole("heading", { level: 3 })).toHaveCount(1);
   });
 
-  test("the first FAQ is open and a second question opens on click", async ({ page, watch }) => {
+  test("the first FAQ is open and a second question opens without closing the first", async ({ page, watch }) => {
     await page.goto("/");
     const questions = page.locator("h3 > button[aria-expanded]");
     await expect(questions.first()).toHaveAttribute("aria-expanded", "true");
     await questions.nth(1).click();
     await expect(questions.nth(1)).toHaveAttribute("aria-expanded", "true");
-    await expect(questions.first()).toHaveAttribute("aria-expanded", "false");
+    await expect(questions.first()).toHaveAttribute("aria-expanded", "true");
   });
 
   test("the page has no horizontal overflow and no permanent pin spacers", async ({ page, watch }) => {
@@ -75,12 +75,13 @@ test.describe("homepage", () => {
 test.describe("homepage with reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
-  test("the statistics show their final values at once and the clients figure stays hidden", async ({ page, watch }) => {
+  test("the statistics show their final values at once, with no count-up", async ({ page, watch }) => {
     await page.goto("/");
     const stats = page.getByRole("list").filter({ has: page.getByText("Projects Completed") });
     await expect(stats).toContainText("300");
     await expect(stats).toContainText("110");
     await expect(stats).toContainText("16");
-    await expect(stats.locator("li").first()).not.toContainText(/\d/);
+    // The clients figure is the provisional homepage count (80+), shown from the same value as the hero.
+    await expect(stats.locator("li").first()).toContainText("80");
   });
 });

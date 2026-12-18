@@ -8,7 +8,7 @@ async function openHome(page: Page) {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
   // The navbar-ready flag is set about 1.8 s into the hero intro. The lock is set only after hydration, so it can be missed.
-  await page.waitForFunction(() => document.documentElement.hasAttribute("data-intro-done"));
+  await page.waitForFunction(() => document.documentElement.hasAttribute("data-intro-done") && !document.documentElement.hasAttribute("data-intro-lock"));
 }
 
 // Records each curtain phase, so a test can check the order: covering, revealing, idle.
@@ -142,11 +142,12 @@ test.describe("hover and focus states", () => {
     const label = link.locator('[class*="track"]').first();
     const arrow = link.locator('[class*="arrowTrack"]').first();
     const up = "matrix(1, 0, 0, 1, 0, -56)";
+    const rest = "matrix(1, 0, 0, 1, 0, 0)";
     await expect(label).toHaveCSS("transform", "none");
     await expect(arrow).toHaveCSS("transform", up);
     await link.hover();
     await expect(label).toHaveCSS("transform", up);
-    await expect(arrow).toHaveCSS("transform", "none");
+    await expect(arrow).toHaveCSS("transform", rest);
     await page.mouse.move(1, 1);
     await expect(label).toHaveCSS("transform", "none");
     await expect(arrow).toHaveCSS("transform", up);
