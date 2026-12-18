@@ -27,7 +27,11 @@ export default function ServicesPage() {
         introWidth={servicesHero.introWidth}
         ctaCellWidth={servicesHero.ctaCellWidth}
         shade
+        shadeTone="gradient"
         gridLines
+        entrance
+        entranceDelay={0.13}
+        ctaTone="footer"
       />
       <ServicesEcosystem />
       <ServiceShowcase items={serviceOverviewItems} />

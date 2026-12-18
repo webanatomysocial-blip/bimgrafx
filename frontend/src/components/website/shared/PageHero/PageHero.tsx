@@ -27,11 +27,17 @@ type PageHeroProps = {
   introWidth?: string;
   /** Desktop width of the CTA's label cell (1200px and up). Default 284px. The arrow cell stays 52px. */
   ctaCellWidth?: string;
+  /** footer: the white CTA (white cells, #0a0a0a label), as the Services reference. Default: the light grey cells. */
+  ctaTone?: "default" | "footer";
   /** On load (measured on the reference): the photo settles from 130% to 100% scale, and the title and intro rise 80px,
    *  both on an expo ease-out of about 2.05 s starting after 0.38 s. The CTA does not move. Off by default. */
   entrance?: boolean;
+  /** Seconds before the entrance starts. Default 0.38 (About). Services starts earlier, as its reference does. */
+  entranceDelay?: number;
   /** About only: a 36% black shade over the photo, as the reference darkens it. */
   shade?: boolean;
+  /** flat: one 36% shade. gradient: 12% at the top to 36% at the bottom (Services, measured on the reference). */
+  shadeTone?: "flat" | "gradient";
   /** About only: the five content-lane lines over the photo (white at 20%, as the reference). */
   gridLines?: boolean;
   /** About only: between 1024px and 1199px the band grows with the viewport (reference: 613px at 1100, 642px at 1199). */
@@ -50,8 +56,11 @@ export function PageHero({
   titleFit,
   introWidth,
   ctaCellWidth,
+  ctaTone = "default",
   entrance = false,
+  entranceDelay = 0.38,
   shade = false,
+  shadeTone = "flat",
   gridLines = false,
   fluidBand = false,
 }: PageHeroProps) {
@@ -68,6 +77,8 @@ export function PageHero({
       : {}),
     ...(introWidth ? { "--hero-intro-width": introWidth } : {}),
     ...(ctaCellWidth ? { "--hero-cta-cell": ctaCellWidth } : {}),
+    // The footer tone reads its label width from --cta-label-width (default 224px); the hero keeps its own cell width.
+    ...(ctaCellWidth && ctaTone === "footer" ? { "--cta-label-width": ctaCellWidth } : {}),
   } as CSSProperties;
 
   useGSAP(
@@ -79,16 +90,16 @@ export function PageHero({
       const lead = root.querySelector("p");
       gsap
         .timeline({ defaults: { duration: 2.05, ease: "expo.out" } })
-        .fromTo(photo, { scale: 1.3 }, { scale: 1 }, 0.38)
-        .fromTo([heading, lead], { y: 80 }, { y: 0 }, 0.38);
+        .fromTo(photo, { scale: 1.3 }, { scale: 1 }, entranceDelay)
+        .fromTo([heading, lead], { y: 80 }, { y: 0 }, entranceDelay);
     },
-    { scope: sectionRef, dependencies: [entrance, reduced], revertOnUpdate: true },
+    { scope: sectionRef, dependencies: [entrance, entranceDelay, reduced], revertOnUpdate: true },
   );
 
   return (
     <section ref={sectionRef} className={joinClasses(styles.hero, entrance && styles.entrance, fluidBand && styles.fluid)} aria-labelledby={titleId} style={fitStyle}>
       <Image src={image} alt="" fill priority sizes="100vw" className={styles.image} />
-      {shade ? <span aria-hidden="true" className={styles.shade} /> : null}
+      {shade ? <span aria-hidden="true" className={joinClasses(styles.shade, shadeTone === "gradient" && styles.shadeGradient)} /> : null}
       {gridLines ? <ArchitecturalGrid variant="brand" /> : null}
       <div className={styles.inner}>
         <div className={styles.copy}>
@@ -97,7 +108,7 @@ export function PageHero({
           </h1>
           <p className={styles.intro}>{intro}</p>
         </div>
-        <Button href={ctaHref} className={styles.cta}>
+        <Button href={ctaHref} tone={ctaTone === "footer" ? "footer" : "default"} className={styles.cta}>
           {ctaLabel}
         </Button>
       </div>

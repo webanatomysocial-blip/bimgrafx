@@ -44,6 +44,11 @@
   pointer-events: none;
 }
 
+/* Services: lighter at the top, as the reference (measured by brightness on the settled hero). */
+.shadeGradient {
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.36));
+}
+
 .inner {
   position: absolute;
   inset: 0;

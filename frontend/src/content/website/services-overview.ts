@@ -9,7 +9,7 @@ export const servicesHero = {
   ctaLabel: "Our Work",
   ctaHref: "/projects",
   image: "/assets/services/overview/hero.webp",
-  titleFit: { fontSize: "183px", letterSpacing: "-12.8px", lineHeight: "165px" },
+  titleFit: { fontSize: "185px", letterSpacing: "-12.8px", lineHeight: "165px", offsetTop: "-1px" }, // reference: glyphs 660 x 140 at 1440
   introWidth: "520px",
   ctaCellWidth: "280px",
 };
