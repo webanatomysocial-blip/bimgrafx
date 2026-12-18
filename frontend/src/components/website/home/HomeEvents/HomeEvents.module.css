@@ -209,9 +209,9 @@
   bottom: 20px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   height: 44px;
-  padding: 0 16px;
+  padding: 0 14px;
   background: var(--bgx-color-white);
   color: var(--bgx-color-ink);
   font-family: var(--bgx-font-heading);
@@ -221,6 +221,12 @@
   letter-spacing: 0.52px;
   text-transform: uppercase;
   text-decoration: none;
+}
+
+/* Measured on the reference: a 247 x 44 white block 84px from the photo's left and 20px from its bottom, a 24px glyph
+   14px in, 10px before the Poppins 500 13px label. Without a CMS URL it is inactive. */
+.instagram[aria-disabled="true"] {
+  cursor: default;
 }
 
 /* Below 1200px the reference stacks the copy, the tabs, a full-width 260px photo and then the event row, which keeps its date column. */

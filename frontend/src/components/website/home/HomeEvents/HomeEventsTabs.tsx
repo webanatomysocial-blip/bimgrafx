@@ -101,12 +101,19 @@ export function HomeEventsTabs({
           sizes="(max-width: 1199px) 100vw, 416px"
           className={styles.image}
         />
+        {/* The overlay is always shown. It links only to the Instagram URL in the CMS settings; without one it is inactive
+            (no guessed link). */}
         {instagramHref ? (
           <a href={instagramHref} className={styles.instagram} target="_blank" rel="noopener noreferrer">
             <Image src="/assets/icons/social/instagram.svg" alt="" width={24} height={24} unoptimized />
             <span>{instagramLabel}</span>
           </a>
-        ) : null}
+        ) : (
+          <span className={styles.instagram} aria-disabled="true">
+            <Image src="/assets/icons/social/instagram.svg" alt="" width={24} height={24} unoptimized />
+            <span>{instagramLabel}</span>
+          </span>
+        )}
       </div>
     </>
   );
