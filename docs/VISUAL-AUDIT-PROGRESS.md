@@ -190,7 +190,7 @@ Page height, hero height, title size, section tops and overflow were compared wi
 5. Journey touch gestures: not tested on a touch device emulation.
 6. Mobile Vision behaviour and the Vision sticky copy below 1200 px: not measured.
 7. Frame-by-frame 60 fps recordings and side-by-side videos: not produced. Frame sheets for the Office effect (seven positions, both sites) are in `scratchpad/about2/office-frames/office-compare-sheet.png`.
-8. Production build with the API up, full E2E regression, and console and hydration check on production: not run this round. The About spec (7 tests) passes in dev.
+8. Production build with the API up: passed (`NEXT_DIST_DIR=.next-prod BACKEND_URL=http://127.0.0.1:5100`, exit 0, no warnings; the test API on 5100 was stopped afterward). Not run: production E2E, console and hydration check on the production build. Dev results: About spec 7 of 7; full E2E 125 passed, 1 failed (`services.spec.ts:30`, `data-index` removed in `acdc7d2`, outside About), 13 skipped.
 9. Responsive screenshot comparison at each of the nine widths: measured geometry only, no pixel diffs.
 10. Leader portrait resolution: the sources are 363 to 381 px, the same files the reference serves (its originals are no larger). At 1024 they are shown at 968 px, about 2.7 times native, so they soften. Needs higher-resolution originals from the client.
 
