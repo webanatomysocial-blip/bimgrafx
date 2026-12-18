@@ -65,13 +65,14 @@
 
 /* Hover and focus: the label rolls up and the arrow rolls down by one box and gap (56px). Leaving reverses it.
    The filled CTA uses this; plain links use the .link rules below. */
-.button:is(a, button):hover .track,
-.button:is(a, button):focus-visible .track {
+/* The span covers a planned route (not clickable). It keeps the roll, as the reference keeps it on its planned CTAs. */
+.button:is(a, button, span):hover .track,
+.button:is(a, button, span):focus-visible .track {
   transform: translateY(calc(-1 * (var(--bgx-button-height) + var(--bgx-cta-split-gap))));
 }
 
-.button:is(a, button):hover .arrowTrack,
-.button:is(a, button):focus-visible .arrowTrack {
+.button:is(a, button, span):hover .arrowTrack,
+.button:is(a, button, span):focus-visible .arrowTrack {
   transform: translateY(0);
 }
 
