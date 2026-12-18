@@ -22,16 +22,43 @@ type ButtonProps = {
 
 export function Button({ href, arrow = true, tone = "default", variant = "filled", onClick, className, children }: ButtonProps) {
   const classes = joinClasses("type-button", styles.button, variant === "link" && styles.link, tone === "footer" && styles.footer, tone === "inverse" && styles.inverse, className);
+  const split = variant !== "link";
   const arrowSrc = variant !== "link" ? "/assets/icons/cta-arrow.svg" : tone === "inverse" ? "/assets/icons/cta-arrow-light.svg" : "/assets/icons/cta-arrow-text.svg";
-  const content = (
+  // Filled CTA: two identical boxes per cell (see Button.module.css). The second copy is hidden from assistive technology.
+  const arrowImage = (
+    <Image src={arrowSrc} alt="" width={variant === "link" ? 18 : 20} height={variant === "link" ? 18 : 20} unoptimized className={styles.arrowIcon} />
+  );
+  const content = split ? (
+    <>
+      <span className={styles.label}>
+        <span className={styles.track}>
+          <span className={styles.box}>
+            <span className={styles.face}>{children}</span>
+          </span>
+          <span className={styles.box} aria-hidden="true">
+            <span className={styles.face}>{children}</span>
+          </span>
+        </span>
+      </span>
+      {arrow ? (
+        <span className={styles.arrow}>
+          <span className={styles.arrowTrack}>
+            {/* Original reference vector (sprite symbol 2047441354), stroke #222a35. Both boxes are identical. */}
+            <span className={styles.arrowBox} aria-hidden="true">{arrowImage}</span>
+            <span className={styles.arrowBox} aria-hidden="true">{arrowImage}</span>
+          </span>
+        </span>
+      ) : null}
+    </>
+  ) : (
     <>
       <span className={styles.label}>
         <span className={styles.face}>{children}</span>
       </span>
       {arrow ? (
         <span className={styles.arrow} aria-hidden="true">
-          {/* Original reference vector (sprite symbol 2047441354). Filled CTA: stroke #222a35. Plain link: stroke #0a0a0a (cta-arrow-text.svg), or white on dark (cta-arrow-light.svg). */}
-          <Image src={arrowSrc} alt="" width={variant === "link" ? 18 : 20} height={variant === "link" ? 18 : 20} unoptimized className={styles.arrowIcon} />
+          {/* Plain link: stroke #0a0a0a (cta-arrow-text.svg), or white on dark (cta-arrow-light.svg). */}
+          {arrowImage}
         </span>
       ) : null}
     </>

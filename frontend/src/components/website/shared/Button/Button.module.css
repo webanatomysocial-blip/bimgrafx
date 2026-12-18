@@ -23,7 +23,9 @@
   color: var(--bgx-color-secondary-brand);
 }
 
-/* The label sits in a clipped 52px cell. Only the top layer shows on the reference, so there is no second copy here. */
+/* Split CTA: each cell clips a column of two identical 52px boxes with a 4px gap, which shows the section behind.
+   At rest the label shows the top box and the arrow shows the bottom box. On hover the label moves up and the arrow moves
+   down, so the two seams cross the button in opposite directions. Both rest states look the same. */
 .label {
   position: relative;
   display: block;
@@ -31,7 +33,26 @@
   height: var(--bgx-button-height);
   overflow: hidden;
   white-space: nowrap;
+}
+
+.track,
+.arrowTrack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bgx-cta-split-gap);
+  transition: transform var(--bgx-duration-cta-split) var(--bgx-ease-cta-split);
+}
+
+.box,
+.arrowBox {
+  display: block;
+  height: var(--bgx-button-height);
   background: var(--cta-bg, var(--bgx-color-button));
+}
+
+.arrowBox {
+  display: grid;
+  place-items: center;
 }
 
 .face {
@@ -42,19 +63,27 @@
   box-sizing: border-box;
 }
 
-/* Hover enters only, as on the reference: the label starts 56px below its cell and settles (fitted to reference frames, see tokens).
-   Leaving does nothing. Filled CTA only: the .link rules below replace this for plain links. */
-.button:is(a, button):hover .face,
-.button:is(a, button):focus-visible .face {
-  animation: cta-enter var(--bgx-duration-cta-enter) var(--bgx-ease-cta-enter);
+/* Hover and focus: the label rolls up and the arrow rolls down by one box and gap (56px). Leaving reverses it.
+   The filled CTA uses this; plain links use the .link rules below. */
+.button:is(a, button):hover .track,
+.button:is(a, button):focus-visible .track {
+  transform: translateY(calc(-1 * (var(--bgx-button-height) + var(--bgx-cta-split-gap))));
 }
 
-@keyframes cta-enter {
-  from {
-    transform: translateY(56px);
-  }
-  to {
-    transform: translateY(0);
+.button:is(a, button):hover .arrowTrack,
+.button:is(a, button):focus-visible .arrowTrack {
+  transform: translateY(0);
+}
+
+/* Rest: the arrow shows its bottom box, the same as the label's top box. */
+.arrowTrack {
+  transform: translateY(calc(-1 * (var(--bgx-button-height) + var(--bgx-cta-split-gap))));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .arrowTrack {
+    transition: none;
   }
 }
 
@@ -73,11 +102,12 @@
 }
 
 .arrow {
-  display: grid;
-  place-items: center;
+  position: relative;
+  display: block;
   flex: 0 0 auto;
   width: var(--bgx-button-height);
-  background: var(--cta-bg, var(--bgx-color-button));
+  height: var(--bgx-button-height);
+  overflow: hidden;
 }
 
 /* The reference filled CTA arrow is the cta-arrow vector at 20px (its glyph measures 15 x 11.7px). Static: no change on hover. */
@@ -118,6 +148,7 @@
 
 .link .arrow {
   width: 18px;
+  height: 18px;
   align-self: center;
   overflow: hidden;
   background: none;

@@ -131,8 +131,10 @@
   --bgx-ease-link-enter: cubic-bezier(0.3, 0.9, 0.3, 1);
   /* Filled CTA roll: the label copy starts 56px below its cell (reference copies 56px apart, all filled buttons). Fit to the
      reference per-frame samples at 440ms (RMS 0.5px); the previous 525ms, 52px curve was about 6px off at 100ms. */
-  --bgx-duration-cta-enter: 440ms;
-  --bgx-ease-cta-enter: cubic-bezier(0.25, 0.1, 0.2, 1);
+  /* Split CTA (shared Button): the label and arrow roll by one 52px box plus a 4px gap, in opposite directions. Brief value, not the reference's fitted 440ms. */
+  --bgx-duration-cta-split: 380ms;
+  --bgx-ease-cta-split: cubic-bezier(0.22, 1, 0.36, 1);
+  --bgx-cta-split-gap: 4px;
   --bgx-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --bgx-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 

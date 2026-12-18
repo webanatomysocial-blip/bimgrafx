@@ -7,7 +7,8 @@ const CURTAIN = "[data-page-transition]";
 async function openHome(page: Page) {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  await page.waitForFunction(() => !document.documentElement.hasAttribute("data-intro-lock"));
+  // The navbar-ready flag is set about 1.8 s into the hero intro. The lock is set only after hydration, so it can be missed.
+  await page.waitForFunction(() => document.documentElement.hasAttribute("data-intro-done"));
 }
 
 // Records each curtain phase, so a test can check the order: covering, revealing, idle.
@@ -134,20 +135,21 @@ test.describe("hover and focus states", () => {
     await expect(link).toHaveCSS("text-decoration-line", "underline");
   });
 
-  test("the CTA label settles into place on hover and does not reverse on leave", async ({ page, watch }) => {
+  test("the CTA label rolls up and the arrow rolls down on hover, and both reverse on leave", async ({ page, watch }) => {
     await openHome(page);
     const link = page.getByRole("link", { name: "Start a Project" });
-    // The label is the face inside the label cell. The reference starts it 52px below and settles, with no reverse on leave.
-    const face = link.locator("span").nth(1);
-    const running = () => face.evaluate((el) => el.getAnimations().length);
-    expect(await running()).toBe(0);
+    // Split CTA: the label track rolls up by one box and gap (56px), the arrow track rolls down by the same amount.
+    const label = link.locator('[class*="track"]').first();
+    const arrow = link.locator('[class*="arrowTrack"]').first();
+    const up = "matrix(1, 0, 0, 1, 0, -56)";
+    await expect(label).toHaveCSS("transform", "none");
+    await expect(arrow).toHaveCSS("transform", up);
     await link.hover();
-    await expect.poll(running).toBeGreaterThan(0);
-    await expect.poll(() => face.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+    await expect(label).toHaveCSS("transform", up);
+    await expect(arrow).toHaveCSS("transform", "none");
     await page.mouse.move(1, 1);
-    await page.waitForTimeout(700);
-    expect(await running()).toBe(0);
-    await expect(face).toHaveCSS("transform", "none");
+    await expect(label).toHaveCSS("transform", "none");
+    await expect(arrow).toHaveCSS("transform", up);
   });
 
   test("the boxed plus turns on hover and returns on leave", async ({ page, watch }) => {
@@ -171,10 +173,8 @@ test.describe("hover and focus states", () => {
     }
     await expect(link).toBeFocused();
     await expect(link).toHaveAttribute("href", "/contact");
-    // Keyboard focus plays the same settle as hover.
-    const face = link.locator("span").nth(1);
-    await expect.poll(() => face.evaluate((el) => el.getAnimations().length)).toBeGreaterThan(0);
-    await expect.poll(() => face.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+    // Keyboard focus plays the same roll as hover.
+    await expect(link.locator('[class*="track"]').first()).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, -56)");
   });
 });
 
