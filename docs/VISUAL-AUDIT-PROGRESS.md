@@ -500,3 +500,21 @@ Measured and corrected:
 Checks: typecheck and lint pass; Services and homepage E2E 28 of 28 on the dev target and 28 of 28 on the production target (after rebuilding the frontend with `BACKEND_URL` set); production build passes; zero console errors or warnings on `/services` and `/` at 1440 and 390.
 
 Open (see the Services doc): cold, refresh and back/forward hero timing; Our Work hover roll; ecosystem keyboard, touch and rapid movement; Industries overlay strength; footer and frame height below 1200; header; recordings at 60 fps; the uncommitted `backend/tests/visual-audit/reference-content.ts` (origin not confirmed).
+
+### Closing pass (commit `de15923`, accepted)
+
+Accepted by the owner. Layouts, animations and interactions in `de15923` are preserved; no further Services page changes until the final visual audit. Hero cold, refresh and upward photo transitions are now measured (see the Services doc). Added: ecosystem translucency (rest 0.6 to 1 over 0.5 s), Services-only hero text inset at 430, 600 and 820 px (reference 15, 26, 17 px). Scratch recordings are kept until the final audit is approved.
+
+## Final website audit backlog
+
+Items the owner asked to record for the final visual audit. None is blocking the Project Delivery page.
+
+| # | Item | Measured now | Needed to close |
+|---|---|---|---|
+| B1 | Mobile ServiceShowcase pitch | Local 900 px per photo; reference 844 px at 390 px wide (equals viewport height). 56 px per service, about 500 px over nine photos. Shared with the homepage | Decide fixed or viewport-based pitch; then verify the nine transitions at 390 and 768 px, both sites and both scroll directions |
+| B2 | Mobile Offices and footer positions | Offices label 16004 vs 16047 at 1199 (43 px); 15948 vs 15993 at 390 (45 px); footer follows. Desktop footer 11 px lower, separate decision (460 px shared frame) | Compare at 390, 768 and 1199 after B1 is decided, since the showcase height moves these |
+| B3 | Production navigation speed | Client navigation to Services: reference first frame 116 ms; local 419 to 435 ms on the dev server | Rebuild production (`BACKEND_URL` set, API running) and rerun `hero-timeline.mjs --mode nav` for both sites |
+| B4 | Hero shade overlay timing | Reference overlay rises 0 to 0.6 with the entrance; local gradient is constant. The probe reads the wrong element, so no timeline exists | Fix the shade selector in `hero-timeline.mjs`, record both sites, then decide whether the local overlay should animate |
+| B5 | Production build and E2E regression | Last production E2E 28 of 28 was before `de15923`. Dev E2E 28 of 28 and typecheck and lint pass after it | Build with `NEXT_DIST_DIR=.next-prod BACKEND_URL=http://127.0.0.1:5100` with the test API running; run the production E2E target; record results |
+
+Scratch recordings and measurement outputs stay in `/private/tmp/claude-501/s/780756726310/scratchpad/` until the final audit is approved.

@@ -145,4 +145,4 @@ Scratch output is in `/private/tmp/claude-501/s/780756726310/scratchpad/`, not c
 - `ecosystem/`: 25 fps webm of pointer entry and exit, with the panel and logo measurements.
 - `resp-matrix.txt`: earlier responsive landmarks (before the closing-pass inset fix; superseded by the table above).
 
-These files are disposable. Delete them once the numbers above are accepted.
+Kept until the final visual audit is approved. Do not delete them before then.
