@@ -1,7 +1,8 @@
-/* Services only. The reference label sits 184px from the section top at 1200px and up (the default is 144px).
-   The 460px frame is fixed, so the extra 40px comes out of the bottom and the footer does not move. */
+/* Services only. At 1440 the reference OFFICES label box is at y 12836, 253px below the bottom of the Industries photos (12583).
+   With the Industries section's 120px bottom padding, the offices section needs 133px of top padding (the default is 144px).
+   The 460px frame is fixed, so the difference comes out of the bottom and the footer does not move. */
 @media (min-width: 1200px) {
   .services > section {
-    padding-top: 184px;
+    padding-top: 133px;
   }
 }
