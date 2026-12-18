@@ -9,7 +9,9 @@ import styles from "./AboutTimeline.module.css";
 
 // One click moves one card in 450 ms with cubic-bezier(0.22, 1, 0.36, 1) (brief). Dragging follows the pointer; on release
 // the track moves to the nearest card, and a quarter of a card counts as the next one. There is no autoplay.
-const STEP_MS = 450;
+// Reference (measured on Next clicks): one card step (364px) takes about 1.06s on cubic-bezier(0.22, 1, 0.36, 1), after a
+// short start delay. Dragging follows the pointer 1:1 and snaps to the nearest card on release, as the reference does.
+const STEP_MS = 1060;
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const DRAG_SNAP = 0.25;
 

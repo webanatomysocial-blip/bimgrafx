@@ -9,6 +9,7 @@ import { officePreview } from "@/content/website";
 import styles from "./OfficePreview.module.css";
 
 // A photo that opens from a centred window to full width as the visitor scrolls past it (scroll-linked clip-path, measured on the reference).
+// Reference (measured): the clip runs for 296px of scroll, from 2904 to 3200 at 1440px, on a power3 in-out curve.
 export function OfficePreview() {
   const stageRef = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
@@ -25,7 +26,7 @@ export function OfficePreview() {
         return;
       }
       gsap
-        .timeline({ scrollTrigger: { trigger: stage, start: "top top", end: "+=300", scrub: true } })
+        .timeline({ scrollTrigger: { trigger: stage, start: "top top", end: "+=296", scrub: true } })
         .fromTo(media, { clipPath: "inset(230px 26.7265% 230px 26.7265%)" }, { clipPath: "inset(0px 0% 0px 0%)", ease: "power3.inOut", duration: 1 }, 0)
         .fromTo(tag, { autoAlpha: 1 }, { autoAlpha: 0, ease: "none", duration: 0.25 }, 0);
     },
