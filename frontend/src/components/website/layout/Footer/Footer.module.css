@@ -37,6 +37,11 @@
   margin-top: 52px;
 }
 
+/* Below 1200px the aside stacks under the button. From 1200px it sits in the right half, level with the headline. */
+.ctaAside {
+  margin-top: 52px;
+}
+
 /* 2. Navigation. Heading top 659px from the footer top; the brand strip starts 145px after the last link. */
 .navigation {
   position: relative;
@@ -137,6 +142,17 @@
   pointer-events: none;
 }
 
+/* Brief: the boxed icon turns solid terracotta on hover and focus. */
+.backToTop:hover .backIcon,
+.backToTop:focus-visible .backIcon {
+  background: #c45e2c;
+}
+
+.backToTop:hover .backIcon::after,
+.backToTop:focus-visible .backIcon::after {
+  border-color: #c45e2c;
+}
+
 .backIcon .backArrow {
   display: block;
   width: 18px;
@@ -235,6 +251,15 @@
 @media (min-width: 1200px) {
   .cta {
     padding: 147px 32px 128px;
+  }
+
+  /* Reference: "Back to top" at x 808 on the 49% line (the newsletter form that sits under it is not built). */
+  .ctaAside {
+    position: absolute;
+    top: 147px;
+    left: 49%;
+    margin-top: 0;
+    padding-left: 40px;
   }
 
   .headline {

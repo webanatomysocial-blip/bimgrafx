@@ -7,7 +7,7 @@ import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid
 import { Button } from "@/components/website/shared/Button/Button";
 import { Container } from "@/components/website/shared/Container/Container";
 import { footerBrands } from "@/content/website/brands";
-import { footerBuildingTypes, footerLegalLinks, footerServiceLinks, siteNavigation } from "@/content/website/navigation";
+import { footerBuildingTypes, footerDisciplines, footerLegalLinks, footerServiceLinks, siteNavigation } from "@/content/website/navigation";
 import { footerCopy } from "@/content/website/section-copy";
 import { followListFor } from "@/content/website/social-icons";
 import type { NavItem } from "@/content/website/types";
@@ -42,6 +42,10 @@ export async function Footer() {
             {footerCopy.ctaLabel}
           </Button>
         </div>
+        {/* Right half of the band (from the 49% line). The newsletter form is not built (standing decision), so only the link sits here. */}
+        <div className={styles.ctaAside}>
+          <BackToTop />
+        </div>
       </section>
 
       <div className={styles.navigation}>
@@ -69,6 +73,17 @@ export async function Footer() {
             </div>
 
             <div className={styles.column}>
+              <p className={styles.label}>Disciplines</p>
+              <ul className={styles.list}>
+                {footerDisciplines.map((discipline) => (
+                  <li key={discipline} className={styles.text}>
+                    {discipline}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={styles.column}>
               <p className={styles.label}>Follow</p>
               <ul className={styles.list}>
                 {follow.map((item) => (
@@ -83,10 +98,6 @@ export async function Footer() {
                   </li>
                 ))}
               </ul>
-            </div>
-
-            <div className={styles.column}>
-              <BackToTop />
             </div>
           </div>
         </div>

@@ -60,6 +60,17 @@ export const siteNavigation: readonly NavItem[] = [
   { label: "Contact", href: liveHref("/contact") },
 ];
 
+/** Footer "Disciplines" list (reference). Not linked: no discipline pages are approved. */
+export const footerDisciplines: readonly string[] = [
+  "Architecture",
+  "Interior Design",
+  "MEP",
+  "Structure",
+  "Visualization",
+  "AV/IT",
+  "Landscape",
+];
+
 /** Footer "Our Edge" list of building types. Not linked: no building-type pages are approved. */
 export const footerBuildingTypes: readonly string[] = [
   "Aviation",
