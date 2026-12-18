@@ -217,6 +217,34 @@
   margin-top: 40px;
 }
 
+/* Horizontal dividers, measured on the reference at 1440px (desktop only; mobile was not measured for them):
+   the nav band's top edge is #313131 and runs to x 1384; the line above the legal row is #262626, 28px above its text, and runs to x 1352. */
+@media (min-width: 1200px) {
+  .navigation::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% - 56px);
+    height: 1px;
+    background: #313131;
+  }
+
+  .legal {
+    position: relative;
+  }
+
+  .legal::before {
+    content: "";
+    position: absolute;
+    top: -28px;
+    left: 0;
+    width: calc(100% - 88px);
+    height: 1px;
+    background: #262626;
+  }
+}
+
 .services li :is(a, span) {
   color: var(--bgx-color-text-on-dark-soft);
 }
