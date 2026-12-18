@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/animation/gsap";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
@@ -60,16 +61,31 @@ export function LeaderGrid({ people }: { people: AboutPerson[] }) {
     <ul ref={listRef} className={styles.leaderGrid}>
       {people.map((person) => (
         <li key={person.name} className={styles.leader}>
-          <div className={styles.leaderPhoto} data-leader-photo>
-            <Image src={person.image} alt={person.name} fill sizes="324px" className={styles.photo} />
-          </div>
-          <div className={styles.leaderInfo} data-leader-caption>
-            <p className={styles.name}>{person.name}</p>
-            <p className={styles.role}>{person.role}</p>
-            {person.location ? <p className={`${styles.role} ${styles.location}`}>{person.location}</p> : null}
-          </div>
+          {person.profileSlug ? (
+            <Link href={`/team/${person.profileSlug}`} className={styles.leaderLink}>
+              <LeaderBody person={person} />
+            </Link>
+          ) : (
+            <LeaderBody person={person} />
+          )}
         </li>
       ))}
     </ul>
+  );
+}
+
+// Photo and caption. The reveal targets (data-leader-photo, data-leader-caption) sit inside, so a link wrapper changes nothing.
+function LeaderBody({ person }: { person: AboutPerson }) {
+  return (
+    <>
+      <div className={styles.leaderPhoto} data-leader-photo>
+        <Image src={person.image} alt={person.name} fill sizes="324px" className={styles.photo} />
+      </div>
+      <div className={styles.leaderInfo} data-leader-caption>
+        <p className={styles.name}>{person.name}</p>
+        <p className={styles.role}>{person.role}</p>
+        {person.location ? <p className={`${styles.role} ${styles.location}`}>{person.location}</p> : null}
+      </div>
+    </>
   );
 }

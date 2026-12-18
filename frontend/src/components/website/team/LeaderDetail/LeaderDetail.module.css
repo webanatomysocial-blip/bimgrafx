@@ -1,0 +1,160 @@
+/* Leader biography page. Measured on the reference (inner-team-page) at 1440 x 900: "Our Team" box at x 40, y 796, 64 px, so
+   its bottom sits 40 px above the photograph's bottom edge. The portrait is at y 983 (83 px below the photograph), 340 x 425.
+   The name sits 27 px below the portrait top, the role at 18 px, and the first bio paragraph 24 px with 28.8 px line height. */
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--bgx-color-surface-dark);
+  color: var(--bgx-color-white);
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* Unmeasured: a light shade, so the white title reads on the bright wall at the bottom left. Check against the reference. */
+.heroShade {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.18);
+}
+
+.heroInner {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 40px 40px;
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: var(--bgx-font-heading);
+  font-size: 64px;
+  line-height: 64px;
+  font-weight: var(--bgx-weight-semibold);
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-white);
+}
+
+.profile {
+  /* Bottom 80 px puts the shared Offices label at y 1632, as on the reference (the Offices block adds 144 px below the section). */
+  padding-block: 83px 80px;
+  overflow: clip;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  column-gap: 40px;
+  align-items: start;
+}
+
+.portrait {
+  position: relative;
+  width: 340px;
+  height: 425px;
+  margin: 0;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.copy {
+  padding-top: 27px;
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--bgx-font-heading);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--bgx-color-text);
+}
+
+.role {
+  margin: 0;
+  font-family: var(--bgx-font-heading);
+  font-size: 18px;
+  line-height: 23.4px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.045em;
+  color: var(--bgx-color-text-muted);
+}
+
+.bio {
+  margin-top: 21px;
+  max-width: 980px;
+}
+
+.bio p {
+  margin: 0;
+  font-family: var(--bgx-font-heading);
+  font-size: 24px;
+  line-height: 28.8px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.04em;
+  color: var(--bgx-color-text);
+}
+
+.bio p + p {
+  margin-top: 16px;
+}
+
+.bio p:first-child {
+  max-width: 840px;
+}
+
+/* Below 1200px the portrait stacks above the copy. Not measured on the reference at these widths. */
+@media (max-width: 1199px) {
+  .profile {
+    padding-block: 64px 120px;
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+
+  .portrait {
+    width: min(340px, 100%);
+    height: auto;
+    aspect-ratio: 340 / 425;
+  }
+
+  .copy {
+    padding-top: 0;
+  }
+
+  .bio p {
+    font-size: 20px;
+    line-height: 26px;
+  }
+}
+
+@media (max-width: 767px) {
+  .heroInner {
+    padding: 0 20px 32px;
+  }
+
+  .heroTitle {
+    font-size: 48px;
+    line-height: 52px;
+  }
+
+  .name {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}

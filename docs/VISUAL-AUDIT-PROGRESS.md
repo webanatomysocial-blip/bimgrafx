@@ -524,6 +524,25 @@ Checks: typecheck and ESLint pass. Dev E2E 39 of 39 (Project Delivery, Services,
 
 Process note: the production build script saved the wrapper shell PID instead of the node PID, so the first `kill` left the test API (`node dist/server.js`, started by this round) running. It was stopped by its PID (71529) before the E2E run. Future scripts should save `$!` from a direct `node` launch.
 
+## Round 13: About page completion (brief 233d, About)
+
+Scope: About and the new leader biography page. Round 9's open items are in the table below.
+
+Changed:
+- **Leader biography page** `/team/[slug]` (new). Typed data in `content/website/leaders.ts` (only Bhanu G has approved biography text, copied from the reference's inner team page). Only Bhanu's card on About and on the homepage links to it; the other leaders are not links. Unknown slugs are a real 404. `noindex` like the rest of About until approval. Layout measured against the reference at 1440: heading 796, portrait 983 (340 x 425), name 1010, role 1058, bio 1102 and 1234 (reference 1237), Offices label 1632 (reference 1632), page height 3346 (reference 3342). Team hero photo: `public/assets/about/team/team-hero.jpg`, downloaded from the reference (2048 x 1326).
+- **Story statement.** The words lost their spaces (the space sat inside each `inline-block` word span). Fixed. The statement fills columns 2 to 4 (1020 px at 1440, 1380 px at 1920), as the reference does, instead of a fixed 1000 px. Body 750 px. Measured: the statement box and the body box match the reference exactly at 1440 and 1920.
+- **Journey** now lines up at 1920 (1720) and 1024 (1190 against 1189). Vision's "Building better" heading matches at 1920 (2548) and 1024 (1876).
+
+Still open or accepted:
+- Leader captions below 1200 px stay (brief: keep names and roles on mobile). The reference shows none, so the Team section is 211 px taller at 1024.
+- Below 1200 the reference's page continues with no footer text; this site renders its footer, so the page is about 2100 px taller at 1024. Footer decision, not About.
+- Vision's "Mission" heading is 31 px lower at 1920 and 19 px lower at 1024. Not diagnosed.
+- Accordion height timing: the reference grows Mission from 665 to 804 px in about 0.4 s; local uses 350 ms. Not re-measured.
+- Offices block at 1920 sits about 160 px lower than the reference (shared frame; same decision as backlog B2).
+- Mobile Journey: the reference shows no previous and next controls at 390 px and its heading sits flush left. Kept the controls (brief) and the 20 px inset. Recorded as a difference.
+- Story body wraps "small-" at the end of line 2 at 1920; the reference wraps before "small-scale". Same width, different break. Not changed.
+- The team hero shade (0.18) is not measured against the reference.
+
 ## Final website audit backlog
 
 Items the owner asked to record for the final visual audit. None is blocking the Project Delivery page.

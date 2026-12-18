@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/website/shared/Button/Button";
 import { Reveal } from "@/components/animations/Reveal/Reveal";
 import { Container } from "@/components/website/shared/Container/Container";
@@ -25,16 +26,33 @@ export function HomeTeam() {
         <ul className={styles.grid}>
           {teamSection.leaders.map((leader) => (
             <li key={leader.name} className={styles.card}>
-              <div className={styles.photo}>
-                <Image src={leader.image} alt={leader.name} fill sizes="(max-width: 767px) 80vw, (max-width: 1199px) 50vw, 324px" className={styles.image} />
-              </div>
-              <p className={styles.name}>{leader.name}</p>
-              <p className={styles.role}>{leader.role}</p>
-              <p className={styles.location}>{leader.location}</p>
+              {/* Same rule as the About page: only leaders with a biography page are linked. */}
+              {leader.profileSlug ? (
+                <Link href={`/team/${leader.profileSlug}`} className={styles.cardLink}>
+                  <LeaderCardBody leader={leader} />
+                </Link>
+              ) : (
+                <LeaderCardBody leader={leader} />
+              )}
             </li>
           ))}
         </ul>
       </Container>
     </Section>
+  );
+}
+
+type TeamLeader = (typeof teamSection.leaders)[number];
+
+function LeaderCardBody({ leader }: { leader: TeamLeader }) {
+  return (
+    <>
+      <div className={styles.photo}>
+        <Image src={leader.image} alt={leader.name} fill sizes="(max-width: 767px) 80vw, (max-width: 1199px) 50vw, 324px" className={styles.image} />
+      </div>
+      <p className={styles.name}>{leader.name}</p>
+      <p className={styles.role}>{leader.role}</p>
+      <p className={styles.location}>{leader.location}</p>
+    </>
   );
 }

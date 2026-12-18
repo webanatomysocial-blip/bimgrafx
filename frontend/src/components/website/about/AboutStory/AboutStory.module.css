@@ -27,10 +27,9 @@
   grid-row: 1;
 }
 
-/* The reference wraps "has" to the second line, so the statement's box is about 1000px wide at 1440. */
+/* The statement fills grid columns 2 to 4 (reference: 1020px wide at 1440, 1380px at 1920; 4 and 3 lines). */
 .title {
   margin: 0;
-  max-width: 1000px;
   font-family: var(--bgx-font-ui);
   font-size: 42px;
   font-weight: var(--bgx-weight-semibold);
@@ -40,7 +39,7 @@
 }
 
 .body {
-  width: 740px;
+  width: 750px;
   max-width: 100%;
   margin: 24px 0 0;
   font-family: var(--bgx-font-ui);

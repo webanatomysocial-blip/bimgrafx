@@ -14,5 +14,6 @@ export * from "./insights";
 export * from "./projects";
 export * from "./services-overview";
 export * from "./about";
+export * from "./leaders";
 export * from "./project-delivery";
 export * from "./home";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/animation/gsap";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
@@ -65,10 +65,12 @@ export function AboutStory() {
           <div className={styles.copy}>
             <h2 ref={statementRef} className={styles.title}>
               {words.map((word, index) => (
-                <span key={index} data-word className={styles.word}>
-                  {word}
-                  {index < words.length - 1 ? " " : ""}
-                </span>
+                <Fragment key={index}>
+                  <span data-word className={styles.word}>
+                    {word}
+                  </span>
+                  {index < words.length - 1 ? " " : null}
+                </Fragment>
               ))}
             </h2>
             <p ref={bodyRef} className={styles.body}>

@@ -24,6 +24,25 @@ test.describe("about page", () => {
     await expect(mission).toHaveAttribute("aria-expanded", "true");
   });
 
+  test("Bhanu G opens his biography page; the other leaders are not links", async ({ page, watch }) => {
+    await page.goto("/about");
+    // The card's accessible name includes its role and location, so the link is found by its destination.
+    const bhanu = page.locator('a[href="/team/bhanu-g"]');
+    await expect(bhanu).toHaveCount(1);
+    await expect(page.locator('a[href="/team/srinivasa-m"], a[href="/team/venkata-s"], a[href="/team/sudheer-d"]')).toHaveCount(0);
+    await bhanu.click();
+    await expect(page).toHaveURL(/\/team\/bhanu-g$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Our Team", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Bhanu Sri Prakash Gejjala" })).toBeVisible();
+    await expect(page.getByText("Founder | CEO | Principal Architect")).toBeVisible();
+  });
+
+  test("an unknown leader page is a real 404", async ({ page, watch }) => {
+    watch.allow(/\/team\/not-a-leader$/, 404);
+    const response = await page.goto("/team/not-a-leader");
+    expect(response?.status()).toBe(404);
+  });
+
   test("loads its own images and never requests Framer", async ({ page, watch }) => {
     const external: string[] = [];
     page.on("request", (request) => {

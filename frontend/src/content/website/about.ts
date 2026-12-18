@@ -5,7 +5,8 @@
 // - Timeline and team bodies describe history and people as the reference states them; treat them as unconfirmed.
 
 // linkedin: the member's profile URL. Not yet supplied for any member, so the icon is shown but is not a link.
-export type AboutPerson = { name: string; role: string; location?: string; image: string; linkedin?: string };
+// profileSlug links the card to /team/[slug]. Only leaders with approved biography content (leaders.ts) carry it.
+export type AboutPerson = { name: string; role: string; location?: string; image: string; linkedin?: string; profileSlug?: string };
 
 export const aboutHero = {
   title: "About",
@@ -72,7 +73,7 @@ export const teamSection = {
   ctaLabel: "Join Our Team",
   ctaHref: "/careers",
   leaders: [
-    { name: "Bhanu G", role: "Founder, CEO & Principal Architect", location: "INDIA & UAE", image: "/assets/about/team/bhanu-g.webp" },
+    { name: "Bhanu G", role: "Founder, CEO & Principal Architect", location: "INDIA & UAE", image: "/assets/about/team/bhanu-g.webp", profileSlug: "bhanu-g" },
     { name: "Srinivasa M", role: "Director of Strategy & Operations", location: "USA", image: "/assets/about/team/srinivasa-m.webp" },
     { name: "Venkata S", role: "Chief Projects Officer", location: "INDIA & UAE", image: "/assets/about/team/venkata-s.webp" },
     { name: "Sudheer D", role: "Chief Operating Officer", location: "INDIA & UAE", image: "/assets/about/team/sudheer-d.webp" },

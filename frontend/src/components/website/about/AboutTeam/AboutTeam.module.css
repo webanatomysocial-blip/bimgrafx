@@ -343,3 +343,15 @@ a.linkedin:focus-visible .glyph {
     aspect-ratio: 324 / 397;
   }
 }
+
+/* Leader card with a biography page. Only the focus outline is added: the card does not change size or colour on hover. */
+.leaderLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.leaderLink:focus-visible {
+  outline: 2px solid var(--bgx-color-text);
+  outline-offset: 4px;
+}

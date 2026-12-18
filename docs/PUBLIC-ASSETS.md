@@ -264,3 +264,7 @@ Not from this folder: the Featured carousel cards come from the portfolio CMS. I
 - Four card icons, extracted from the reference's Framer symbol sprite as SVG: `public/assets/services/overview/icon-bim-grafx.svg`, `icon-design.svg`, `icon-academy.svg`, `icon-automation.svg`. Each is 32 by 32 on a 24-unit viewBox, stroke `rgb(76,68,63)`, stroke width 1.5. Shown in a 48 px box with `rgb(240,235,230)` fill.
 - Each SVG has one `xmlns` attribute on its root (a duplicate caused broken images earlier). Checked with `xmllint` and served as `image/svg+xml`.
 - Brand logos in the ecosystem reveal (`bimgrafx-logo-footer.png`, `samyog-logo.png`, `aec-sastra-logo.webp`, `inovaech-logo.webp`) are the existing local brand files. They are not links on the reference, so no destinations are recorded.
+
+## About team hero (leader biography page)
+
+- `frontend/public/assets/about/team/team-hero.jpg`: reference inner team page hero, downloaded from the Framer asset URL the reference serves, at width 2048 (2048 x 1326). Used on `/team/[slug]`.
