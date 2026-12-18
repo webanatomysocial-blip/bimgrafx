@@ -1,11 +1,11 @@
-import Image from "next/image";
 import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import { AnimatedLink } from "@/components/website/shared/AnimatedLink/AnimatedLink";
 import { Container } from "@/components/website/shared/Container/Container";
 import { SectionLabel } from "@/components/website/shared/SectionLabel/SectionLabel";
-import { Reveal } from "@/components/animations/Reveal/Reveal";
 import { teamSection } from "@/content/website";
 import { isUnbuiltRoute } from "@/lib/website/routes";
+import { FadeInBlock } from "./FadeInBlock";
+import { LeaderGrid } from "./LeaderGrid";
 import { TeamCardGrid } from "./TeamCardGrid";
 import styles from "./AboutTeam.module.css";
 
@@ -17,11 +17,14 @@ export function AboutTeam() {
       <ArchitecturalGrid variant="light" />
       <Container variant="wide" className={styles.inner}>
         <div className={styles.intro}>
-          <SectionLabel>{teamSection.label}</SectionLabel>
-          <h2 id="about-team-title" className={styles.title}>
-            {teamSection.title}
-          </h2>
-          <p className={styles.lead}>{teamSection.intro}</p>
+          {/* Reference: the label, heading and paragraph fade together; the join link is not part of the fade. */}
+          <FadeInBlock>
+            <SectionLabel>{teamSection.label}</SectionLabel>
+            <h2 id="about-team-title" className={styles.title}>
+              {teamSection.title}
+            </h2>
+            <p className={styles.lead}>{teamSection.intro}</p>
+          </FadeInBlock>
           <span className={styles.cta}>
             <AnimatedLink href={teamSection.ctaHref} disabled={joinUnbuilt}>
               {teamSection.ctaLabel}
@@ -30,32 +33,16 @@ export function AboutTeam() {
           </span>
         </div>
 
-        <Reveal>
-          <div className={styles.leaders}>
-            <SectionLabel className={styles.groupLabel}>Our Leaders</SectionLabel>
-            <ul className={styles.leaderGrid}>
-              {teamSection.leaders.map((person) => (
-                <li key={person.name} className={styles.leader}>
-                  <div className={styles.leaderPhoto}>
-                    <Image src={person.image} alt={person.name} fill sizes="324px" className={styles.photo} />
-                  </div>
-                  <div className={styles.leaderInfo}>
-                    <p className={styles.name}>{person.name}</p>
-                    <p className={styles.role}>{person.role}</p>
-                    {person.location ? <p className={`${styles.role} ${styles.location}`}>{person.location}</p> : null}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
+        {/* Reference: group labels stay at full opacity. The portraits and captions run their own reveal in LeaderGrid. */}
+        <div className={styles.leaders}>
+          <SectionLabel className={styles.groupLabel}>Our Leaders</SectionLabel>
+          <LeaderGrid people={teamSection.leaders} />
+        </div>
 
-        {/* The cards reveal one by one in TeamCardGrid, so only the group label uses the block reveal here. */}
+        {/* Cards reveal one by one in TeamCardGrid. */}
         {teamSection.groups.map((group, index) => (
           <div key={group.label} className={index === 0 ? styles.group : styles.groupNext}>
-            <Reveal>
-              <SectionLabel className={styles.groupLabel}>{group.label}</SectionLabel>
-            </Reveal>
+            <SectionLabel className={styles.groupLabel}>{group.label}</SectionLabel>
             <TeamCardGrid people={group.people} />
           </div>
         ))}
