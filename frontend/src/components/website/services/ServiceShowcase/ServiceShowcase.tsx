@@ -68,7 +68,7 @@ export function ServiceShowcase({
                 {/* Below the fold on every width (the stage starts after the list), so all photos stay lazy. */}
                 {/* next/image fill needs a relative parent; the sticky frame itself cannot be one. */}
                 <div className={styles.stageMedia}>
-                  <Image src={item.image} alt="" fill sizes="(min-width: 1200px) 679px, 100vw" loading="lazy" className={styles.stageImage} />
+                  <Image src={item.image} alt="" fill sizes="(min-width: 1200px) 50vw, 100vw" loading="lazy" className={styles.stageImage} />
                 </div>
               </div>
             ))}

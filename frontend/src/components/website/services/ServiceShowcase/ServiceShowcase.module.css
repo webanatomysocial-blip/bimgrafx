@@ -79,23 +79,28 @@
 .showcase {
   position: relative;
   display: grid;
-  grid-template-columns: 640px 679px;
+  /* Text column: half the container less the 40px gap. Photo column: the other half, to the right gutter (reference at 1280,
+     1440 and 1920: photo x 640 to 1239, 720 to 1399 and 960 to 1879). Proportional, so it scales with the viewport. */
+  grid-template-columns: calc(50% - 40px) minmax(0, 1fr);
   column-gap: 40px;
   align-items: start;
   margin-top: var(--service-showcase-top, 45px);
+  padding-bottom: var(--service-showcase-bottom, 0);
 }
 
-/* Filled button in the photo column, 80px below the last block (reference: 9867 after the last block at 9787). */
+/* Row 2, photo column: the reference's black band below the list, starting at the centre grid line, 80px below the last block
+   (reference: 9867 after the last block at 9787). The photo stage has released above it. */
 .endAction {
   --cta-label-width: 284px;
-  position: absolute;
-  top: 3680px;
-  left: 680px;
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  margin-top: 80px;
 }
 
 .list {
   margin: 0;
-  padding: 0 0 var(--service-showcase-bottom, 0);
+  padding: 0;
   list-style: none;
 }
 
@@ -171,15 +176,14 @@
   color: #ffffff;
 }
 
-/* Five 900px slots: four photos, and the last photo stays pinned for one more block before the section clips it.
-   The negative bottom margin keeps the grid row the height of the list. No overflow here, or the frames stop sticking. */
+/* The stage is as tall as the list (grid row 1). Each 900px frame sticks while its block scrolls, and the last frame releases at
+   the end of the last block, above the CTA row. No overflow here, or the frames stop sticking. */
 .stage {
   grid-column: 2;
   grid-row: 1;
-  align-self: start;
+  align-self: stretch;
   position: relative;
-  height: 4500px;
-  margin-bottom: -900px;
+  min-height: 0;
 }
 
 .stageFrame {
@@ -242,7 +246,8 @@
   }
 
   .endAction {
-    position: static;
+    grid-column: 1;
+    grid-row: auto;
     margin-top: 60px;
   }
 

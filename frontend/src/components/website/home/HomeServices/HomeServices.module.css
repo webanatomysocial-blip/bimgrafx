@@ -21,7 +21,8 @@
 .services {
   --service-heading-gap: 24px;
   --service-showcase-top: 80px;
-  --service-showcase-bottom: 132px;
+  /* The CTA row is the last row now (80px below the last block, 52px tall), then the 120px section padding: 172px to the section end. */
+  --service-showcase-bottom: 0px;
   /* The reference heading is 40px at 390, 768 and 1024 (the inner Services page keeps 54px and 34px). */
   --service-title-size: 40px;
   --service-title-size-narrow: 40px;
