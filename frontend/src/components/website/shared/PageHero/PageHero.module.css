@@ -59,7 +59,12 @@
   padding: 200px var(--bgx-page-padding) 20px;
 }
 
-/* Services (insetTop): the reference steps the text block down at 430, 600 and 820px. Other heroes leave the vars unset. */
+/* insetTop: the reference steps the text block down at 430, 600 and 820px (and up by about 20px at 320 to 429px).
+   Other heroes leave the vars unset. */
+@media (max-width: 429px) {
+  .inner { padding-top: calc(200px + var(--hero-inset-phone, 0px)); }
+}
+
 @media (min-width: 430px) and (max-width: 599px) {
   .inner { padding-top: calc(200px + var(--hero-inset-small, 0px)); }
 }
@@ -185,4 +190,9 @@
     width: auto;
     flex: 1 1 auto;
   }
+}
+
+/* introGap (reference: 12px between title and intro below 1200px in both measured heroes). */
+@media (max-width: 1199px) {
+  .intro { margin-top: var(--hero-intro-gap, 24px); }
 }

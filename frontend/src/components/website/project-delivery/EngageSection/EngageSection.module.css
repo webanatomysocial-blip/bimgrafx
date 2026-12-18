@@ -1,7 +1,7 @@
 /* Dark band measured on the reference (rgb 11 12 19), not one of the shared surface tokens. */
 .section {
   position: relative;
-  padding: 120px 0;
+  padding: 120px 0 138px;
   background: #0b0c13;
   color: var(--bgx-color-text-inverse);
 }
@@ -14,7 +14,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 40px;
+  gap: 30px;
   margin-left: 365px;
 }
 
@@ -47,10 +47,16 @@
   margin-right: 50px;
 }
 
+/* Reference: the button is 315 px wide (label cell 263 px plus the 52 px arrow), right-aligned in the header. */
+.cta > span:first-child {
+  width: 263px;
+}
+
+/* Grid layout top at document y 3740, so the cards pin from scroll 3600; the stage holds them to scroll 4100 (reference). */
 .stage {
   width: 1260px;
-  height: 1156px;
-  margin: 69px auto 0;
+  height: 1056px;
+  margin: 126px auto 0;
 }
 
 /* The card group is pinned at 140px from the top while the stage scrolls (reference). */
@@ -73,11 +79,13 @@
 .grid > li:nth-child(3) { grid-column: 1; grid-row: 2; }
 .grid > li:nth-child(4) { grid-column: 3; grid-row: 2; }
 
+/* The portrait grows from its top centre as the group rises (reference). */
 .photo {
   position: relative;
   grid-column: 2;
   grid-row: 1 / span 2;
   overflow: hidden;
+  transform-origin: 50% 0;
 }
 
 .photoImage {
@@ -92,7 +100,8 @@
   height: 270px;
   padding: 24px;
   border: 1px solid rgb(255 255 255 / 0.1);
-  background: rgb(255 255 255 / 0.025);
+  /* Opaque (reference: rgb 20 21 27 over the grid lines), so the architectural lines do not show through the card. */
+  background: #14151b;
   will-change: transform, opacity;
 }
 
@@ -128,7 +137,9 @@
   color: var(--bgx-color-text-inverse);
 }
 
+/* Reference: the description wraps to three lines (about 300px measure). */
 .cardBody {
+  max-width: 300px;
   margin: 0;
   font-family: var(--bgx-font-ui);
   font-size: 17px;

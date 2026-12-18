@@ -33,7 +33,8 @@ function DeliveryRow({ row }: { row: DeliveryRowContent }) {
       <div className={styles.media}>
         <Image src={row.image} alt="" fill sizes="(min-width: 1200px) 680px, 100vw" className={styles.image} />
       </div>
-      <Reveal className={styles.copy}>
+      {/* Reference (measured): the text group starts 40 px lower, waits about 0.22 s, then rises over 0.95 s (cubic ease-out). */}
+      <Reveal className={styles.copy} distance={40} delay={0.225} duration={0.95}>
         <h3 className={styles.title}>{row.title}</h3>
         <p className={styles.body}>{row.body}</p>
         {row.list ? (

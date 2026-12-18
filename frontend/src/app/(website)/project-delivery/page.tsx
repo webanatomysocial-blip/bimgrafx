@@ -23,6 +23,15 @@ export default function ProjectDeliveryPage() {
         ctaHref={projectDeliveryHero.ctaHref}
         image={projectDeliveryHero.image}
         titleFit={projectDeliveryHero.titleFit}
+        ctaCellWidth={projectDeliveryHero.ctaCellWidth}
+        ctaTone="footer"
+        ctaFluid
+        introWidth="600px"
+        insetTop={projectDeliveryHero.insetTop}
+        introGap={projectDeliveryHero.introGap}
+        shade
+        gridLines
+        imageParallax
       />
       <DeliveryRows />
       <EngageSection />

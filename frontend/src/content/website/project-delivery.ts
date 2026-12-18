@@ -10,6 +10,12 @@ export const projectDeliveryHero = {
   image: "/assets/project-delivery/hero.webp",
   // Fitted to the 680px copy width on the reference: 104px at -0.07em (measured from its text rectangle).
   titleFit: { fontSize: "104px", letterSpacing: "-0.07em", lineHeight: "125px", offsetTop: "10px" },
+  // Below 1200px the reference heading moves at the same bands as Services (-20 at 320 to 429, +21 at 430 to 599, +32 at 600 to 768,
+  // +23 at 769 to 1199) and its intro sits 12px under the heading (shared default 24px).
+  insetTop: { phone: "-20px", small: "21px", tablet: "32px", laptop: "23px" },
+  introGap: "12px",
+  // Reference CTA total is 25vw - 20px (340 at 1440, 317 at 1348). The shared button adds 56px to the label cell.
+  ctaCellWidth: "calc(25vw - 76px)",
 };
 
 export type DeliveryRowContent = {
@@ -18,7 +24,7 @@ export type DeliveryRowContent = {
   list?: readonly string[];
   tags?: readonly string[];
   image: string;
-  imageHeight: 362 | 394;
+  imageHeight: number;
   side: "image-left" | "image-right";
 };
 
@@ -43,7 +49,7 @@ export const deliveryRows: readonly DeliveryRowContent[] = [
     body: "Our BIM-driven approach improves decision-making, strengthens budget control, and helps reduce costs and delays throughout the project lifecycle.",
     tags: ["Cost Efficiency", "Decision Support", "Project Transparency"],
     image: "/assets/project-delivery/benefits.webp",
-    imageHeight: 394,
+    imageHeight: 362,
     side: "image-right",
   },
   {
@@ -51,7 +57,7 @@ export const deliveryRows: readonly DeliveryRowContent[] = [
     body: "We maintain accuracy and consistency through standardized procedures, centralized data management, and continuous quality checks at every milestone.",
     tags: ["Quality Assurance", "Model Validation", "Clash Detection"],
     image: "/assets/project-delivery/quality-management.webp",
-    imageHeight: 394,
+    imageHeight: 362,
     side: "image-left",
   },
   {
@@ -59,7 +65,7 @@ export const deliveryRows: readonly DeliveryRowContent[] = [
     body: "We bring multidisciplinary teams together through integrated BIM workflows, MEP coordination, and collaborative reviews to minimize clashes and rework.",
     tags: ["MEP Coordination", "Clash Resolution", "Team Integration"],
     image: "/assets/project-delivery/collaboration.webp",
-    imageHeight: 394,
+    imageHeight: 362,
     side: "image-right",
   },
   {
@@ -67,7 +73,7 @@ export const deliveryRows: readonly DeliveryRowContent[] = [
     body: "We connect international project teams through digital design reviews, coordinated BIM models, and structured delivery aligned with project requirements.",
     tags: ["Global Coordination", "Virtual Reality", "Digital Delivery"],
     image: "/assets/project-delivery/global-delivery.webp",
-    imageHeight: 394,
+    imageHeight: 362,
     side: "image-left",
   },
   {
@@ -75,7 +81,7 @@ export const deliveryRows: readonly DeliveryRowContent[] = [
     body: "We deliver tailored BIM consulting and technology integration to simplify digital transformation and improve efficiency across the entire project lifecycle.",
     tags: ["BIM Consulting", "Digital Transformation", "Workflow Optimization"],
     image: "/assets/project-delivery/bim-management.webp",
-    imageHeight: 394,
+    imageHeight: 362,
     side: "image-right",
   },
 ];

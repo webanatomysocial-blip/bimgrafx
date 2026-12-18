@@ -12,13 +12,17 @@ export type RevealVariant = "fade" | "opacity" | "mask" | "clip" | "stagger";
 type RevealProps = {
   variant?: RevealVariant;
   delay?: number;
+  /** Start offset in px for the fade and slide variants (default 32). */
+  distance?: number;
+  /** Seconds (default 0.9). */
+  duration?: number;
   className?: string;
   children: ReactNode;
 };
 
 // Scroll-triggered entrance. Animates transform and opacity only, once per element.
 // Children stay visible in the HTML; GSAP takes over after hydration, and reduced motion skips it.
-export function Reveal({ variant = "fade", delay = 0, className, children }: RevealProps) {
+export function Reveal({ variant = "fade", delay = 0, distance = 32, duration = 0.9, className, children }: RevealProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
 
@@ -36,7 +40,7 @@ export function Reveal({ variant = "fade", delay = 0, className, children }: Rev
         variant === "clip" ? { clipPath: "inset(0 0 100% 0)" }
         : variant === "mask" ? { yPercent: 110 }
         : variant === "opacity" ? { opacity: 0 }
-        : { opacity: 0, y: 32 };
+        : { opacity: 0, y: distance };
       const to =
         variant === "clip" ? { clipPath: "inset(0 0 0% 0)" }
         : variant === "mask" ? { yPercent: 0 }
@@ -46,13 +50,13 @@ export function Reveal({ variant = "fade", delay = 0, className, children }: Rev
       gsap.fromTo(target, from, {
         ...to,
         delay,
-        duration: 0.9,
+        duration,
         ease: "power3.out",
         stagger: variant === "stagger" ? 0.08 : 0,
         scrollTrigger: { trigger: root, start: "top 85%", once: true },
       });
     },
-    { scope: rootRef, dependencies: [variant, delay, reduced] },
+    { scope: rootRef, dependencies: [variant, delay, distance, duration, reduced] },
   );
 
   if (variant === "mask") {

@@ -25,10 +25,14 @@ type PageHeroProps = {
   titleFit?: { fontSize: string; letterSpacing: string; lineHeight: string; offsetTop?: string };
   /** Desktop intro width (1200px and up). Default 680px. */
   introWidth?: string;
-  /** Below 1200px: extra top inset of the text block per width band (430-599, 600-768, 769-1199px). Default 0. */
-  insetTop?: { small: string; tablet: string; laptop: string };
+  /** Below 1200px: extra top inset of the text block per width band (320-429, 430-599, 600-768, 769-1199px). Default 0. */
+  insetTop?: { phone?: string; small: string; tablet: string; laptop: string };
+  /** Below 1200px: space between the title and the intro (default 24px). */
+  introGap?: string;
   /** Desktop width of the CTA's label cell (1200px and up). Default 284px. The arrow cell stays 52px. */
   ctaCellWidth?: string;
+  /** Reference (measured): the photo moves down the page at 0.4 of the scroll distance and is clipped by the hero. Off by default. */
+  imageParallax?: boolean;
   /** footer: the white CTA (white cells, #0a0a0a label), as the Services reference. Default: the light grey cells. */
   ctaTone?: "default" | "footer";
   // Below 1200px the CTA spans the content width (Services). Other heroes keep their fixed label cell.
@@ -60,9 +64,11 @@ export function PageHero({
   titleFit,
   introWidth,
   insetTop,
+  introGap,
   ctaCellWidth,
   ctaTone = "default",
   ctaFluid = false,
+  imageParallax = false,
   entrance = false,
   entranceDelay = 0.38,
   shade = false,
@@ -82,11 +88,23 @@ export function PageHero({
         }
       : {}),
     ...(introWidth ? { "--hero-intro-width": introWidth } : {}),
-    ...(insetTop ? { "--hero-inset-small": insetTop.small, "--hero-inset-tablet": insetTop.tablet, "--hero-inset-laptop": insetTop.laptop } : {}),
+    ...(insetTop ? { "--hero-inset-phone": insetTop.phone ?? "0px", "--hero-inset-small": insetTop.small, "--hero-inset-tablet": insetTop.tablet, "--hero-inset-laptop": insetTop.laptop } : {}),
+    ...(introGap ? { "--hero-intro-gap": introGap } : {}),
     ...(ctaCellWidth ? { "--hero-cta-cell": ctaCellWidth } : {}),
     // The footer tone reads its label width from --cta-label-width (default 224px); the hero keeps its own cell width.
     ...(ctaCellWidth && ctaTone === "footer" ? { "--cta-label-width": ctaCellWidth } : {}),
   } as CSSProperties;
+
+  useGSAP(
+    () => {
+      const root = sectionRef.current;
+      const photo = root?.querySelector("img");
+      if (!imageParallax || reduced || !root || !photo) return;
+      // Scroll 0 to the hero's height (900px at 1440) moves the photo 0.4 x that distance; it stays covered at the top.
+      gsap.fromTo(photo, { y: 0 }, { y: () => root.offsetHeight * 0.4, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true } });
+    },
+    { scope: sectionRef, dependencies: [imageParallax, reduced] },
+  );
 
   useGSAP(
     () => {

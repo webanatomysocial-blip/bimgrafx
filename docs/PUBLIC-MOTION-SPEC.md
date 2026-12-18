@@ -204,3 +204,10 @@ Not reproduced by the live reference (kept because the approved recording shows 
 - Reduced motion, verified in a browser: the reveal and logo have `transition: none` at rest.
 - Footer newsletter: no motion. Its controls are disabled.
 - Footer nav links underline on hover (no roll), as verified by `navigation.spec.ts`. Back to top hover fill is not measured yet.
+
+## 14. Project Delivery motion (round 12)
+
+- Hero parallax: the photo moves down at 0.4 times the scroll inside the clipped hero (`PageHero` `imageParallax`). The hero is not pinned; heading, intro and CTA scroll normally. Reduced motion skips the effect.
+- Delivery rows: the text group rises 40 px and fades with a 0.225 s delay over 0.95 s (`Reveal` `distance`, `delay`, `duration`; cubic ease-out). Photos do not wait for the text.
+- Engagement (desktop, 1200 px and up): one scrubbed GSAP timeline from scroll 3142 to 3912. Central photo scale 0 to 1 with opacity 0 to 1; portrait and card grid on separate keyframe layers so the cards pin earlier (about 3600) and the portrait pins near 3950; cards slide from plus or minus 196 px and fade from 0.2; icons scale from 0.3. Reverse scrolling replays the same timeline. Reduced motion skips it. No card hover effect.
+- Measurements and accepted differences: see `PROJECT-DELIVERY-VISUAL-MOTION-AUDIT.md`.

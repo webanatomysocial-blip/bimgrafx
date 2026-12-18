@@ -505,6 +505,25 @@ Open (see the Services doc): cold, refresh and back/forward hero timing; Our Wor
 
 Accepted by the owner. Layouts, animations and interactions in `de15923` are preserved; no further Services page changes until the final visual audit. Hero cold, refresh and upward photo transitions are now measured (see the Services doc). Added: ecosystem translucency (rest 0.6 to 1 over 0.5 s), Services-only hero text inset at 430, 600 and 820 px (reference 15, 26, 17 px). Scratch recordings are kept until the final audit is approved.
 
+## Round 12: Project Delivery page (2026-12-18)
+
+Scope: the Project Delivery page only. Full numbers, accepted differences and open items are in `PROJECT-DELIVERY-VISUAL-MOTION-AUDIT.md`. Services was not changed; `PageHero` and `Reveal` changed only through opt-in props with unchanged defaults.
+
+Matched to the reference (1440, dev server): hero heading box and intro top; hero parallax at 0.4 times scroll; flat shade 0.36 (brightness ratio 0.646); all six delivery row image tops (362 px high); the engagement heading, intro, document height (6789) and card x positions within 1 px from 3500 to 4800; portrait within 19 px from 3600 to 4200; the Get in Touch button within 4 px.
+
+Accepted or open (recorded, not changed):
+- Header: the reference header is position relative and sits at -53 px for scroll 0 to 421 on all four reference pages. Treated as site-wide Framer behaviour; the shared header is not changed.
+- Offices: UAE and USA labels 41 px higher and footer Back to top 55 px higher than the reference. Same shared 460 px frame decision as backlog B2.
+- Reveal finish about 150 ms shorter than the reference; trigger about 90 px earlier.
+- Card description font: Golos Text on the reference, Inter locally (fonts restricted to Poppins and Inter).
+- Tablet and mobile document height longer than the reference, mainly because the approved unique copy replaces the repeated copy.
+- Mobile engagement: heading to first card 37 px longer, intro six lines vs five.
+- Band-edge slivers at 430, 600 and 769 to 800 px (shared band edges kept for Services).
+
+Checks: typecheck and ESLint pass. Dev E2E 39 of 39 (Project Delivery, Services, homepage, About). Production build passes with the test API on 5100 during the build (seeded `bimgrafx_test` only). Production E2E (`E2E_TARGET=production`) on the same four specs: 39 of 39 passed, 3.5 minutes.
+
+Process note: the production build script saved the wrapper shell PID instead of the node PID, so the first `kill` left the test API (`node dist/server.js`, started by this round) running. It was stopped by its PID (71529) before the E2E run. Future scripts should save `$!` from a direct `node` launch.
+
 ## Final website audit backlog
 
 Items the owner asked to record for the final visual audit. None is blocking the Project Delivery page.
