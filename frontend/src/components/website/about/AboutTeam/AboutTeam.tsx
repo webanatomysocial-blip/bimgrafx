@@ -4,8 +4,9 @@ import { AnimatedLink } from "@/components/website/shared/AnimatedLink/AnimatedL
 import { Container } from "@/components/website/shared/Container/Container";
 import { SectionLabel } from "@/components/website/shared/SectionLabel/SectionLabel";
 import { Reveal } from "@/components/animations/Reveal/Reveal";
-import { teamSection, type AboutPerson } from "@/content/website";
+import { teamSection } from "@/content/website";
 import { isUnbuiltRoute } from "@/lib/website/routes";
+import { TeamCardGrid } from "./TeamCardGrid";
 import styles from "./AboutTeam.module.css";
 
 // Leadership photos, then the technical and operational groups. Each group is a grid of photo cards.
@@ -49,40 +50,14 @@ export function AboutTeam() {
           </div>
         </Reveal>
 
+        {/* The cards reveal one by one in TeamCardGrid, so only the group label uses the block reveal here. */}
         {teamSection.groups.map((group, index) => (
-          <Reveal key={group.label}>
-            <div className={index === 0 ? styles.group : styles.groupNext}>
+          <div key={group.label} className={index === 0 ? styles.group : styles.groupNext}>
+            <Reveal>
               <SectionLabel className={styles.groupLabel}>{group.label}</SectionLabel>
-              <ul className={styles.grid}>
-                {group.people.map((person: AboutPerson) => (
-                  <li key={person.name} className={styles.card}>
-                    {person.linkedin ? (
-                      <a
-                        href={person.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.linkedin}
-                        aria-label={`${person.name} on LinkedIn`}
-                      >
-                        <span className={styles.glyph} aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <span className={styles.linkedin} aria-hidden="true">
-                        <span className={styles.glyph} />
-                      </span>
-                    )}
-                    <div className={styles.cardPhoto}>
-                      <Image src={person.image} alt={person.name} fill sizes="88px" className={styles.photo} />
-                    </div>
-                    <div className={styles.cardText}>
-                      <p className={styles.cardName}>{person.name}</p>
-                      <p className={styles.cardRole}>{person.role}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+            </Reveal>
+            <TeamCardGrid people={group.people} />
+          </div>
         ))}
       </Container>
     </section>

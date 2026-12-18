@@ -179,8 +179,20 @@ a.linkedin:focus-visible .glyph {
   box-sizing: border-box;
   height: 140px;
   padding: 16px;
+  /* The 1px border is always present, so hover changes its colour without moving the content. */
   border: 1px solid var(--bgx-color-border);
   background: var(--bgx-color-white);
+  transition:
+    background-color 200ms ease-out,
+    border-color 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+/* Reference (measured on hover): background #fafafa with a soft shadow (0 4px 12px, 6% black). The darker edge is an estimate. */
+.card:hover {
+  border-color: rgb(10 10 10 / 0.3);
+  background: #fafafa;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.06);
 }
 
 .cardPhoto {
