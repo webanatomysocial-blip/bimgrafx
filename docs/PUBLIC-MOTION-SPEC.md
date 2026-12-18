@@ -164,3 +164,30 @@ Process entrance (measured, implemented in `ProcessSteps.tsx`): the four step co
 | Vision and Mission panels | Grid rows 0fr to 1fr over 350ms ease-out; body opacity 350ms; icon rotates 45 degrees (existing). | `AboutVisionMission` | Brief values |
 | Join Our Team and Get directions | Shared roll (`AnimatedLink`, 291ms token). Arrow nudges 4px right on hover and focus. | `AboutTeam`, `OfficeLocations` | Brief value for the nudge; the roll uses the shared token |
 | LinkedIn icon | Muted grey (#9a9a9a) to #0a66c2 over 300ms on hover. | `AboutTeam` | Brief colours |
+
+## 12. About page motion (round 9)
+
+Measured on the live reference at 1440 unless noted. Each value is the one the code uses.
+
+| Element | Trigger | Motion | Duration and ease |
+|---|---|---|---|
+| Leader portrait | Photo top reaches 85% of the viewport, once | Clip from `inset(0 0 100% 0)` to `inset(0)` (top to bottom); size and crop fixed | 0.55 s, power1.inOut |
+| Leader caption | Same trigger, 0.5 s delay | Opacity 0 to 1, 8 px rise | 0.4 s, power2.out |
+| Team intro (label, heading, paragraph) | Wrapper top reaches 93% of the viewport, once | Opacity 0 to 1 only | 1.05 s, power4.out |
+| Technical and operational card | Card top 25 px above the bottom edge, once | Opacity 0 to 1, 18 px rise to 0 | 0.4 s, power3.out; 55 ms per column |
+| Card hover | Pointer or focus | Background #fff to #fafafa; edge rgba(0,0,0,0.12) to 0.24; shadow 0 4px 12px 6% black | 200 ms ease-out |
+| Hero photo | On load | Scale 1.3 to 1 about the centre | 2.05 s, expo.out, after 0.38 s |
+| Hero title and intro | On load | Rise 80 px to 0; opacity stays 1 | Same curve as the photo |
+| Hero CTA | none | Static | n/a |
+| Story statement word | Word top reaches 98% of the viewport, once | Opacity 0 to 1, 20 px rise | 0.45 s, power2.out |
+| Story paragraph | Top reaches 75%, once | Opacity 0 to 1 only | 0.8 s, power2.out |
+| Office photo | Scrubbed, 296 px of scroll from the stage top | `clip-path` inset(230px 26.7265%) to inset(0) | power3.inOut, scrubbed |
+| Journey timeline (Next, Prev) | Click | One card (364 px) per step | 1.06 s, cubic-bezier(0.22, 1, 0.36, 1) |
+| Journey drag | Pointer | 1:1 follow, snap to nearest card on release | Same easing |
+| Life gallery | Time-based, always | 11 images, about 114 px/s to the left; no hover pause, no drag | Linear, 44 s loop |
+| Vision and Mission title | Sticky at top 0 between about 2370 and 2480 | Pin only | n/a |
+
+Reduced motion: every effect above is skipped or shows its end state. Effects that depend on the flag revert their GSAP context when it changes (`revertOnUpdate`).
+
+Not reproduced by the live reference (kept because the approved recording shows them): the leader portrait clip reveal. The live DOM shows no change on the portraits, so the recording is the source for these values.
+

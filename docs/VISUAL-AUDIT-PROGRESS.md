@@ -142,6 +142,58 @@ Viewports 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320�
 4. Re-check the grid on every page that uses the shared light token.
 5. Inner pages, responsive, transitions, then the final verification and docs.
 
+## Round 9: About page, third pass (brief 233d, third)
+
+Status: **About is not complete.** Items below are verified or measured; the open list is at the end.
+
+Commits on `feature/public-website`: `46bd629` (team cards), `60b5501` (leader reveal, team intro fade), `6f78793` (hero, Story, lines), `847afe1` (office range, timeline step), `a6b8d2e` (reduced motion, tablet band).
+
+### Verified (measured on the live reference at 1440 unless noted)
+
+| Area | Reference | Localhost | Status |
+|---|---|---|---|
+| Leader portraits | Recording 10.21.16 AM, 63.9 to 64.7 s (100 fps): each photo clipped top to bottom, size and crop fixed, about 0.55 s. Captions after. | `LeaderGrid`: clip 100% to 0%, 0.55 s power1.inOut; captions 0.4 s after 0.5 s | Implemented from recording |
+| Team intro | Label, heading and paragraph share one opacity fade, 1.05 s power4 out, starts at heading top 882 px | `FadeInBlock` 93% trigger, same curve | Matched within about 15 px at trigger |
+| Join link, group labels, Our Leaders label | Opacity 1 throughout | Static | Matched |
+| Technical and operational cards | Per card: opacity 0 to 1, 18 px rise, 0.4 s, 55 ms per column, once; edge is a 1 px `::after` at rgba(0,0,0,0.12), 0.24 on hover; hover background #fafafa, shadow 0 4px 12px 6% | Same values | Matched |
+| Hero photo | 36% black shade (luminance ratio 0.645 at four regions); white 20% lines at 40, 380, 720, 1060, 1399 | `shade` and `gridLines` props (About only) | Matched within 1% |
+| Hero entrance | Photo scale 1.3 to 1, expo ease-out 2.05 s after 0.38 s; title and intro rise 80 px; CTA static | Same, start state in CSS | Matched (dev hydration adds about 0.3 s) |
+| Hero scroll-away | Ordinary scroll, no scale or parallax | Unchanged | Matched |
+| Hero band 1024 to 1199 | 613 px at 1100, 628 at 1150, 642 at 1199 | Fit `600 + (100vw - 1024) * 0.24` (618, 630, 642) | Within 5 px |
+| Story statement | Each word fades 0 to 1 and rises 20 px at 98% of the viewport, 0.45 s power2 out | Same (timing sample: 0.46 against 0.46 at 253 ms) | Matched |
+| Story paragraph | Opacity only, starts at 75% of the viewport | Same | Matched |
+| Story label and wrapper | Opacity 1 throughout | No block fade (removed `Reveal`) | Matched |
+| Journey timeline | No auto-advance (first card static for 8 s). Next moves one card (364 px) in about 1.06 s, `cubic-bezier(0.22,1,0.36,1)`. Drag follows the pointer 1:1 and snaps to the nearest card | `STEP_MS` 1060; drag matches | Matched |
+| Vision pin | Title sticky at top 0 from scroll 2370 to about 2480 | Same within 2 px | Matched |
+| Office photo, 296 px range | 2904 to 3200 at 1440, clip `inset(230px 26.7265%)` to `inset(0)`, power3 in-out. Frames at 0, 10, 25, 50, 75, 90, 100%: insets agree within 7 px | Range set to 296 px | Matched (frames in `visual-audit` sheet, see below) |
+| Life gallery | 11 images, 451 by 315 boxes, about 114 px/s leftward, no hover pause, no drag response, heading and label static | 113.5 px/s, same boxes, same behaviour | Matched |
+| Architectural lines | Offices and footer have lines; Story, Timeline, Vision, Team and Life have none at the content columns; the hero has lines over the photo | Lines removed from Story, Vision, Team, Life; hero added; Offices unchanged | Matched |
+| Reduced motion | n/a | Photos, captions, intro, hero photo and cards end in their final state; no console errors | Verified on localhost |
+
+Fixed along the way: GSAP effects that depend on the reduced-motion flag had no `revertOnUpdate`, so a first-run tween stayed active after the flag changed (cards stayed at opacity 0). Fixed in `a6b8d2e`.
+
+### Responsive (1920 to 320): what was measured
+
+Page height, hero height, title size, section tops and overflow were compared with the reference. No horizontal overflow at any width. Differences found:
+
+- Title size reads 180 px on the reference and 248 px locally. This is not a mismatch: the reference title sits in an SVG `foreignObject` scaled by about 1.378 (180 x 1.378 = 248). Tracking matches too (-9 px x 1.378 = -12.4 px).
+- Leader captions below 1200 px: the reference has no leader names or roles in its DOM at 1199, 1024, 768 or 390 (page text search finds none). Localhost shows them. The gap between portraits is therefore 22 px on the reference and about 74 px more locally. This accounts for most of the 1024 to 390 height difference (about 210 px at 1024). **Decision needed**: remove the captions below 1200 to match the reference, or keep them.
+- At 1024: Story is 38 px shorter locally (381 against 419); Vision is 60 px taller locally (453 against 393). Not diagnosed yet.
+- At 1920: Vision starts 42 px lower locally (2359 against 2317). Not diagnosed yet.
+
+### Open (not done in this round)
+
+1. Leader caption decision below 1200 px (see above).
+2. Story and Vision differences at 1024 and 1920 (above).
+3. Accordion height timing: the reference grows the Mission section from 665 px to 804 px in about 0.4 s. Local not measured on the same probe (the probe's text match failed on localhost).
+4. Leader hover and any click interaction: the reference was not measured for hover on the portraits; localhost has none.
+5. Journey touch gestures: not tested on a touch device emulation.
+6. Mobile Vision behaviour and the Vision sticky copy below 1200 px: not measured.
+7. Frame-by-frame 60 fps recordings and side-by-side videos: not produced. Frame sheets for the Office effect (seven positions, both sites) are in `scratchpad/about2/office-frames/office-compare-sheet.png`.
+8. Production build with the API up, full E2E regression, and console and hydration check on production: not run this round. The About spec (7 tests) passes in dev.
+9. Responsive screenshot comparison at each of the nine widths: measured geometry only, no pixel diffs.
+10. Leader portrait resolution: the sources are 363 to 381 px, the same files the reference serves (its originals are no larger). At 1024 they are shown at 968 px, about 2.7 times native, so they soften. Needs higher-resolution originals from the client.
+
 ## Round 8: About page and shared footer (brief 233d, second)
 
 Reference: `https://bimgrafxv2.framer.website/about` (the `version-2` path returns 404). Measured at 1440 px with a DOM probe for label and hairline positions, plus pixel columns and side-by-side crops.

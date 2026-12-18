@@ -248,3 +248,13 @@ Not from this folder: the Featured carousel cards come from the portfolio CMS. I
 - Reference footer brand-logo motion. Not verified, so the strip is static.
 - About hover images: none found. Timeline and team cards were hovered on the reference and no image changed (only horizontal drift). The Project Delivery photo `I5DdxNR1` was earlier taken for a hidden hover image, but it is a visible centre photo and is now served as `engage-photo.webp`.
 - Inter Display (variable, optical size axis) is loaded only on `/about`, for the timeline. Layout shift from that load was checked by measurement only, not by CLS.
+
+## About page (round 9)
+
+- Life gallery: 11 WebP photos in `/assets/about/life/01.webp` to `11.webp`, shown at 451 by 315 with cover crop. The reference uses the same box size and speed. No new files were added this round.
+- Leader portraits: four files in `/assets/about/team/` (`bhanu-g.webp` 363 by 454, `srinivasa-m.webp` 364 by 454, `venkata-s.webp` and `sudheer-d.webp` 381 by 381). The reference's original Framer files are the same sizes (checked without the resize parameters), so no larger source exists to download. The portraits are shown at 324 px (1440) and up to 968 px wide at 1024 (about 2.7 times their native width, so they soften). **Needed from the client**: higher-resolution originals of the four leader portraits, and of the technical and operational photos (216 by 216 locally).
+- Technical and operational photos: 216 by 216 WebP files, shown at 88 px. No change needed at that size.
+- Hero photo: `/assets/about/hero.webp`, shown with a 36% black shade and 20% white content-lane lines (About only).
+- LinkedIn links: still not supplied for any team member. Icons are shown, but they are not links, so no URLs were invented.
+- Reference-only items not copied: the "Made in Framer" badge (excluded by the brief).
+
