@@ -11,13 +11,17 @@ export const companyHistory: CompanyHistory = {
     "Conflict to confirm: the team copy says 'since 1997' and the About copy says '10 years of BIM expertise'. The reference also shows a '10th Year of BimgrafX' badge. Confirm the founding year and the wording before launch.",
 };
 
-// Hero statistic. The hero reads "80+ Clients", but the About counters read "25+ Clients".
+// The one client count used on the homepage (hero and About tile). The Framer homepage shows 80+; the About page shows 25+.
+// The homepage value is used here until the client confirms it. Change it in this one place.
+export const homeClientCount = 80;
+
+// Hero statistic. The hero and the homepage About tile read the same value (homeClientCount).
 export const heroStatistic: Statistic = {
   id: "hero-clients",
-  value: 80,
+  value: homeClientCount,
   suffix: "+",
   label: "Clients trust us to shape their dreams.",
-  note: "Conflict to confirm: the hero says 80+ clients, the About counter says 25+ clients.",
+  note: "Conflict to confirm: the homepage says 80+ clients, the About page says 25+ clients.",
 };
 
 // About section counters, in the reference's order.
