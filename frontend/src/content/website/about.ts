@@ -14,6 +14,8 @@ export const aboutHero = {
   image: "/assets/about/hero.webp",
   // The reference fits this title to the 680px copy width: 248px at -0.05em (measured from its text rectangle).
   titleFit: { fontSize: "248px", letterSpacing: "-0.05em", lineHeight: "199px" },
+  // The reference's intro breaks before "to", so its box is 660px wide (the shared hero uses 680px).
+  introWidth: "660px",
 };
 
 export const aboutStory = {

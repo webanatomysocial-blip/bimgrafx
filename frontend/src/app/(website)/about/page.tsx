@@ -27,6 +27,8 @@ export default function AboutPage() {
         ctaHref={aboutHero.ctaHref}
         image={aboutHero.image}
         titleFit={aboutHero.titleFit}
+        introWidth={aboutHero.introWidth}
+        entrance
       />
       <AboutStory />
       <AboutTimeline />
