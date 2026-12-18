@@ -380,10 +380,8 @@
     padding-inline: 40px;
   }
 
-  /* shortcut: 192px is three 64px lines (the reference box); the line box measures 25px taller here and the cause is not found. */
   .headline {
     width: 438px;
-    height: 192px;
     font-family: var(--bgx-font-heading);
     font-size: var(--bgx-text-h2);
     font-weight: 600;
