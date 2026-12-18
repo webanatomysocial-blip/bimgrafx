@@ -16,7 +16,7 @@ import styles from "./Footer.module.css";
 
 // Server component. Bands top to bottom, as on the reference: dark CTA, dark navigation, light brand strip, dark bottom band
 // (services row, then the legal row). The architectural grid sits on the three dark bands only. The office section is rendered
-// by the layout above the footer. Not built, as approved: newsletter sign-up (shown disabled) and the "Designed by" credit.
+// by the layout above the footer. Not built: newsletter sign-up (shown disabled). Legal pages and the credit link are text until approved.
 export async function Footer() {
   const [year, settings] = await Promise.all([currentYear(), getSiteSettings()]);
   const follow = followListFor(settings?.socialLinks ?? []);
@@ -148,7 +148,8 @@ export async function Footer() {
               <li key={item.label}>{renderNavItem(item)}</li>
             ))}
           </ul>
-          {/* Legal pages are planned, so their labels are text until approved. The fourth cell is empty (no "Designed by" credit). */}
+          {/* Legal pages are planned: labels stay text until approved (liveHref returns no link for them). The credit is text
+              only: the reference has no link on it, and no approved Web Anatomy destination is recorded. */}
           <div className={styles.legal}>
             <p className={styles.copyright}>
               © {year} {footerCopy.copyrightHolder}
@@ -162,6 +163,9 @@ export async function Footer() {
                 <span key={item.label}>{item.label}</span>
               ),
             )}
+            <p className={styles.credit}>
+              Designed by @<span className={styles.creditName}>Web Anatomy</span>
+            </p>
           </div>
         </div>
       </div>

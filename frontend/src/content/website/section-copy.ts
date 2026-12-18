@@ -109,7 +109,7 @@ export const footerCopy = {
   headline: "Open to new projects and collaboration.", // sentence case, as in the reference DOM
   ctaLabel: "Get in Touch",
   ctaHref: "/contact",
-  copyrightHolder: "Bimgrafx",
+  copyrightHolder: "BimgrafX.India", // reference wording; the year is generated at render time
   note:
     "The reference has a newsletter field (Email address, Subscribe, privacy note). No backend exists for it, so it is not built. The reference's 'Designed by' credit is not copied.",
 } as const;

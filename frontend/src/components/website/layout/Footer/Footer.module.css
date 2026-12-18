@@ -328,8 +328,18 @@
 }
 
 .copyright,
-.legal span {
+.legal span,
+.legal .credit {
   margin: 0;
+}
+
+/* Reference: "Designed by @" at 50% white, "Web Anatomy" in yellow (#ffdd00), Inter 16px 400, in the fourth cell. */
+.credit {
+  color: var(--bgx-color-text-on-dark-soft);
+}
+
+.creditName {
+  color: var(--bgx-color-highlight);
 }
 
 @media (min-width: 768px) {

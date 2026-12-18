@@ -3,7 +3,7 @@
    white, centred, 20px above the bottom edge. Section starts 112px above the first row. */
 .section {
   padding-top: 112px;
-  padding-bottom: 128px;
+  padding-bottom: 120px;
   background: var(--bgx-color-white);
 }
 
