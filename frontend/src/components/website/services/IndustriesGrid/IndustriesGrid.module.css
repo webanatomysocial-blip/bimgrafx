@@ -20,7 +20,8 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
-  margin: 0;
+  /* Reference: the first row of photos starts 7px lower than the heading's row box (measured: photo top 11348, heading 11604). */
+  margin: 7px 0 0;
   /* Reference: the cards start 6px inside the container (x 46 to 1394). */
   padding: 0 6px;
   list-style: none;
@@ -29,9 +30,9 @@
 .heading {
   grid-column: span 2;
   align-self: end;
-  /* Reference: the heading starts at x 40 and its title ends 8px above the card bottom. */
+  /* Reference: the heading starts at x 40 and its title box ends 16px above the photo bottom (11732 against 11748). */
   margin-left: -6px;
-  padding-bottom: 8px;
+  padding-bottom: 16px;
 }
 
 .label {

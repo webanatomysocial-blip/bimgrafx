@@ -159,6 +159,56 @@
   height: 18px;
 }
 
+/* Newsletter: no backend yet, so the controls are disabled and the note says so. Not a form that submits. */
+.newsletter {
+  margin-top: 40px;
+  max-width: 420px;
+  font-family: var(--bgx-font-ui);
+  font-size: var(--bgx-text-body);
+  line-height: 19.2px;
+}
+
+/* Two classes: the global element rule resets margins on p. */
+.newsletter .newsletterLabel {
+  margin: 0 0 12px;
+  color: var(--bgx-color-text-on-dark-soft);
+}
+
+.newsletterRow {
+  display: flex;
+  gap: 8px;
+}
+
+.newsletterInput,
+.newsletterButton {
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--bgx-color-border-on-dark);
+  background: transparent;
+  color: var(--bgx-color-text-on-dark-soft);
+  font: inherit;
+}
+
+.newsletterInput {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.newsletterInput::placeholder {
+  color: var(--bgx-color-text-on-dark-soft);
+}
+
+.newsletterButton {
+  display: inline-flex;
+  align-items: center;
+  cursor: not-allowed;
+}
+
+.newsletter .newsletterNote {
+  margin: 12px 0 0;
+  color: var(--bgx-color-text-on-dark-soft);
+}
+
 /* 3. Light brand strip: 156px tall. Four logo boxes, 288 x 76, centred in 340px columns (the page grid). */
 .brands {
   padding-block: 40px;
@@ -281,7 +331,7 @@
     padding: 147px 32px 128px;
   }
 
-  /* Reference: "Back to top" at x 808 on the 49% line (the newsletter form that sits under it is not built). */
+  /* Reference: "Back to top" at x 808 on the 49% line. The newsletter block sits under it (disabled, see .newsletter). */
   .ctaAside {
     position: absolute;
     top: 147px;

@@ -1,5 +1,7 @@
-/* Measured on the reference at 1440px: label Inter 14px 500 at x 52, heading Inter 64px 600 on a 64px line at x 40 (two lines),
-   four 340px pillars at x 40, 380, 720 and 1060 with no gap, 331px tall. Pillar title Inter 20px 500, summary 12px in warm grey. */
+/* Measured on the reference at 1440px: label Inter 14px 500 at x 52 with a 6px #bfbfbf square at x 40, heading Inter 64px 600 on a
+   64px line at x 40 (two lines), four 336px pillars at x 40, 376, 713 and 1049 with no gap, 331px tall, cards starting at y 1256 once the page has settled
+   (read at 1268 while the page is still loading; the settled value is what the rest of the page is measured against).
+   Card copy: title Inter 20px 500 at x 12, summary 12px in title case, 282px wide, bottom 12px from the card edge. */
 .section {
   padding-top: 120px;
   padding-bottom: 120px;
@@ -16,7 +18,8 @@
 }
 
 .label {
-  margin: 0 0 24px 12px;
+  position: relative;
+  margin: 0 0 32px 12px;
   font-family: var(--bgx-font-ui);
   font-size: 14px;
   font-weight: var(--bgx-weight-medium);
@@ -25,13 +28,23 @@
   color: var(--bgx-color-text);
 }
 
+.label::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: -12px;
+  width: 6px;
+  height: 6px;
+  background: #bfbfbf;
+}
+
 .title {
   margin: 0;
   font-family: var(--bgx-font-ui);
   font-size: 64px;
   font-weight: var(--bgx-weight-semibold);
   line-height: 64px;
-  letter-spacing: -3.2px;
+  letter-spacing: -1.92px;
   color: var(--bgx-color-text);
 }
 
@@ -42,7 +55,7 @@
 .pillars {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 63px 0 0;
+  margin: 56px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -50,9 +63,19 @@
 .pillar {
   position: relative;
   height: 331px;
+}
+
+.card {
+  position: relative;
+  height: 100%;
   overflow: hidden;
   background: var(--bgx-color-placeholder);
   color: #f6f6f6;
+  outline-offset: 2px;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--bgx-color-text);
 }
 
 .image {
@@ -61,18 +84,38 @@
 }
 
 /* Darkens the bottom 87px of each photo, as the reference does, so the text reads on any photo. */
-.pillar::after {
+.card::after {
   content: "";
   position: absolute;
+  z-index: 1;
   inset: auto 0 0 0;
   height: 87px;
   background: linear-gradient(0deg, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0) 100%);
+  pointer-events: none;
+}
+
+/* Reference: 48px square at 12px from the top and right, warm beige, with a 32px line icon inside. */
+.iconBox {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: rgb(240 235 230);
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
 }
 
 .copy {
   position: absolute;
-  inset: auto 12px 24px 12px;
-  z-index: 1;
+  z-index: 2;
+  inset: auto 42px 12px 12px;
 }
 
 .pillarTitle {
@@ -90,7 +133,55 @@
   font-size: 12px;
   font-weight: var(--bgx-weight-medium);
   line-height: 14.4px;
+  text-transform: capitalize;
   color: rgb(226 218 207);
+}
+
+/* The white panel: starts 100% below the card and rises to cover it. Logo and number travel with it. */
+.reveal {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: var(--bgx-color-white);
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.card:hover .reveal,
+.card:focus-visible .reveal {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Reference: the logo sits in a 312 x 66 box inset 12px, scaled to fit (contain), centred vertically. */
+.logo {
+  position: absolute;
+  top: 132px;
+  left: 12px;
+  width: 312px;
+  height: 66px;
+  opacity: 0;
+  transition: opacity 0.3s ease 0.15s;
+}
+
+.card:hover .logo,
+.card:focus-visible .logo {
+  opacity: 1;
+}
+
+.logoImage {
+  object-fit: contain;
+}
+
+/* The number is bottom-left at 16px, black on the white panel. */
+.number {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  font-weight: var(--bgx-weight-medium);
+  line-height: 19px;
+  color: var(--bgx-color-text);
 }
 
 /* Reference (768, 390 and 1024, measured): one column of 984px (or 350px) photos on a 343px pitch, 60px section padding,
@@ -116,10 +207,6 @@
     row-gap: 12px;
     margin-top: 38px;
   }
-
-  .copy {
-    inset: auto 12px 12px 12px;
-  }
 }
 
 /* The reference title is 54px at 1024 and 34px at 768: the step is between those widths. */
@@ -132,11 +219,14 @@
 }
 
 @media (max-width: 767px) {
-  .label {
-    margin-left: 0;
-  }
-
   .pillars {
     margin-top: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .logo {
+    transition: none;
   }
 }

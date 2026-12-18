@@ -16,7 +16,7 @@ import styles from "./Footer.module.css";
 
 // Server component. Bands top to bottom, as on the reference: dark CTA, dark navigation, light brand strip, dark bottom band
 // (services row, then the legal row). The architectural grid sits on the three dark bands only. The office section is rendered
-// by the layout above the footer. Not built, as approved: the newsletter form (its space is kept) and the "Designed by" credit.
+// by the layout above the footer. Not built, as approved: newsletter sign-up (shown disabled) and the "Designed by" credit.
 export async function Footer() {
   const [year, settings] = await Promise.all([currentYear(), getSiteSettings()]);
   const follow = followListFor(settings?.socialLinks ?? []);
@@ -42,9 +42,29 @@ export async function Footer() {
             {footerCopy.ctaLabel}
           </Button>
         </div>
-        {/* Right half of the band (from the 49% line). The newsletter form is not built (standing decision), so only the link sits here. */}
+        {/* Right half of the band (from the 49% line). The newsletter has no backend yet, so its fields are shown disabled with a
+            status line: it never pretends to subscribe. */}
         <div className={styles.ctaAside}>
           <BackToTop />
+          <div role="group" aria-labelledby="footer-newsletter-label" className={styles.newsletter}>
+            <p id="footer-newsletter-label" className={styles.newsletterLabel}>
+              Email address
+            </p>
+            <div className={styles.newsletterRow}>
+              <input
+                type="email"
+                name="newsletter-email"
+                placeholder="you@company.com"
+                aria-label="Email address"
+                disabled
+                className={styles.newsletterInput}
+              />
+              <button type="button" disabled className={styles.newsletterButton}>
+                Subscribe
+              </button>
+            </div>
+            <p className={styles.newsletterNote}>Newsletter sign-up is not available yet.</p>
+          </div>
         </div>
       </section>
 

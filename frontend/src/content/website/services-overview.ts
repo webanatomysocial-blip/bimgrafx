@@ -2,22 +2,55 @@
 // (see services.ts): their slugs stay as they are. Read More links stay text until the service pages are built and approved.
 import { services } from "./services";
 
+// The reference fits the title to the 672px box: 215.8px natural, scaled by about 0.847 (measured ink width 665px against 785px).
 export const servicesHero = {
   title: "Services",
   intro: "A comprehensive range of BIM and digital engineering services designed to enhance precision, collaboration, and project efficiency.",
   ctaLabel: "Our Work",
   ctaHref: "/projects",
   image: "/assets/services/overview/hero.webp",
+  titleFit: { fontSize: "183px", letterSpacing: "-12.8px", lineHeight: "165px" },
+  introWidth: "520px",
+  ctaCellWidth: "280px",
 };
 
+// Hover shows the brand logo on a white panel (logos are not links on the reference: no destinations to connect).
 export const ecosystem = {
   label: "Our Ecosystem",
   title: ["Four Pillars.", "One Vision."],
   pillars: [
-    { title: "BIM & GrafX", summary: "Delivering intelligent BIM and visualization solutions for better project outcomes.", image: "/assets/services/overview/pillar-bim-grafx.webp" },
-    { title: "Design", summary: "Creating innovative design solutions through technical expertise and trusted partnerships.", image: "/assets/services/overview/pillar-design.webp" },
-    { title: "Academy", summary: "Empowering AEC professionals with specialized training and industry relevant skills.", image: "/assets/services/overview/pillar-academy.webp" },
-    { title: "Automation", summary: "Transforming complex workflows through intelligent technology, automation, and digital innovation.", image: "/assets/services/overview/pillar-automation.webp" },
+    {
+      number: "01",
+      title: "BIM & GrafX",
+      summary: "Delivering intelligent BIM and visualization solutions for better project outcomes.",
+      image: "/assets/services/overview/pillar-bim-grafx.webp",
+      icon: "/assets/services/overview/icon-bim-grafx.svg",
+      logo: { src: "/assets/brand/bimgrafx-logo-footer.png", alt: "BimgrafX" },
+    },
+    {
+      number: "02",
+      title: "Design",
+      summary: "Creating innovative design solutions through technical expertise and trusted partnerships.",
+      image: "/assets/services/overview/pillar-design.webp",
+      icon: "/assets/services/overview/icon-design.svg",
+      logo: { src: "/assets/brand/samyog-logo.png", alt: "Samyog Design Studio" },
+    },
+    {
+      number: "03",
+      title: "Academy",
+      summary: "Empowering AEC professionals with specialized training and industry relevant skills.",
+      image: "/assets/services/overview/pillar-academy.webp",
+      icon: "/assets/services/overview/icon-academy.svg",
+      logo: { src: "/assets/brand/aec-sastra-logo.webp", alt: "AEC Śāstra" },
+    },
+    {
+      number: "04",
+      title: "Automation",
+      summary: "Transforming complex workflows through intelligent technology, automation, and digital innovation.",
+      image: "/assets/services/overview/pillar-automation.webp",
+      icon: "/assets/services/overview/icon-automation.svg",
+      logo: { src: "/assets/brand/inovaech-logo.webp", alt: "inovaech" },
+    },
   ],
 };
 

@@ -25,6 +25,8 @@ type PageHeroProps = {
   titleFit?: { fontSize: string; letterSpacing: string; lineHeight: string; offsetTop?: string };
   /** Desktop intro width (1200px and up). Default 680px. */
   introWidth?: string;
+  /** Desktop width of the CTA's label cell (1200px and up). Default 284px. The arrow cell stays 52px. */
+  ctaCellWidth?: string;
   /** On load (measured on the reference): the photo settles from 130% to 100% scale, and the title and intro rise 80px,
    *  both on an expo ease-out of about 2.05 s starting after 0.38 s. The CTA does not move. Off by default. */
   entrance?: boolean;
@@ -47,6 +49,7 @@ export function PageHero({
   titleTone = "display",
   titleFit,
   introWidth,
+  ctaCellWidth,
   entrance = false,
   shade = false,
   gridLines = false,
@@ -64,6 +67,7 @@ export function PageHero({
         }
       : {}),
     ...(introWidth ? { "--hero-intro-width": introWidth } : {}),
+    ...(ctaCellWidth ? { "--hero-cta-cell": ctaCellWidth } : {}),
   } as CSSProperties;
 
   useGSAP(

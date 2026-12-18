@@ -142,7 +142,7 @@
   }
 
   .cta > span:first-child {
-    width: 284px;
+    width: var(--hero-cta-cell, 284px);
   }
 }
 

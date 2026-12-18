@@ -23,6 +23,11 @@ export default function ServicesPage() {
         ctaLabel={servicesHero.ctaLabel}
         ctaHref={servicesHero.ctaHref}
         image={servicesHero.image}
+        titleFit={servicesHero.titleFit}
+        introWidth={servicesHero.introWidth}
+        ctaCellWidth={servicesHero.ctaCellWidth}
+        shade
+        gridLines
       />
       <ServicesEcosystem />
       <ServiceShowcase items={serviceOverviewItems} />
