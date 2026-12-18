@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/website/shared/Button/Button";
+import { HeroIntro } from "@/components/website/home/Hero/HeroIntro";
 import { heroClients, heroCopy } from "@/content/website/home-hero";
 import { heroStatistic } from "@/content/website/company";
 import styles from "./Hero.module.css";
@@ -21,6 +22,7 @@ function ClientLogo({ client, decorative = false }: { client: (typeof heroClient
 export function Hero() {
   return (
     <section className={styles.hero} aria-label="Introduction">
+      <HeroIntro />
       <Image
         src="/assets/home/hero/hero-aerial.webp"
         alt=""

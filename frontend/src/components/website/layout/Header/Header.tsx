@@ -12,7 +12,7 @@ import styles from "./Header.module.css";
 export async function Header() {
   const settings = await getSiteSettings();
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-site-header>
       <Container className={styles.inner}>
         <Link href="/" className={styles.logo}>
           <Image

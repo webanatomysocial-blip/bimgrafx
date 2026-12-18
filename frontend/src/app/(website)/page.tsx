@@ -10,7 +10,6 @@ import { HomeFaq } from "@/components/website/home/HomeFaq/HomeFaq";
 import { HomeFeaturedProjects } from "@/components/website/home/HomeFeaturedProjects/HomeFeaturedProjects";
 import { HomeProcess } from "@/components/website/home/HomeProcess/HomeProcess";
 import { HomeTeam } from "@/components/website/home/HomeTeam/HomeTeam";
-import { HomepageIntro } from "@/components/website/home/HomepageIntro/HomepageIntro";
 import styles from "@/components/website/home/HomeServices/HomeServices.module.css";
 import { ServiceShowcase } from "@/components/website/services/ServiceShowcase/ServiceShowcase";
 import { getPageMetadata } from "@/lib/seo/metadata";
@@ -27,7 +26,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function HomePage() {
   return (
     <>
-      <HomepageIntro />
       <Hero />
       <Suspense fallback={null}>
         <HomeAbout />
