@@ -5,34 +5,26 @@ const SESSION_COOKIE = "bgx_session";
 // Public content detail pages. Proxy checks them before any HTML is sent, because a streamed or prerendered shell
 // is always 200: a notFound() inside the page would only add noindex (see docs, "Status codes").
 const CONTENT_PATH = /^\/(insights|projects)\/([^/]+)$/;
-const CONTENT_API: Record<string, string> = { insights: "blogs", projects: "projects" };
 // Internal page that always calls notFound(), so the rewrite answers with a real 404 and the site's own not-found UI.
 const MISSING_CONTENT = "/missing-content";
-const CHECK_TIMEOUT_MS = 3000;
-// Slugs the API confirmed as published recently. During an outage they still pass through, so the page cache can serve them.
-// Per process and bounded; an entry is never used for a slug the API is answering about, only when it cannot answer.
-const LAST_GOOD_MS = 60 * 60 * 1000;
-const LAST_GOOD_MAX = 1000;
-const lastGood = new Map<string, number>();
+const CHECK_TIMEOUT_MS = 5000;
 
 /**
- * Asks the API whether a public record exists (HEAD, no body, no cache). Only a definite 404 or an invalid slug is
- * "missing". A timeout, a 5xx or no answer is "unknown", so the page renders as usual and an outage is never a 404.
+ * Asks the status route (app/content-status), which reads through the same cached function as the page. Its answer is
+ * what the page will get: "exists" (200), "missing" (404) or "unavailable" (503: the API is down and nothing is cached).
+ * A route that cannot be reached at all is "unavailable" too, never "missing".
  */
-async function publicContentStatus(kind: string, slug: string): Promise<"exists" | "missing" | "unknown"> {
-  const backend = process.env.BACKEND_URL ?? "http://localhost:5000";
+async function publicContentStatus(request: NextRequest, kind: string, slug: string): Promise<"exists" | "missing" | "unavailable"> {
   try {
-    const res = await fetch(`${backend}/api/${CONTENT_API[kind]}/${encodeURIComponent(slug)}`, {
-      method: "HEAD",
+    const res = await fetch(new URL(`/content-status/${kind}/${encodeURIComponent(slug)}`, request.url), {
       cache: "no-store",
       signal: AbortSignal.timeout(CHECK_TIMEOUT_MS),
     });
     if (res.status === 200) return "exists";
-    // 400 and 422 are slug validation failures: such a slug cannot exist.
-    if (res.status === 404 || res.status === 400 || res.status === 422) return "missing";
-    return "unknown";
+    if (res.status === 404) return "missing";
+    return "unavailable";
   } catch {
-    return "unknown";
+    return "unavailable";
   }
 }
 
@@ -70,19 +62,10 @@ export async function proxy(request: NextRequest) {
     } catch {
       slug = null;
     }
-    const status = slug === null ? "missing" : await publicContentStatus(match[1], slug);
+    const status = slug === null ? "missing" : await publicContentStatus(request, match[1], slug);
     if (status === "missing") return NextResponse.rewrite(new URL(MISSING_CONTENT, request.url));
-
-    const key = `${match[1]}:${slug}`;
-    if (status === "exists") {
-      lastGood.delete(key);
-      lastGood.set(key, Date.now());
-      if (lastGood.size > LAST_GOOD_MAX) lastGood.delete(lastGood.keys().next().value as string);
-      return NextResponse.next();
-    }
-    // The CMS cannot answer. A recently published slug may still be in the page cache, so it passes through. Anything else is a
-    // temporary outage: 503 with Retry-After, never a 404 (the record may exist) and never a 200 error screen.
-    if ((lastGood.get(key) ?? 0) > Date.now() - LAST_GOOD_MS) return NextResponse.next();
+    if (status === "exists") return NextResponse.next();
+    // The API is down and the page cache has nothing for this slug: 503, never a 404 (the record may exist) and never a 200 error screen.
     return new NextResponse("Content is temporarily unavailable.", {
       status: 503,
       headers: { "Retry-After": "30", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
