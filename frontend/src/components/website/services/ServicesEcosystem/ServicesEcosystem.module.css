@@ -144,28 +144,34 @@
   inset: 0;
   background: var(--bgx-color-white);
   transform: translate3d(0, 100%, 0);
-  transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  /* Exit (pointer leaves): quick slide out. Reference: gone within about 150 ms. */
+  transition: transform 0.15s cubic-bezier(0.4, 0, 1, 1);
 }
 
+/* Enter: the reference waits about 200 ms, then the panel rises fast and settles by about 550 ms. */
 .card:hover .reveal,
 .card:focus-visible .reveal {
   transform: translate3d(0, 0, 0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
 }
 
 /* Reference: the logo sits in a 312 x 66 box inset 12px, scaled to fit (contain), centred vertically. */
 .logo {
   position: absolute;
+  z-index: 4;
   top: 132px;
   left: 12px;
   width: 312px;
   height: 66px;
   opacity: 0;
-  transition: opacity 0.3s ease 0.15s;
+  transition: opacity 0.1s ease;
 }
 
+/* Reference: the logo is fully shown by about 170 ms after the pointer enters, before the panel settles. */
 .card:hover .logo,
 .card:focus-visible .logo {
   opacity: 1;
+  transition: opacity 0.1s ease 0.15s;
 }
 
 .logoImage {
@@ -226,7 +232,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
-  .logo {
+  .logo,
+  .card:hover .reveal,
+  .card:focus-visible .reveal,
+  .card:hover .logo,
+  .card:focus-visible .logo {
     transition: none;
   }
 }

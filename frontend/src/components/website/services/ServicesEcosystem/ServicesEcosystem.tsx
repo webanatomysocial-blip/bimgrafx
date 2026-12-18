@@ -5,8 +5,8 @@ import { Section } from "@/components/website/shared/Section/Section";
 import { ecosystem } from "@/content/website";
 import styles from "./ServicesEcosystem.module.css";
 
-// Four pillars side by side, touching. On hover (or keyboard focus) a white panel rises from the bottom,
-// carrying the brand logo and the card number; the photo and copy are covered until the pointer leaves.
+// Four pillars side by side, touching. On hover (or keyboard focus) the logo fades in over the photo and a white panel
+// rises from the bottom carrying the card number; the photo and copy are covered until the pointer leaves.
 export function ServicesEcosystem() {
   return (
     <Section className={styles.section} label="Our Ecosystem">
@@ -32,10 +32,10 @@ export function ServicesEcosystem() {
                   <h3 className={styles.pillarTitle}>{pillar.title}</h3>
                   <p className={styles.summary}>{pillar.summary}</p>
                 </div>
+                <div className={styles.logo} aria-hidden="true">
+                  <Image src={pillar.logo.src} alt="" fill sizes="312px" className={styles.logoImage} />
+                </div>
                 <div className={styles.reveal} aria-hidden="true">
-                  <div className={styles.logo}>
-                    <Image src={pillar.logo.src} alt="" fill sizes="312px" className={styles.logoImage} />
-                  </div>
                   <span className={styles.number}>{pillar.number}</span>
                 </div>
               </div>
