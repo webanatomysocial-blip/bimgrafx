@@ -11,14 +11,17 @@ test.describe("about page", () => {
     await expect(page.getByRole("link", { name: /Our Work/ })).toHaveAttribute("href", "/projects");
   });
 
-  test("vision and mission accordion opens one panel at a time", async ({ page, watch }) => {
+  test("vision and mission accordion items open and close independently", async ({ page, watch }) => {
     await page.goto("/about");
     const vision = page.getByRole("button", { name: /Vision/ });
     const mission = page.getByRole("button", { name: /Mission/ });
     await expect(vision).toHaveAttribute("aria-expanded", "true");
     await mission.click();
     await expect(mission).toHaveAttribute("aria-expanded", "true");
+    await expect(vision).toHaveAttribute("aria-expanded", "true");
+    await vision.click();
     await expect(vision).toHaveAttribute("aria-expanded", "false");
+    await expect(mission).toHaveAttribute("aria-expanded", "true");
   });
 
   test("loads its own images and never requests Framer", async ({ page, watch }) => {

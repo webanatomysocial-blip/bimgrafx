@@ -142,6 +142,28 @@ Viewports 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320�
 4. Re-check the grid on every page that uses the shared light token.
 5. Inner pages, responsive, transitions, then the final verification and docs.
 
+## Round 8: About page and shared footer (brief 233d, second)
+
+Reference: `https://bimgrafxv2.framer.website/about` (the `version-2` path returns 404). Measured at 1440 px with a DOM probe for label and hairline positions, plus pixel columns and side-by-side crops.
+
+Commits on `feature/public-website`: `cb6f6f7` Timeline and Story, `dbefa1b` Story word reveal, `a26564c` hero entrance, `37b9930` Vision and Mission, `fa0081d` team, `fabea25` Offices and marquee, `2413183` footer dividers.
+
+| Brief section | Status | Evidence / note |
+| --- | --- | --- |
+| 1. Column lines and alignment | Verified, decision needed | Internal hairlines at 379.8, 719.5, 1059.3 on the reference and 380, 720, 1060 locally (within 0.5 px). Story, Team and Vision headings and the Join and Offices columns sit on the lanes. The reference draws **no** hairlines in Story, Vision or Team (pixel check), and draws them over the hero photo. The brief asks for lines on the light sections and under the photos. Kept as the brief asks; the client decides. |
+| 2. Hero | Corrected | Entrance: photo fades in, title and intro rise 20px, CTA fades in (about 1 s, opt-in on `PageHero`). The intro box is 660px, so it breaks before "to", as the reference does. "Our Work" already uses the shared split roll (verified: track at -56px, 380ms). |
+| 3. Story | Corrected, one difference | "• Story" uses the shared square bullet, now centred on its label (it was centred on a stretched row). Each word darkens from 18% in order, scrubbed to scroll (sampled). The paragraph fades up 12px. Difference: the reference breaks line 3 before "and"; local keeps it. |
+| 4. Our Journey | Corrected | "• Timeline" eyebrow (1200px and up only, as the reference). Track at the 40px lane with a sliver of the previous card, as the reference. Native snap scrolling placed card 1 at x 0; replaced by a transform track. One click moves one card in 450ms; the loop is seamless (checked through a wrap); drag snaps to the nearest card. Controls end at x 1120 (reference). |
+| 5. Vision and Mission | Corrected | Items open and close independently. Vision open by default on desktop. Grid-row transition 350ms, body fades. Description box 548px (reference wraps "environment" to line 2). The active row has no grey fill (none in the reference). |
+| 6. Office Preview | Matches reference, brief differs | The window opens from 386 to 1055 (reference lines), about 670px at rest, not 50vw (720px). Kept the reference. Badge keeps its 16px inset from the window. Scrub verified in an earlier round, not repeated. |
+| 7. Team | Corrected, two differences | "Join Our Team" uses the shared roll (`AnimatedLink`, new `disabled` mode for the unbuilt `/careers`) and a 4px arrow nudge. Subcopy 450px (reference). LinkedIn icon top right on all 23 cards, muted grey, #0a66c2 on hover. **No profile URLs are supplied**, so the icons are not links yet (`AboutPerson.linkedin`). Leader portraits stay 324 x 397 (reference) rather than the brief's 4:4.2. Card entrance is a block fade, not per card. |
+| 8. Life and Offices | Corrected | Marquee: time-based, seamless, right to left, above the lines (`z-index` 10). "Get directions" already had the 21px roll; added the 4px arrow nudge. The Offices block is in the global layout, so the homepage has the nudge too. |
+| 9. Footer | Corrected, three not built | Dividers added (top `#313131` to x 1384; legal `#262626` to x 1352). Pixel rows match the reference (y 8053 and 8772). Disciplines, Back to top, logos and captions were already there. **Not built** (standing decisions): the newsletter form (no backend) and the "Designed by" credit (waits for client approval). Copyright stays "Bimgrafx" (approved brand), not "BimgrafX.India". |
+
+Checks: `tsc --noEmit` and `eslint src` pass. Production build passes (zero warnings). Dev E2E (about, homepage, navigation, transitions, seo): 57 passed. Production E2E (about, homepage, navigation): 45 passed. The About accordion test now asserts independent items, as the brief asks.
+
+Not checked: mobile widths for the new Timeline drag and the footer dividers (only desktop was measured); the Office scrub endpoints at this round; keyboard focus on the new roll links; the dark colour variant of Join Our Team.
+
 ## Round 7: homepage alignment (brief 233d)
 
 Commits on `feature/public-website`: `a053f3d` hero intro, `7752f90` split CTA, `93bf108` count-up, `170b0eb` content, `3b73f51` featured carousel, `14875d8` FAQ and team, `c7f8357` footer, `3e406e4` CTA on planned routes, `229e7e3` E2E updates. Details are in `docs/REFERENCE-GLOBAL-COMPONENTS.md` §15 and `docs/PUBLIC-MOTION-SPEC.md` §1 and §10.

@@ -153,3 +153,14 @@ Process entrance (measured, implemented in `ProcessSteps.tsx`): the four step co
 | Split CTA | Label and arrow roll in opposite directions, 380ms, `cubic-bezier(0.22, 1, 0.36, 1)`. Reverse on leave. | `shared/Button` (`variant="split"`) | Brief values. The reference is enter-only at 440ms (§8). |
 | Inline link hover | Not implemented. The brief asks for a 300ms slot roll and a 4px arrow nudge; the reference's 625ms roll is kept. | | Decision needed |
 | What We Do window reveal | Not implemented. The brief asks for a clip-path window; the reference uses sticky frames that slide up. | | Decision needed |
+
+## 11. About page motion (round 8)
+
+| Element | Values | Source | Status |
+| --- | --- | --- | --- |
+| Hero entrance (About only) | Photo opacity 0 to 1 over 0.6 s. Title and intro `y` 20 to 0 and opacity 0 to 1, 0.7 s, 0.1 s stagger. CTA opacity over 0.6 s, from 0.3 s. Total about 1 s, power2.out. | `PageHero` (`entrance`) | Brief values |
+| Story statement | Each word from 18% opacity to 1, in order, scrubbed from "top 85%" to "bottom 55%". Paragraph `y` 12 to 0 with opacity, 0.8 s, once. | `AboutStory/AboutStory.tsx` | Brief values |
+| Timeline | One click moves one card, 450ms, `cubic-bezier(0.22, 1, 0.36, 1)`. Three copies; the position wraps inside the middle copy. Drag snaps with a 0.25 threshold. No autoplay. | `AboutTimeline/AboutTimeline.tsx` | Brief values |
+| Vision and Mission panels | Grid rows 0fr to 1fr over 350ms ease-out; body opacity 350ms; icon rotates 45 degrees (existing). | `AboutVisionMission` | Brief values |
+| Join Our Team and Get directions | Shared roll (`AnimatedLink`, 291ms token). Arrow nudges 4px right on hover and focus. | `AboutTeam`, `OfficeLocations` | Brief value for the nudge; the roll uses the shared token |
+| LinkedIn icon | Muted grey (#9a9a9a) to #0a66c2 over 300ms on hover. | `AboutTeam` | Brief colours |
