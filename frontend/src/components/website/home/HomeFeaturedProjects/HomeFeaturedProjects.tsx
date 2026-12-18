@@ -2,7 +2,7 @@ import { Button } from "@/components/website/shared/Button/Button";
 import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import { Container } from "@/components/website/shared/Container/Container";
 import { Section } from "@/components/website/shared/Section/Section";
-import { featuredProjectsCopy } from "@/content/website";
+import { featuredProjectsCopy, homeShowcase } from "@/content/website";
 import { getProjects } from "@/lib/cms/cached";
 import { readCms } from "@/lib/cms/fallback";
 import type { ProjectSummary } from "@/lib/api/types";
@@ -17,7 +17,6 @@ export async function HomeFeaturedProjects() {
   const read = await readCms("featured projects", () => getProjects({ featured: true, limit: 12 }));
   if (read.status === "unavailable") return null;
   const projects: ProjectSummary[] = read.value?.data ?? [];
-  const lead = projects.find((project) => project.coverImage?.url) ?? null;
 
   return (
     <>
@@ -39,13 +38,7 @@ export async function HomeFeaturedProjects() {
           )}
         </Container>
       </Section>
-      {lead?.coverImage?.url ? (
-        <ProjectReveal
-          src={lead.coverImage.url}
-          alt={lead.coverImage.altText ?? lead.title}
-          tag={[lead.category?.name, lead.location].filter(Boolean).join(" · ")}
-        />
-      ) : null}
+      <ProjectReveal src={homeShowcase.image} alt={homeShowcase.alt} tag={homeShowcase.tag} />
     </>
   );
 }

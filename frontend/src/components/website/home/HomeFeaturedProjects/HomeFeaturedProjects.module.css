@@ -1,10 +1,11 @@
-/* Homepage Featured Projects. Measured at 1440 (reference, section top 2431): heading box at y 111, track at y 310 (674 x 379
-   cards, 12 px gap, the track runs to the viewport edges), arrows at y 744, section ends at 954. The reveal below is 2400 px:
-   a 900 px sticky stage over 1500 px of scroll (reference 3385 to 5785). */
+/* Homepage Featured Projects. Heading and reveal are measured on the reference at 1440 (section top 2431, heading box y 111).
+   The carousel follows the brief: two cards at about 47.5% of the viewport with a 24px gap, so the next card peeks in
+   from the right edge. The track is full-bleed. Its cards start at the left edge of the viewport. The reference's
+   reveal is kept as measured. */
 
 .section {
   position: relative;
-  padding-block: 111px 170px;
+  padding-block: 111px 120px;
   overflow: hidden;
 }
 
@@ -59,58 +60,78 @@
   color: var(--bgx-color-body);
 }
 
-/* Full-bleed track: the page padding is added back inside, so the first card lines up with the grid. */
+.carousel {
+  position: relative;
+}
+
+/* Full-bleed: the viewport runs to both edges of the page and clips the cards there. touch-action keeps vertical page scroll on touch. */
+.viewport {
+  margin-inline: calc(-1 * var(--bgx-page-padding));
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.viewport:active {
+  cursor: grabbing;
+}
+
 .track {
   display: flex;
-  gap: 12px;
-  margin-inline: calc(-1 * var(--bgx-page-padding));
-  padding-inline: var(--bgx-page-padding);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--bgx-page-padding);
-  scrollbar-width: none;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
   list-style: none;
+  will-change: transform;
 }
 
-.track::-webkit-scrollbar {
-  display: none;
-}
-
-/* Two cards fill the half of the page that the reference uses (674 px at 1440, 914 px at 1920), with the 12 px gap. */
 .card {
-  flex: 0 0 calc((100vw - 2 * var(--bgx-page-padding) - 12px) / 2);
-  max-width: calc((100vw - 2 * var(--bgx-page-padding) - 12px) / 2);
-  scroll-snap-align: start;
+  flex: 0 0 47.5vw;
+  min-width: 0;
 }
 
 .cardLink {
   display: block;
   color: inherit;
   text-decoration: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
+/* Sharp rectangle, 16:10. The image zooms slightly on hover. */
 .cardMedia {
   position: relative;
-  aspect-ratio: 674 / 379;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--bgx-color-placeholder);
 }
 
 .cardImage {
   object-fit: cover;
+  pointer-events: none;
   transition: transform 0.6s ease;
 }
 
 .cardLink:hover .cardImage {
-  transform: scale(1.02);
+  transform: scale(1.03);
 }
 
+/* Metadata row under the image: the year in muted grey, then the title in dark ink. */
 .cardRow {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
   gap: 16px;
-  margin-top: 8px;
+  margin-top: 12px;
+}
+
+.cardYear {
+  flex: none;
+  font-family: var(--bgx-font-ui);
+  font-size: 16px;
+  line-height: 22.4px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.64px;
+  color: var(--bgx-color-body);
 }
 
 .cardTitle {
@@ -122,56 +143,37 @@
   color: var(--bgx-color-text);
 }
 
-.cardYear {
-  font-family: var(--bgx-font-ui);
-  font-size: 14px;
-  line-height: 19.6px;
-  font-weight: var(--bgx-weight-medium);
-  letter-spacing: -0.56px;
-  color: var(--bgx-color-body);
-}
-
-/* Not in the reference; shown when the CMS has a location. */
-
-/* The reference fixes the carousel block at 474 px: the controls sit 434 px below the top of the cards at every width. */
-.carousel {
-  position: relative;
-  height: 474px;
-}
-
+/* Controls: two 44px circles, bottom right, below the track. */
 .controls {
-  position: absolute;
-  top: 434px;
-  right: 0;
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+  margin-top: 32px;
 }
 
 .arrow {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--bgx-color-button);
+  background: #e5e5e5;
   cursor: pointer;
+  transition: background-color 250ms ease;
 }
 
-/* Disabled, measured on the reference (first card): a #eeeeee circle with the arrow at half strength. */
-.arrow:disabled {
-  background: #eeeeee;
-  cursor: default;
+.arrow:hover {
+  background: #0a0a0a;
 }
 
-.arrow:disabled .arrowPrev {
-  opacity: 0.5;
-}
-
-/* Enabled next circle: pure black on the reference (the ink token is #0a0a0a). */
 .arrowNext {
-  background: #000;
+  background: #0a0a0a;
+}
+
+.arrowNext:hover {
+  background: #262626;
 }
 
 .arrowIcon,
@@ -180,7 +182,9 @@
   height: 18px;
 }
 
-.arrowNext .arrowIcon {
+/* The arrow vector is dark. It turns white on the black circles. */
+.arrowNext .arrowIcon,
+.arrow:hover .arrowPrev {
   filter: invert(1);
 }
 
@@ -243,16 +247,6 @@
     padding-block: 80px 80px;
   }
 
-  .carousel {
-    height: auto;
-    padding-bottom: 56px;
-  }
-
-  .controls {
-    position: static;
-    margin-top: 25px;
-  }
-
   .heading {
     margin-bottom: 56px;
   }
@@ -262,9 +256,13 @@
     line-height: 60px;
   }
 
+  .track {
+    gap: 16px;
+  }
+
+  /* One card and a peek of the next, below the desktop breakpoint. */
   .card {
-    flex-basis: 80vw;
-    max-width: none;
+    flex-basis: 82vw;
   }
 
   /* The reference stays pinned below 1200px too: a 100svh stage over about 900 px of scroll (1800 px in total at 1024). */
