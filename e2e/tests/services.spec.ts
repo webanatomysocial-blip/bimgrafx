@@ -46,6 +46,45 @@ test.describe("services overview", () => {
       .toContain("service-03-construction-bim");
   });
 
+  test("the ecosystem panel is translucent and blurred at first, then opaque with the logo", async ({ page, watch }) => {
+    await page.goto("/services");
+    const card = page.getByRole("group", { name: "BIM & GrafX" });
+    await card.scrollIntoViewIfNeeded();
+    await card.hover();
+    // Early frame: the white panel is still translucent and blurred over the photo.
+    await page.waitForTimeout(120);
+    const early = await card.evaluate((el) => {
+      const panel = [...el.querySelectorAll("div")].find((d) => getComputedStyle(d).backdropFilter.includes("blur"));
+      return panel ? { alpha: Number(getComputedStyle(panel).backgroundColor.match(/[\d.]+(?=\)$)/)?.[0] ?? 1), blur: getComputedStyle(panel).backdropFilter } : null;
+    });
+    expect(early).not.toBeNull();
+    expect(early!.alpha).toBeLessThan(0.5);
+    expect(early!.blur).toContain("blur");
+    // Settled: the panel is opaque, the logo shows and the caption has moved out of the card.
+    await page.waitForTimeout(700);
+    // Card images in order: photo, icon, logo.
+    const logo = card.locator("img").nth(2);
+    await expect(logo).toHaveCSS("opacity", "1");
+    const settled = await card.evaluate((el) => {
+      const panel = [...el.querySelectorAll("div")].find((d) => getComputedStyle(d).backdropFilter.includes("blur"));
+      return getComputedStyle(panel!).backgroundColor;
+    });
+    expect(settled).toBe("rgb(255, 255, 255)");
+  });
+
+  test("on a phone each service block is one viewport tall, with the photo inset from the edges", async ({ page, watch }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/services");
+    const items = page.getByRole("region", { name: "What We Do" }).locator("ol > li");
+    const tops = await items.evaluateAll((els) => els.slice(0, 3).map((el) => el.getBoundingClientRect().top));
+    // Reference: the block pitch equals the viewport height (844 at 390 x 844), not a fixed 900px.
+    expect(Math.round(tops[1] - tops[0])).toBe(844);
+    expect(Math.round(tops[2] - tops[1])).toBe(844);
+    const photo = items.first().locator("figure img");
+    const box = await photo.boundingBox();
+    expect(Math.round(box!.x)).toBe(21);
+  });
+
   test("the page is noindex until approved, never requests Framer, and fits a phone width", async ({ page, request, watch }) => {
     const external: string[] = [];
     page.on("request", (req) => {

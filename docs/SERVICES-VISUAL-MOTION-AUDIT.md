@@ -114,6 +114,27 @@ Without step 2 the admin login fails with "Cross-site request blocked" (the prox
 9. **Recordings**: 25 fps (Playwright video), so timings are to about 40 ms. 60 fps was not captured; the brief allowed 25 fps.
 10. **Dev warnings**: Next dev LCP warnings on Services and homepage images. Dev only; no errors.
 
+## Round 12: completion pass (brief 233d, Services)
+
+Changes:
+
+- **Ecosystem hover** (`ServicesEcosystem.module.css`). Measured per frame on the reference (pointer enter, 60 Hz): the panel starts at 1.1x scale about 367 px below its rest position with 3% white and a 2 px backdrop blur. It rises and becomes opaque on one ease curve (0.31 of the way at 100 ms, 0.6 at 150 ms, opaque by about 500 ms). The bottom caption retracts 70 px down while the panel rises. The top-right icon hides at once. The logo starts showing at about 120 ms and is complete by about 300 ms. The number stays fully opaque. Local now uses the same values. Local against reference (panel Y, caption Y): 66 ms 311 against 309; 116 ms 231 against 223; 200 ms 117 against 105; caption 290 to 360 against 289 to 359.
+- **Ecosystem entrance** (`ServicesEcosystem.tsx`). The four cards fade in together with a 12 px rise: 0.45 s power2.out after a 0.1 s delay, once, when the row reaches 90% of the viewport. The reference heading does not animate. Reduced motion shows the cards at once.
+- **Mobile and tablet blocks** (`ServiceShowcase.module.css`, below 1200). The 56 px per block came from a fixed 900 px block height. The reference block height is the viewport height at every width below 1200: pitch 844 at 390 x 844, 700 at 390 x 700, 1000 at 390 x 1000, 768 at 768 x 1024 and 768 at 1024 x 768. Local now uses `100vh` with `100svh`. The copy is centred vertically (reference: copy offset 263 px in an 844 px block). The copy column is 20 px padded, so text starts at x 41 and is 308 px wide at 390, as on the reference. Measured: "What We Do" to "Our Edge" is 8816 px locally against 8819 on the reference at 390. The homepage uses the same component and matches (844 px at 390).
+- **Mobile type** (reference, measured): 900 to 1199: title 36 / 43.2 px at -1.44 px, summary 16 / 22.4 px at -0.64 px, capabilities 14 / 19.6 px at -0.56 px, both in #e3e3e3. 768 and 390: title 28 / 33.6 px at -1.12 px, summary 15 / 21 px at -0.6 px, capabilities 13 / 18.2 px at -0.52 px, number 16 px in #f0ebe6. The step is between 768 and 900; 800 to 899 was not measured.
+- **Tests** (`e2e/tests/services.spec.ts`). Added: the ecosystem panel is translucent and blurred early and opaque with the logo at rest; on a phone each block is one viewport tall with the photo at x 21.
+
+Checked and matched, no change: Industries (all ten image frames and captions at 1440 within 1 px; heading and label within 2 px); desktop footer at 1440 (page height 14561 against 14547 on the reference); Offices links (tel, mailto and Maps search are real destinations); desktop sticky stage (unchanged).
+
+Open, for the owner's decision:
+
+1. **Mobile photos are sticky on the reference.** At 390 the reference photos stay at `top: 0` while the copy scrolls and the next photo rises over them (two photo rectangles overlap at offsets 900 and 1100 px). The brief asks for inline photos below 1200, so local stays inline. Matching the reference would mean a sticky stage below 1200, which changes the shared component.
+2. **Footer below 1200.** The reference page ends directly after the Offices block at 390 (page height 16337). It shows no social links, partner logos, service labels or copyright. Local shows the approved footer there, 2300 px tall at 390. Desktop matches. The footer working-tree changes belong to another change and are not part of this pass.
+3. **Ecosystem leave timing.** The reference reverse runs on the same curve as the enter (54% after 150 ms, about 96% by 350 ms). The brief quotes about 150 ms. Local follows the measured curve.
+4. **Ecosystem rest overlay.** The reference bottom band is a 7.5 px blurred overlay. Local keeps the existing dark gradient, which the brief allows.
+5. **Hero.** Heading and subtitle lie within about 6 px (half-scale check). Mean brightness of the photo band differs: 34.3 local against 29.3 on the reference, mainly in the middle sky. Not changed.
+6. **Not checked this round:** touch on the ecosystem panel (hover-only is relied on for touch); keyboard focus on a real device; 1280 and 320 widths; the Our Work rolling label on the reference at every width; the 800 to 899 type breakpoint.
+
 ## Open
 
 1. **Mobile showcase pitch**: 900 px per photo locally against 844 px (viewport height) on the reference at 390 px. Affects the homepage too, because `ServiceShowcase` is shared, and the nine transitions were verified only at 1440. Not changed in this pass; needs its own mobile transition check.

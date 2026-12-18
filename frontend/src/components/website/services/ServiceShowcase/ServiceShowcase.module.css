@@ -234,10 +234,26 @@
     text-align: right;
   }
 
+  /* Reference at 900, 1000, 1024 and 1199 (measured): title 36px / 43.2px at -0.04em, summary 16px / 22.4px, capabilities
+     14px / 19.6px in #e3e3e3. At 768 and 390 the reference uses the smaller set below (899px and under). */
   .itemTitle {
     font-size: 36px;
-    line-height: 43px;
-    letter-spacing: -1.08px;
+    line-height: 43.2px;
+    letter-spacing: -1.44px;
+  }
+
+  .summary {
+    font-size: 16px;
+    line-height: 22.4px;
+    letter-spacing: -0.64px;
+    color: #e3e3e3;
+  }
+
+  .capabilities {
+    font-size: 14px;
+    line-height: 19.6px;
+    letter-spacing: -0.56px;
+    color: #e3e3e3;
   }
 
   .showcase {
@@ -255,12 +271,15 @@
     display: none;
   }
 
-  /* Reference (1024 and below, measured at 1024, 768, 480, 375 and 320): each service is a full-width 900px block with the
-     photo behind the copy, so the list is about 9,400px at every width. The desktop pinned photo is hidden here. */
+  /* Reference (below 1200, measured at 390, 700, 1000, 768, 1024 and 1199): each block is exactly the viewport height
+     (pitch 844 at 390x844, 700 at 390x700, 1024 at 768x1024), with the photo filling the block and the copy centred
+     vertically. The desktop pinned photo is hidden here. A fixed 900px block was 56px taller than the reference at 390. */
   .item {
     position: relative;
-    display: block;
-    height: 900px;
+    display: flex;
+    align-items: center;
+    height: 100vh;
+    height: 100svh;
     padding: 0;
   }
 
@@ -281,11 +300,12 @@
     background: rgb(20 18 15 / 0.35);
   }
 
+  /* Reference: the copy is 308px wide at 390 (photo 348px at x 21), so the text starts at x 41 with 20px on each side. */
   .copy {
     position: relative;
     z-index: 1;
-    width: auto;
-    padding: 40px 40px 0 20px;
+    width: 100%;
+    padding: 0 20px;
   }
 
   .number {
@@ -301,16 +321,32 @@
   }
 }
 
-@media (max-width: 767px) {
-
+/* Reference at 768 and 390 (measured): number 16px warm white, title 28px / 33.6px at -0.04em, summary 15px / 21px in #e3e3e3,
+   capabilities 13px / 18.2px in #e3e3e3. The step to the larger set happens between 768 and 900. */
+@media (max-width: 899px) {
   .number {
-    font-size: 18px;
-    line-height: 23px;
+    font-size: 16px;
+    line-height: 19.2px;
+    color: rgb(240 235 230);
   }
 
   .itemTitle {
     font-size: 28px;
-    line-height: 34px;
-    letter-spacing: -0.84px;
+    line-height: 33.6px;
+    letter-spacing: -1.12px;
+  }
+
+  .summary {
+    font-size: 15px;
+    line-height: 21px;
+    letter-spacing: -0.6px;
+    color: #e3e3e3;
+  }
+
+  .capabilities {
+    font-size: 13px;
+    line-height: 18.2px;
+    letter-spacing: -0.52px;
+    color: #e3e3e3;
   }
 }
