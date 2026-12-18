@@ -4,15 +4,25 @@ import { useId, useState } from "react";
 import type { Faq } from "@/content/website";
 import styles from "./HomeFaq.module.css";
 
-// One item open at a time. The first item starts open, as in the reference. Each question is a button with aria-expanded.
+// Each question opens and closes on its own; opening one does not close another (the reference shows 1 and 2 open together).
+// The first item starts open, as in the reference. Each question is a button with aria-expanded.
 export function FaqList({ items }: { items: readonly Faq[] }) {
-  const [open, setOpen] = useState<string | null>(items[0]?.id ?? null);
+  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set(items[0] ? [items[0].id] : []));
   const baseId = useId();
+
+  function toggle(id: string) {
+    setOpen((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
 
   return (
     <ul className={styles.list}>
       {items.map((faq, index) => {
-        const expanded = open === faq.id;
+        const expanded = open.has(faq.id);
         const panelId = `${baseId}-${faq.id}`;
         return (
           <li key={faq.id} className={expanded ? styles.itemOpen : styles.item}>
@@ -22,7 +32,7 @@ export function FaqList({ items }: { items: readonly Faq[] }) {
                 className={styles.trigger}
                 aria-expanded={expanded}
                 aria-controls={panelId}
-                onClick={() => setOpen(expanded ? null : faq.id)}
+                onClick={() => toggle(faq.id)}
               >
                 <span className={styles.number}>{String(index + 1).padStart(2, "0")}</span>
                 <span className={styles.label}>{faq.question}</span>
@@ -33,8 +43,12 @@ export function FaqList({ items }: { items: readonly Faq[] }) {
                 </span>
               </button>
             </h3>
-            <div id={panelId} role="region" hidden={!expanded} className={styles.answer}>
-              <p>{faq.answer}</p>
+            <div id={panelId} role="region" className={styles.panel}>
+              <div className={styles.panelInner}>
+                <div className={styles.answer}>
+                  <p>{faq.answer}</p>
+                </div>
+              </div>
             </div>
           </li>
         );

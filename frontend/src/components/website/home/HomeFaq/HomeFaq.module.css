@@ -1,10 +1,11 @@
 /* Homepage FAQ. Measured at 1440 (reference, section top 12357): label at y 120, title at y 164, lead at y 252, CTA at y 324,
    the accordion starts at y 120 in the right column (x 720 to 1400), the open item is grey (#f6f6f6), section ends at 919. */
 
+/* clip, not hidden: hidden makes the section a scroll container, which stops the sticky column below from sticking. */
 .section {
   position: relative;
   padding-block: 120px 118px;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .gridLines {
@@ -21,6 +22,15 @@
 
 .copy {
   padding-right: 40px;
+}
+
+/* Desktop: the left column stays in view while the eight questions scroll past on the right (brief). */
+@media (min-width: 1200px) {
+  .copy {
+    position: sticky;
+    top: 112px;
+    align-self: start;
+  }
 }
 
 .title {
@@ -118,13 +128,29 @@
 }
 
 /* The reference answer starts 2px inside the question row's bottom padding and ends 67px above the next row's top padding. */
+/* Answer height: 600 ms, cubic-bezier(0.4, 0.6, 0.2, 1), fitted to the reference frames (RMS 0.004 of the open progress).
+   Closed panels are hidden from assistive technology once the close finishes. */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 600ms cubic-bezier(0.4, 0.6, 0.2, 1), visibility 0s linear 600ms;
+}
+
+.itemOpen .panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 600ms cubic-bezier(0.4, 0.6, 0.2, 1), visibility 0s;
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .answer {
   margin-top: -2px;
   padding: 0 24px 67px 39px;
-}
-
-.answer[hidden] {
-  display: none;
 }
 
 .answer p {

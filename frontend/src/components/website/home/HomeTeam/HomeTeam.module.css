@@ -77,15 +77,17 @@
   padding-inline: 8px;
 }
 
+/* Desktop: a taller 3:4 portrait, cropped to the top of each photo (brief). The reference measured 324 / 397. */
 .photo {
   position: relative;
-  aspect-ratio: 324 / 397;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   background: var(--bgx-color-placeholder);
 }
 
 .image {
   object-fit: cover;
+  object-position: top;
 }
 
 .name {
