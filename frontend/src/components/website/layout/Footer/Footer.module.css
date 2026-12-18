@@ -295,7 +295,7 @@
     background: #313131;
   }
 
-  /* Column dividers, from 2px below the nav top rule (68px above the columns, as measured on the reference). Their lengths are not the column heights on the reference
+  /* Column dividers, from 2px below the nav top rule (62px above the columns, which start 64px below it). Their lengths are not the column heights on the reference
      (the text runs past them), so they are the measured values at 1440: 331, 265 and 185px. Heights at other widths are not measured. */
   .column {
     position: relative;
@@ -304,7 +304,7 @@
   .column + .column::before {
     content: "";
     position: absolute;
-    top: -68px;
+    top: -62px;
     left: -1px;
     width: 1px;
     background: #313131;
@@ -365,22 +365,25 @@
 
 /* Desktop (1200px and up): the cell geometry of the reference. Below this the footer stacks. */
 @media (min-width: 1200px) {
+  /* Reference (1440): heading box and "Back to top" both start 160px below the footer top; the band is 596px. */
   .cta {
-    padding: 147px 32px 128px;
+    padding: 160px 32px 128px;
   }
 
   /* Reference: "Back to top" at x 808 on the 49% line. The newsletter block sits under it (disabled, see .newsletter). */
   .ctaAside {
     position: absolute;
-    top: 147px;
+    top: 160px;
     left: 49%;
+    right: 0;
     margin-top: 0;
-    padding-left: 40px;
+    padding-inline: 40px;
   }
 
+  /* shortcut: 192px is three 64px lines (the reference box); the line box measures 25px taller here and the cause is not found. */
   .headline {
     width: 438px;
-    height: 217px;
+    height: 192px;
     font-family: var(--bgx-font-heading);
     font-size: var(--bgx-text-h2);
     font-weight: 600;
@@ -388,9 +391,41 @@
     letter-spacing: -1.92px;
   }
 
+  .ctaButton {
+    margin-top: 64px;
+  }
+
+  /* Reference (1440): newsletter 647px wide; input 421 x 32 and Subscribe 210 x 56 with 16px between; note 24px below the row. */
+  .newsletter {
+    max-width: none;
+    margin-top: 132px;
+  }
+
+  .newsletter .newsletterLabel {
+    margin-bottom: 10px;
+  }
+
+  .newsletterRow {
+    gap: 16px;
+    align-items: center;
+  }
+
+  .newsletterInput {
+    height: 32px;
+  }
+
+  .newsletterButton {
+    flex: 0 0 210px;
+    height: 56px;
+  }
+
+  .newsletter .newsletterNote {
+    margin-top: 24px;
+  }
+
   /* Reference (measured): heading 666px below the footer top at 1200 and 1280 (1440 is 670, not matched), services 1264 at every width. */
   .navigation {
-    padding: 70px 0 139px;
+    padding: 64px 0 145px;
   }
 
   .grid,
@@ -445,6 +480,6 @@
   }
 
   .navigation {
-    padding: 70px 0 139px;
+    padding: 64px 0 145px;
   }
 }
