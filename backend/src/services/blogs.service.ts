@@ -382,6 +382,12 @@ export async function listPublicBlogs(query: PublicBlogListQuery) {
   return { items: await hydrate(rows), pagination: makePagination(query.page, query.limit, Number(total)) };
 }
 
+/** Cheap existence check for the public site (HEAD): same rule as getPublicBlog, no content loaded. */
+export async function publicBlogExists(slug: string): Promise<boolean> {
+  const [rows] = await db.query<RowDataPacket[]>(`SELECT 1 FROM blogs b WHERE b.slug = ? AND ${PUBLIC_BLOG_CONDITION} LIMIT 1`, [slug]);
+  return rows.length > 0;
+}
+
 export async function getPublicBlog(slug: string) {
   const [rows] = await db.query<RowDataPacket[]>(`${BLOG_SELECT} WHERE b.slug = ? AND ${PUBLIC_BLOG_CONDITION} LIMIT 1`, [slug]);
   const row = rows[0];

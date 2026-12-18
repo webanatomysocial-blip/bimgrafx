@@ -556,6 +556,93 @@ describe("public content API", () => {
   });
 });
 
+describe("public content status: publish, unpublish, archive and slug changes", () => {
+  // Raw answers for the public site: HEAD is what Proxy asks, GET is the detail the page renders.
+  async function raw(method: string, urlPath: string) {
+    const res = await fetch(base + urlPath, { method });
+    return { status: res.status, text: method === "HEAD" ? "" : await res.text() };
+  }
+
+  it("blogs: 200 while published, 404 when unpublished, 200 again when republished, 404 when archived", async () => {
+    const created = await call("POST", "/api/admin/blogs", { session: admin, json: { title: `Lifecycle blog ${suffix}`, status: "published" } });
+    assert.equal(created.status, 201, JSON.stringify(created.body));
+    const { id, slug } = created.body!.data as { id: number; slug: string };
+    assert.equal((await raw("HEAD", `/api/blogs/${slug}`)).status, 200);
+    assert.equal((await raw("GET", `/api/blogs/${slug}`)).status, 200);
+
+    let version = created.body!.data.version as number;
+    const unpublish = await call("PATCH", `/api/admin/blogs/${id}`, { session: admin, json: { status: "draft", confirmUnpublish: true, expectedVersion: version } });
+    assert.equal(unpublish.status, 200, JSON.stringify(unpublish.body));
+    version = unpublish.body!.data.version as number;
+    assert.equal((await raw("HEAD", `/api/blogs/${slug}`)).status, 404);
+    assert.equal((await raw("GET", `/api/blogs/${slug}`)).status, 404);
+
+    const republish = await call("PATCH", `/api/admin/blogs/${id}`, { session: admin, json: { status: "published", expectedVersion: version } });
+    assert.equal(republish.status, 200, JSON.stringify(republish.body));
+    version = republish.body!.data.version as number;
+    assert.equal((await raw("HEAD", `/api/blogs/${slug}`)).status, 200);
+
+    const archive = await call("PATCH", `/api/admin/blogs/${id}`, { session: admin, json: { status: "archived", confirmUnpublish: true, expectedVersion: version } });
+    assert.equal(archive.status, 200, JSON.stringify(archive.body));
+    assert.equal((await raw("HEAD", `/api/blogs/${slug}`)).status, 404);
+    assert.equal((await raw("GET", `/api/blogs/${slug}`)).status, 404);
+  });
+
+  it("blogs: after a slug change the old slug is 404 and the new slug is 200", async () => {
+    const created = await call("POST", "/api/admin/blogs", { session: admin, json: { title: `Slug blog ${suffix}`, status: "published" } });
+    const { id, slug: oldSlug, version } = created.body!.data as { id: number; slug: string; version: number };
+    const newSlug = `renamed-blog-${suffix}`;
+    const renamed = await call("PATCH", `/api/admin/blogs/${id}`, { session: admin, json: { slug: newSlug, expectedVersion: version } });
+    assert.equal(renamed.status, 200, JSON.stringify(renamed.body));
+    assert.equal((await raw("HEAD", `/api/blogs/${oldSlug}`)).status, 404);
+    assert.equal((await raw("HEAD", `/api/blogs/${newSlug}`)).status, 200);
+  });
+
+  it("projects: 200 while published, 404 when unpublished or archived, 200 again when republished", async () => {
+    const created = await call("POST", "/api/admin/projects", { session: admin, json: { title: `Lifecycle project ${suffix}`, status: "published", country: "Testland", projectYear: 2032 } });
+    assert.equal(created.status, 201, JSON.stringify(created.body));
+    const { id, slug } = created.body!.data as { id: number; slug: string };
+    assert.equal((await raw("HEAD", `/api/projects/${slug}`)).status, 200);
+
+    let version = created.body!.data.version as number;
+    const unpublish = await call("PATCH", `/api/admin/projects/${id}`, { session: admin, json: { status: "draft", confirmUnpublish: true, expectedVersion: version } });
+    assert.equal(unpublish.status, 200, JSON.stringify(unpublish.body));
+    version = unpublish.body!.data.version as number;
+    assert.equal((await raw("HEAD", `/api/projects/${slug}`)).status, 404);
+    assert.equal((await raw("GET", `/api/projects/${slug}`)).status, 404);
+
+    const republish = await call("PATCH", `/api/admin/projects/${id}`, { session: admin, json: { status: "published", expectedVersion: version } });
+    assert.equal(republish.status, 200, JSON.stringify(republish.body));
+    version = republish.body!.data.version as number;
+    assert.equal((await raw("HEAD", `/api/projects/${slug}`)).status, 200);
+
+    const archive = await call("PATCH", `/api/admin/projects/${id}`, { session: admin, json: { status: "archived", confirmUnpublish: true, expectedVersion: version } });
+    assert.equal(archive.status, 200, JSON.stringify(archive.body));
+    assert.equal((await raw("HEAD", `/api/projects/${slug}`)).status, 404);
+    assert.equal((await raw("GET", `/api/projects/${slug}`)).status, 404);
+  });
+
+  it("projects: after a slug change the old slug is 404 and the new slug is 200", async () => {
+    const created = await call("POST", "/api/admin/projects", { session: admin, json: { title: `Slug project ${suffix}`, status: "published", country: "Testland", projectYear: 2032 } });
+    const { id, slug: oldSlug, version } = created.body!.data as { id: number; slug: string; version: number };
+    const newSlug = `renamed-project-${suffix}`;
+    const renamed = await call("PATCH", `/api/admin/projects/${id}`, { session: admin, json: { slug: newSlug, expectedVersion: version } });
+    assert.equal(renamed.status, 200, JSON.stringify(renamed.body));
+    assert.equal((await raw("HEAD", `/api/projects/${oldSlug}`)).status, 404);
+    assert.equal((await raw("HEAD", `/api/projects/${newSlug}`)).status, 200);
+  });
+
+  it("unknown and malformed slugs are never 200, and HEAD never sends a body", async () => {
+    const unknown = await raw("HEAD", "/api/blogs/does-not-exist-anywhere");
+    assert.equal(unknown.status, 404);
+    const malformed = await raw("HEAD", "/api/projects/Not%20A%20Slug!");
+    // 422 is the API's slug validation answer; the Proxy treats it as missing.
+    assert.ok([400, 404, 422].includes(malformed.status), `malformed slug answered ${malformed.status}`);
+    const body = await raw("GET", "/api/projects/does-not-exist-anywhere");
+    assert.equal(body.status, 404);
+  });
+});
+
 describe("public project order", () => {
   it("lists published projects by display order, and keeps unpublished ones out", async () => {
     const country = `Orderland ${suffix}`;

@@ -11,6 +11,7 @@ publicProjectRoutes.get("/categories", projects.categoriesPublic);
 publicProjectRoutes.get("/filters", projects.filtersPublic);
 publicProjectRoutes.get("/", validate(publicProjectListQuery, "query"), projects.listPublic);
 publicProjectRoutes.get("/:slug/related", validate(slugParams, "params"), validate(relatedQuery, "query"), projects.relatedPublic);
+publicProjectRoutes.head("/:slug", validate(slugParams, "params"), projects.existsPublic);
 publicProjectRoutes.get("/:slug", validate(slugParams, "params"), projects.getPublic);
 
 export const adminProjectRoutes = Router();

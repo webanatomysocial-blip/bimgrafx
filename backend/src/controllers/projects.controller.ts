@@ -14,6 +14,12 @@ export async function listPublic(req: Request, res: Response) {
   sendPaginated(res, result.items, result.pagination);
 }
 
+/** HEAD /:slug. 200 when the project is publicly visible, 404 otherwise. No body. */
+export async function existsPublic(req: Request, res: Response) {
+  const { slug } = valid<z.infer<typeof slugParams>>(req, "params");
+  res.status((await projects.publicProjectExists(slug)) ? 200 : 404).end();
+}
+
 export async function getPublic(req: Request, res: Response) {
   const { slug } = valid<z.infer<typeof slugParams>>(req, "params");
   sendSuccess(res, await projects.getPublicProject(slug), "Project retrieved");

@@ -453,6 +453,12 @@ export async function listPublicProjects(query: PublicProjectListQuery) {
   return { items: await hydrate(rows), pagination: makePagination(query.page, query.limit, Number(total)) };
 }
 
+/** Cheap existence check for the public site (HEAD): same rule as getPublicProject, no content loaded. */
+export async function publicProjectExists(slug: string): Promise<boolean> {
+  const [rows] = await db.query<RowDataPacket[]>(`SELECT 1 FROM projects p WHERE p.slug = ? AND ${PUBLIC_PROJECT_CONDITION} LIMIT 1`, [slug]);
+  return rows.length > 0;
+}
+
 export async function getPublicProject(slug: string) {
   const [rows] = await db.query<RowDataPacket[]>(`${PROJECT_SELECT} WHERE p.slug = ? AND ${PUBLIC_PROJECT_CONDITION} LIMIT 1`, [slug]);
   const row = rows[0];

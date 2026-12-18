@@ -10,6 +10,7 @@ export const publicBlogRoutes = Router();
 publicBlogRoutes.get("/categories", blogs.categoriesPublic);
 publicBlogRoutes.get("/", validate(publicBlogListQuery, "query"), blogs.listPublic);
 publicBlogRoutes.get("/:slug/related", validate(slugParams, "params"), validate(relatedQuery, "query"), blogs.relatedPublic);
+publicBlogRoutes.head("/:slug", validate(slugParams, "params"), blogs.existsPublic);
 publicBlogRoutes.get("/:slug", validate(slugParams, "params"), blogs.getPublic);
 
 /** Admin (mounted under /api/admin/blogs after requireAuth + requireCsrf). */
