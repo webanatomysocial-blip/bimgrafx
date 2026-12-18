@@ -186,6 +186,13 @@
   display: block;
   width: 18px;
   height: 18px;
+  transition: transform var(--bgx-duration-roll) var(--bgx-ease-standard);
+}
+
+/* The arrow also moves 4px to the right on hover and keyboard focus. */
+.directions:hover .arrow,
+.directions:focus-visible .arrow {
+  transform: translateX(4px);
 }
 
 @media (min-width: 1200px) {
