@@ -4,7 +4,8 @@
 // - journeyTimeline: the "1997–1999" entry is the only dated item. Every "Year" value is the reference's placeholder, not a date.
 // - Timeline and team bodies describe history and people as the reference states them; treat them as unconfirmed.
 
-export type AboutPerson = { name: string; role: string; location?: string; image: string };
+// linkedin: the member's profile URL. Not yet supplied for any member, so the icon is shown but is not a link.
+export type AboutPerson = { name: string; role: string; location?: string; image: string; linkedin?: string };
 
 export const aboutHero = {
   title: "About",

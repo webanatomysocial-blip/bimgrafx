@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
+import { AnimatedLink } from "@/components/website/shared/AnimatedLink/AnimatedLink";
 import { Container } from "@/components/website/shared/Container/Container";
 import { SectionLabel } from "@/components/website/shared/SectionLabel/SectionLabel";
 import { Reveal } from "@/components/animations/Reveal/Reveal";
@@ -21,17 +21,12 @@ export function AboutTeam() {
             {teamSection.title}
           </h2>
           <p className={styles.lead}>{teamSection.intro}</p>
-          {joinUnbuilt ? (
-            <span className={styles.cta} aria-disabled="true">
+          <span className={styles.cta}>
+            <AnimatedLink href={teamSection.ctaHref} disabled={joinUnbuilt}>
               {teamSection.ctaLabel}
-              <span aria-hidden="true" className={styles.arrow}>→</span>
-            </span>
-          ) : (
-            <Link href={teamSection.ctaHref} className={styles.cta}>
-              {teamSection.ctaLabel}
-              <span aria-hidden="true" className={styles.arrow}>→</span>
-            </Link>
-          )}
+            </AnimatedLink>
+            <span aria-hidden="true" className={styles.arrow}>→</span>
+          </span>
         </div>
 
         <Reveal>
@@ -61,6 +56,21 @@ export function AboutTeam() {
               <ul className={styles.grid}>
                 {group.people.map((person: AboutPerson) => (
                   <li key={person.name} className={styles.card}>
+                    {person.linkedin ? (
+                      <a
+                        href={person.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.linkedin}
+                        aria-label={`${person.name} on LinkedIn`}
+                      >
+                        <span className={styles.glyph} aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <span className={styles.linkedin} aria-hidden="true">
+                        <span className={styles.glyph} />
+                      </span>
+                    )}
                     <div className={styles.cardPhoto}>
                       <Image src={person.image} alt={person.name} fill sizes="88px" className={styles.photo} />
                     </div>
