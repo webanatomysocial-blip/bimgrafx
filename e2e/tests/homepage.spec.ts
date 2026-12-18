@@ -9,7 +9,7 @@ test.describe("homepage", () => {
     await expect(page.getByRole("list", { name: "Clients" }).locator("li").first()).toBeAttached();
 
     const order = await page.evaluate(() => Array.from(document.querySelectorAll("h2")).map((h) => h.textContent ?? ""));
-    const expected = ["What We Do", "Join Our Team", "Latest Articles"];
+    const expected = ["What We Do", "Why BimgrafX", "How We Work", "Our Leaders", "Common Questions", "Join Our Team", "Latest Articles"];
     const positions = expected.map((title) => order.indexOf(title));
     expect(positions.every((index) => index >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
@@ -40,6 +40,19 @@ test.describe("homepage", () => {
     await expect(cards.first()).toHaveAttribute("href", "/insights/test-article-one");
     await expect(blog.getByText(/Test draft|Test archived/)).toHaveCount(0);
     await expect(blog.getByRole("link", { name: /All articles/ })).toHaveAttribute("href", "/insights");
+  });
+
+  test("Why BimgrafX: the first card starts open, and hover, click or focus opens another card", async ({ page, watch }) => {
+    await page.goto("/");
+    const cards = page.locator("section", { has: page.getByRole("heading", { name: "Why BimgrafX" }) }).locator("ul > li");
+    await expect(cards).toHaveCount(4);
+    const trigger = (index: number) => cards.nth(index).getByRole("button");
+    await expect(trigger(0)).toHaveAttribute("aria-expanded", "true");
+    await trigger(1).click();
+    await expect(trigger(1)).toHaveAttribute("aria-expanded", "true");
+    await expect(trigger(0)).toHaveAttribute("aria-expanded", "false");
+    await trigger(2).hover();
+    await expect(trigger(2)).toHaveAttribute("aria-expanded", "true");
   });
 
   test("the events tabs filter the single event by status", async ({ page, watch }) => {

@@ -10,6 +10,7 @@ import { HomeFaq } from "@/components/website/home/HomeFaq/HomeFaq";
 import { HomeFeaturedProjects } from "@/components/website/home/HomeFeaturedProjects/HomeFeaturedProjects";
 import { HomeProcess } from "@/components/website/home/HomeProcess/HomeProcess";
 import { HomeTeam } from "@/components/website/home/HomeTeam/HomeTeam";
+import { HomeWhy } from "@/components/website/home/HomeWhy/HomeWhy";
 import styles from "@/components/website/home/HomeServices/HomeServices.module.css";
 import { ServiceShowcase } from "@/components/website/services/ServiceShowcase/ServiceShowcase";
 import { getPageMetadata } from "@/lib/seo/metadata";
@@ -43,6 +44,7 @@ export default function HomePage() {
           endCta={{ label: servicesEndCtaLabel, href: servicesCopy.ctaHref ?? null }}
         />
       </div>
+      <HomeWhy />
       <HomeProcess />
       <HomeTeam />
       <HomeFaq />

@@ -45,6 +45,29 @@ Known differences, each a decision rather than a missing fix:
 - **Global footer.** At 1024 the reference shows no footer text, and this site renders its footer (about 1646px tall, global layout). The footer is approved and was not changed.
 - **Services photo below 1200px.** The reference's tablet photo is a full-width 900px block, which matches. The Services heading is 40px on the homepage (set through the `--service-title-*` variables) and stays 54px and 34px on the inner Services page.
 
+## Homepage completion pass (brief 233d, homepage)
+
+Measured against the live reference at 1440 unless stated. Scripts were run in the scratch folder and deleted after use.
+
+Changed:
+- **Why BimgrafX** (new, `components/website/home/HomeWhy`). Placed between What We Do and How We Work. Label at 10159 and heading at 10187 match the reference, the section is 754 px tall (reference 753), and How We Work follows 874 px after the label (reference 873). Cards are 80 to 1360, 453 and 260 px wide (reference 454 and 259), 460 px tall, 16 px apart. Hover, click or focus opens a card and it stays open after the pointer leaves, as on the reference. Expansion runs about 0.6 s with an ease-in-out curve (the reference settles at about 600 ms). Below 1200 the cards stack, the active card is full width (984 px at 1024, 350 px at 390, both match). Copy: see the decisions below.
+- **Footer at 1920** (`layout/Footer/Footer.module.css`, 1600 px and up only). The column dividers are full height from the top rule to the brand strip on the 25/49/73% lines, and the rule above the legal row is removed, as on the reference. The 1440 layout is unchanged (the rule is inside the 1600 block; not re-measured at 1440 in this pass).
+
+Not changed, and why:
+- **Featured carousel is empty in the dev data.** The public API returns zero published projects (`/api/projects` total 0), so the carousel is missing and the section is 477 px shorter than the reference from there on. This is data, not layout. Projects need to be published and featured in the CMS before this section can be compared. No content was added to the database.
+- **Header and menu, hero CTA hover, loading sequence, architectural grid lines, About heading, Leaders, Careers, Latest Articles and page transitions** were not re-audited in this pass. Each needs its own measurement against the reference.
+- **Footer newsletter.** The reference Subscribe button is a filled brown button with an arrow and says "By subscribing you agree to our privacy policy." Local keeps the disabled outlined button and the "not available yet" notice, so the newsletter does not look working.
+- **Footer below 1600 px.** The reference's 1440 dividers are fixed-length and stepped, as recorded in `FOOTER-VISUAL-MOTION-AUDIT.md`. Widths between 1440 and 1600 were not measured.
+
+Checks: typecheck and lint pass. Homepage E2E on the dev target 28 of 28 (desktop, tablet and mobile). Production build passes (test API on 5100 during the build, stopped afterwards). Production E2E for homepage and navigation: 42 of 42.
+
+Not committed: `layout/Footer/Footer.tsx` has an uncommitted change (the bottom-band divider markup, `bottomGrid` and `bottomLine`) that was already in the working tree before this pass. The 1920 footer dividers above do not depend on it.
+
+Copy decisions (confirm before publishing):
+- The reference's Why lead starts with a "Lorem ipsum" fragment. It is not published; the lead is the approved services intro.
+- The reference's cards 02 to 04 use template copy (Framer, Webflow, Lighthouse, "Weeks 1 to 2"). They are not published. Each card uses an approved BimgrafX sentence already on the site: 02 from the About intro, 03 from the Process "Quality & Handover" summary, 04 from the FAQ on remote collaboration. Card 01 keeps the reference's own wording, which mentions "a decade", the same provisional figure as "10 years" above.
+- Card labels and titles use Poppins, not the reference's Manrope and Golos Text. The brief limits public fonts to Poppins and Inter.
+
 ## Animation
 
 See `docs/PUBLIC-MOTION-SPEC.md`, section 9 (Homepage sections).

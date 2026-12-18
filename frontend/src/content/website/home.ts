@@ -44,3 +44,50 @@ export const homeShowcase = {
   alt: "Mosque in Dubai, photographed from the front",
   tag: "MOSQUE - DUBAI",
 } as const;
+
+// "Why BimgrafX" (the reference's "Our Advantage" block, after What We Do and before How We Work). The reference's lead
+// starts with a "Lorem ipsum" placeholder fragment and its cards 02 to 04 carry template copy (Framer, Webflow, Lighthouse).
+// Neither is published. The lead uses the approved services intro; each card uses an approved BimgrafX sentence that is
+// already on the site (section-copy.ts, process.ts, faqs.ts). Card 01 keeps the reference's own wording. Titles follow the
+// brief. The "decade" in card 01 matches the "10 years" heading and is provisional with it.
+export const whyCopy = {
+  eyebrow: "Our Advantage",
+  title: "Why BimgrafX",
+  description:
+    "From design to construction and beyond, BimgrafX delivers integrated BIM, digital engineering, and technology-driven solutions across the entire building lifecycle.",
+} as const;
+
+export const whyCards = [
+  {
+    id: "experience",
+    number: "01",
+    category: "Experience",
+    title: "Proven Expertise",
+    description:
+      "With a decade of BIM delivery experience, we bring technical knowledge and multidisciplinary expertise to projects of varying scale and complexity.",
+  },
+  {
+    id: "technology",
+    number: "02",
+    category: "Technology",
+    title: "Digital Innovation",
+    description:
+      "We connect architecture, engineering, and technology to simplify complex projects and create smarter, more efficient built environments.",
+  },
+  {
+    id: "quality",
+    number: "03",
+    category: "Quality",
+    title: "Commitment to Quality",
+    description:
+      "We deliver quality-checked models, documentation, and digital assets ready for the next project stage.",
+  },
+  {
+    id: "global-reach",
+    number: "04",
+    category: "Global Reach",
+    title: "Global Delivery",
+    description:
+      "We collaborate with project teams remotely through digital workflows, enabling seamless coordination across different locations.",
+  },
+] as const;

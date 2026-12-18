@@ -1,0 +1,246 @@
+/* Homepage "Why BimgrafX". Measured at 1440 against the reference: label at y 10159, heading at 10187 (64 px), lead right
+   aligned to the 1360 edge (502 px wide), cards at 10332 and 460 px tall, 80 to 1360 with a 16 px gap. The active card is
+   454 px wide and the others 259 px, which is a 7 : 4 flex split. The card row animates on click or hover (about 0.6 s). */
+
+.section {
+  position: relative;
+  padding-block: 120px 120px;
+  overflow: clip;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  /* The reference content runs from x 80 to 1360 at 1440. The shared container pads 40 px, so this band uses 80 px. */
+  padding-inline: 80px;
+}
+
+
+.heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 502px);
+  align-items: center;
+  column-gap: 40px;
+}
+
+.title {
+  margin-top: 8px;
+  font-family: var(--bgx-font-heading);
+  font-size: 64px;
+  line-height: 90px;
+  font-weight: var(--bgx-weight-semibold);
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-white);
+}
+
+.lead {
+  justify-self: end;
+  width: 502px;
+  margin: 0;
+  font-family: var(--bgx-font-heading);
+  font-size: 18px;
+  line-height: 23.4px;
+  font-weight: var(--bgx-weight-medium);
+  letter-spacing: -0.03em;
+  color: var(--bgx-color-text-on-dark-soft);
+}
+
+.cards {
+  display: flex;
+  gap: 16px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card,
+.cardActive {
+  position: relative;
+  flex: 4 1 0;
+  min-width: 0;
+  height: 460px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  transition:
+    flex-grow 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+    border-color 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.cardActive {
+  flex-grow: 7;
+  border-color: rgb(255 255 255 / 0.5);
+}
+
+.trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  padding: 32px;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--bgx-color-white);
+  outline-offset: -2px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  white-space: normal;
+}
+
+.category {
+  font-family: var(--bgx-font-heading);
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: var(--bgx-weight-medium);
+  color: var(--bgx-color-white);
+  transition: color 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.cardTitle {
+  font-family: var(--bgx-font-heading);
+  font-size: 24px;
+  line-height: 31px;
+  font-weight: var(--bgx-weight-regular);
+  color: rgb(255 255 255 / 0.5);
+  transition: color 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.cardActive .cardTitle {
+  color: var(--bgx-color-white);
+}
+
+.cardActive .category {
+  color: var(--bgx-color-white);
+}
+
+.card .category {
+  color: rgb(255 255 255 / 0.5);
+}
+
+/* The body sits at the lower left. Inactive cards keep it hidden, so the layout does not move when a card opens. */
+.body {
+  display: block;
+  max-width: 300px;
+  margin-top: auto;
+  padding-bottom: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    visibility 0.5s;
+}
+
+.cardActive .body {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0.2s;
+}
+
+.text {
+  display: block;
+  font-family: var(--bgx-font-heading);
+  font-size: 16px;
+  line-height: 27px;
+  font-weight: var(--bgx-weight-regular);
+  color: rgb(255 255 255 / 0.85);
+}
+
+.marker {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  background: none;
+  transition: border-color 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.cardActive .marker {
+  border-color: var(--bgx-color-accent-orange);
+  background: linear-gradient(var(--bgx-color-accent-orange), var(--bgx-color-accent-orange)) center / 10px 10px no-repeat;
+}
+
+/* Below 1200px the cards stack. The active card is full width and its body opens with a height transition. */
+@media (max-width: 1199px) {
+  .section {
+    padding-block: 120px;
+  }
+
+  .inner {
+    padding-inline: 20px;
+  }
+
+  .heading {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+
+  .lead {
+    justify-self: start;
+    width: auto;
+    max-width: 502px;
+  }
+
+  .cards {
+    flex-direction: column;
+    margin-top: 48px;
+  }
+
+  .card,
+  .cardActive {
+    flex: none;
+    height: auto;
+    transition: border-color 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .trigger {
+    height: auto;
+    padding: 24px;
+  }
+
+  .body {
+    display: grid;
+    grid-template-rows: 0fr;
+    max-width: none;
+    margin-top: 0;
+    padding-bottom: 0;
+    transform: none;
+    transition: grid-template-rows 0.6s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.5s ease, visibility 0.5s;
+  }
+
+  .cardActive .body {
+    grid-template-rows: 1fr;
+    margin-top: 16px;
+    padding-bottom: 24px;
+  }
+
+  .text {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cardActive,
+  .category,
+  .cardTitle,
+  .body,
+  .cardActive .body,
+  .marker {
+    transition: none;
+  }
+}

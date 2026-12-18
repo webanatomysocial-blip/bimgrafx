@@ -213,6 +213,7 @@
 .brands {
   padding-block: 40px;
   background: var(--bgx-color-footer-brands);
+  will-change: clip-path;
 }
 
 .brandList {
@@ -240,11 +241,20 @@
   object-fit: contain;
 }
 
-/* 4. Bottom band. Services row 27px below the strip; legal row 59px below the services row. */
+/* 4. Bottom band. Two equal rows divided by a full-width rule and the three column lines (25%, 49%, 73%). */
 .bottom {
+  --footer-bottom-text: rgb(255 255 255 / 0.57);
+  --footer-bottom-rule: rgb(255 255 255 / 0.09);
+  --footer-bottom-highlight: #f5e26b;
   position: relative;
-  padding: 27px 0 32px;
+  padding: 30px 0;
   background: var(--bgx-color-surface-dark);
+}
+
+.navRule,
+.navGrid,
+.bottomGrid {
+  display: none;
 }
 
 .services,
@@ -260,71 +270,78 @@
   font-weight: var(--bgx-weight-regular);
   line-height: 20px;
   text-align: center;
-  color: var(--bgx-color-text-on-dark-soft);
+  color: var(--footer-bottom-text);
 }
 
-.legal {
-  margin-top: 40px;
+.legalRule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-block: 20px;
+  background: var(--footer-bottom-rule);
+  transform-origin: left center;
+  will-change: transform;
 }
 
-/* Horizontal dividers, measured by pixel on the reference at 1440px (desktop only; mobile was not measured for them).
-   Both rules are #313131 and run from x 0 to x 1251 of the 1425px content width (173px short of the right edge).
-   The line above the legal row sits 27px above its text. Width at 1920px is not measured. */
 @media (min-width: 1200px) {
-  .navigation::before {
-    content: "";
+  .navRule {
     position: absolute;
     top: 0;
     left: 0;
-    width: calc(100% - 173px);
+    display: block;
+    width: 100%;
     height: 1px;
-    background: #313131;
+    background: var(--bgx-grid-line-footer);
+    transform-origin: left center;
+    will-change: transform;
   }
 
-  .legal {
-    position: relative;
-  }
-
-  .legal::before {
-    content: "";
+  .navGrid,
+  .bottomGrid {
     position: absolute;
-    top: -27px;
-    left: 0;
-    width: calc(100% - 173px);
-    height: 1px;
-    background: #313131;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    pointer-events: none;
   }
 
-  /* Column dividers, from 2px below the nav top rule (62px above the columns, which start 64px below it). Their lengths are not the column heights on the reference
-     (the text runs past them), so they are the measured values at 1440: 331, 265 and 185px. Heights at other widths are not measured. */
-  .column {
-    position: relative;
-  }
-
-  .column + .column::before {
-    content: "";
+  .navLine,
+  .bottomLine {
     position: absolute;
-    top: -62px;
-    left: -1px;
+    top: 0;
+    bottom: 0;
     width: 1px;
-    background: #313131;
+    background: var(--bgx-grid-line-footer);
+    transform-origin: top center;
+    will-change: transform;
   }
 
-  .column:nth-child(2)::before {
-    height: 331px;
+  .navLine:nth-child(1),
+  .bottomLine:nth-child(1) {
+    left: 25%;
   }
 
-  .column:nth-child(3)::before {
-    height: 265px;
+  .navLine:nth-child(2),
+  .bottomLine:nth-child(2) {
+    left: 49%;
   }
 
-  .column:nth-child(4)::before {
-    height: 185px;
+  .navLine:nth-child(3),
+  .bottomLine:nth-child(3) {
+    left: 73%;
+  }
+
+  .legalRule {
+    margin-block: 30px;
   }
 }
 
 .services li :is(a, span) {
-  color: var(--bgx-color-text-on-dark-soft);
+  color: var(--footer-bottom-text);
+}
+
+.bottom .legalLink {
+  color: var(--footer-bottom-text);
 }
 
 .copyright,
@@ -333,13 +350,13 @@
   margin: 0;
 }
 
-/* Reference: "Designed by @" at 50% white, "Web Anatomy" in yellow (#ffdd00), Inter 16px 400, in the fourth cell. */
+/* Reference: "Designed by @" in muted grey, "Web Anatomy" in yellow, Inter 16px 400, in the fourth cell. */
 .credit {
-  color: var(--bgx-color-text-on-dark-soft);
+  color: var(--footer-bottom-text);
 }
 
 .creditName {
-  color: var(--bgx-color-highlight);
+  color: var(--footer-bottom-highlight);
 }
 
 @media (min-width: 768px) {
@@ -437,12 +454,8 @@
     align-items: start;
   }
 
-  .legal {
-    margin-top: 59px;
-  }
-
   .bottom {
-    padding-top: 27px;
+    padding: 30px 0;
   }
 
   /* Nav: text 16px inside each cell, 32px in the first. */
@@ -454,7 +467,7 @@
     padding-left: 32px;
   }
 
-  /* Services and legal rows: each cell's text is centred in the cell (the first cell starts at the 16px frame). */
+  /* Services and legal rows: each cell's text is centred in the cell (outer cells inset 16px from the page edge). */
   .services li,
   .legal > * {
     padding: 0;
@@ -463,6 +476,11 @@
   .services li:first-child,
   .legal > :first-child {
     padding-left: 16px;
+  }
+
+  .services li:last-child,
+  .legal > :last-child {
+    padding-right: 16px;
   }
 }
 
@@ -479,5 +497,27 @@
 
   .navigation {
     padding: 64px 0 145px;
+  }
+
+  /* 1920px reference: the column dividers are full height, from the top rule to the brand strip, on the same 25%, 49%
+     and 73% lines as the bottom band. No rule sits above the legal row. The 1440 lengths above are not used here. */
+  .column + .column::before {
+    display: none;
+  }
+
+  .navigation::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--bgx-grid-line-footer), var(--bgx-grid-line-footer)) 25% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--bgx-grid-line-footer), var(--bgx-grid-line-footer)) 49% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--bgx-grid-line-footer), var(--bgx-grid-line-footer)) 73% 0 / 1px 100% no-repeat;
+  }
+
+  .legal::before {
+    display: none;
   }
 }
