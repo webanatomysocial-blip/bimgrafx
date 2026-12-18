@@ -482,3 +482,21 @@ Measured with the same probe on both sites (1440, section top 1747, reveals sett
 
 ### Not verified this round
 Header, menu, footer, inner pages, responsive breakpoints, page transitions, the Services pin, Team and FAQ interactions, Blog and Events image effects, backend tests, production build checks.
+
+## Round 11: Services hero, ecosystem, photo stage, industries, offices (2026-12-18)
+
+Scope: the Services page only (the brief's Tasks 1 to 8), with the homepage showcase as a regression check. Full detail, numbers and open items are in `SERVICES-VISUAL-MOTION-AUDIT.md`.
+
+Commits (not merged): `97cb9a1` hero load and title fit, `f2b27e0` ecosystem reveal timing and logo, `383f4d8` industries geometry, `6a0a480` offices label, `d47a2c7` showcase inline inset at 1199 and below (shared with the homepage), `fa4862e` hero title scale and CTA width, `6b66c10` showcase probe.
+
+Measured and corrected:
+- Hero: title box scales with the viewport (12.85vw; 185 px at 1440, where glyphs were already matched); CTA width 25vw - 20px, right-aligned, full width below 1200 (opt-in `ctaFluid`, Services only). Photo scale and the warm-load timeline match within 1 to 2 px from 600 ms.
+- Ecosystem reveal: logo first (about 150 ms), panel from about 180 ms over 0.35 s with a 0.2 s delay, exit 0.15 s. Measured from 25 fps video of two cards. Reduced-motion rule now covers the hover and focus transitions.
+- Showcase: all nine transitions match at 0/25/50/75/100 % (incoming top 889, 664, 439, 214, 0 against 888, 663, 438, 213, 0); entry and pin offsets identical.
+- Industries: photos 328 x 421 on a 412 px pitch, captions 30 px from the photo bottom; names match to the pixel. No hover effect on either site.
+- Offices: the Services-only top padding is 133 px (was 184), so the OFFICES label is at 12836 as on the reference. Footer still 11 px lower (shared frame height; decision open).
+- Inline photos at 1199 and below: 21 px inset (was 20); matches reference on Services and homepage.
+
+Checks: typecheck and lint pass; Services and homepage E2E 28 of 28 on the dev target and 28 of 28 on the production target (after rebuilding the frontend with `BACKEND_URL` set); production build passes; zero console errors or warnings on `/services` and `/` at 1440 and 390.
+
+Open (see the Services doc): cold, refresh and back/forward hero timing; Our Work hover roll; ecosystem keyboard, touch and rapid movement; Industries overlay strength; footer and frame height below 1200; header; recordings at 60 fps; the uncommitted `backend/tests/visual-audit/reference-content.ts` (origin not confirmed).

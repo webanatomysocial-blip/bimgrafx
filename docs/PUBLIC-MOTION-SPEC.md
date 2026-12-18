@@ -194,8 +194,12 @@ Not reproduced by the live reference (kept because the approved recording shows 
 
 ## 13. Services ecosystem and footer motion (round 10)
 
-- Ecosystem card reveal (hover and keyboard focus): the white panel translates from 100% to 0 over 0.5 s, `cubic-bezier(0.25, 0.1, 0.25, 1)`.
-- Ecosystem logo: opacity 0 to 1 over 0.3 s, 0.15 s delay, after the panel starts.
-- Reduced motion: both transitions are removed (the end state shows at once).
+- Ecosystem card reveal (hover and keyboard focus), measured against the reference with 25 fps video (Design and BIM & GrafX cards, two runs each):
+  - Enter: the panel starts 0 ms after the pointer enters, 0.35 s, `cubic-bezier(0.22, 1, 0.36, 1)`, after a 0.2 s delay. The reference starts at about 200 ms after the pointer enters (the first 40 ms frames are within 30 ms of the local curve) and is fully covered at about 500 ms.
+  - Exit: the panel slides out in 0.15 s, `cubic-bezier(0.4, 0, 1, 1)`, with no delay. The reference is out within about 150 ms.
+  - Logo: a separate element above the panel. It appears at 0.15 s with a 0.1 s fade. The reference logo is fully visible by about 170 ms, before the panel reaches it, and does not travel with the panel.
+  - Not matched: the reference panel is slightly translucent while it rises (the photo shows through until about 450 ms); local's panel is opaque. The cause is not confirmed.
+- Ecosystem logo: see above. The previous values (0.3 s, 0.15 s delay, inside the panel) were replaced in this round.
+- Reduced motion, verified in a browser: the reveal and logo have `transition: none` at rest.
 - Footer newsletter: no motion. Its controls are disabled.
 - Footer nav links underline on hover (no roll), as verified by `navigation.spec.ts`. Back to top hover fill is not measured yet.
