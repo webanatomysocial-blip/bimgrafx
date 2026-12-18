@@ -59,6 +59,19 @@
   padding: 200px var(--bgx-page-padding) 20px;
 }
 
+/* Services (insetTop): the reference steps the text block down at 430, 600 and 820px. Other heroes leave the vars unset. */
+@media (min-width: 430px) and (max-width: 599px) {
+  .inner { padding-top: calc(200px + var(--hero-inset-small, 0px)); }
+}
+
+@media (min-width: 600px) and (max-width: 768px) {
+  .inner { padding-top: calc(200px + var(--hero-inset-tablet, 0px)); }
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+  .inner { padding-top: calc(200px + var(--hero-inset-laptop, 0px)); }
+}
+
 .copy {
   display: flex;
   flex-direction: column;

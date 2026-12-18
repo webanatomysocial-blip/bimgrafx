@@ -25,6 +25,7 @@ export default function ServicesPage() {
         image={servicesHero.image}
         titleFit={servicesHero.titleFit}
         introWidth={servicesHero.introWidth}
+        insetTop={servicesHero.insetTop}
         ctaCellWidth={servicesHero.ctaCellWidth}
         shade
         shadeTone="gradient"

@@ -12,6 +12,9 @@ export const servicesHero = {
   // Scales with the viewport like the reference: 185px at 1440 (glyphs 660 x 140), tracking and line box in em.
   titleFit: { fontSize: "12.85vw", letterSpacing: "-0.0692em", lineHeight: "0.892em", offsetTop: "-0.07vw" },
   introWidth: "520px",
+  // Below 1200px the reference moves the text block down at three width bands (measured 430-500px: 15px, 600-768px: 26px,
+  // 820-1199px: 17px); 320-390px is 4px and stays as it is.
+  insetTop: { small: "15px", tablet: "26px", laptop: "17px" },
   // Reference CTA total is 25vw - 20px (280 at 1200, 300 at 1280, 340 at 1440, 460 at 1920); the arrow cell and gap take 56px.
   ctaCellWidth: "calc(25vw - 76px)",
 };

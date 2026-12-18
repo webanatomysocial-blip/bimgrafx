@@ -25,6 +25,8 @@ type PageHeroProps = {
   titleFit?: { fontSize: string; letterSpacing: string; lineHeight: string; offsetTop?: string };
   /** Desktop intro width (1200px and up). Default 680px. */
   introWidth?: string;
+  /** Below 1200px: extra top inset of the text block per width band (430-599, 600-768, 769-1199px). Default 0. */
+  insetTop?: { small: string; tablet: string; laptop: string };
   /** Desktop width of the CTA's label cell (1200px and up). Default 284px. The arrow cell stays 52px. */
   ctaCellWidth?: string;
   /** footer: the white CTA (white cells, #0a0a0a label), as the Services reference. Default: the light grey cells. */
@@ -57,6 +59,7 @@ export function PageHero({
   titleTone = "display",
   titleFit,
   introWidth,
+  insetTop,
   ctaCellWidth,
   ctaTone = "default",
   ctaFluid = false,
@@ -79,6 +82,7 @@ export function PageHero({
         }
       : {}),
     ...(introWidth ? { "--hero-intro-width": introWidth } : {}),
+    ...(insetTop ? { "--hero-inset-small": insetTop.small, "--hero-inset-tablet": insetTop.tablet, "--hero-inset-laptop": insetTop.laptop } : {}),
     ...(ctaCellWidth ? { "--hero-cta-cell": ctaCellWidth } : {}),
     // The footer tone reads its label width from --cta-label-width (default 224px); the hero keeps its own cell width.
     ...(ctaCellWidth && ctaTone === "footer" ? { "--cta-label-width": ctaCellWidth } : {}),

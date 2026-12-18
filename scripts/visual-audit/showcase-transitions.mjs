@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Scroll-position probe for the Services photo stage: for each of the ten photos, the scroll offset at which its frame
 // enters (top = viewport bottom) and at which it is pinned (top = 0), plus the stage frame size.
-// node scripts/visual-audit/showcase-transitions.mjs --site reference|local --out <file.json> [--step 10]
+// node scripts/visual-audit/showcase-transitions.mjs --site reference|local --out <file.json> [--step 10] [--reverse]
+// --reverse: the exact checkpoints are reached by scrolling upwards (from below each transition), not downwards.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { chromium } from "playwright";
@@ -11,6 +12,7 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((acc, cur, i, all) 
 const site = args.site ?? "local";
 const out = resolve(args.out ?? "showcase-transitions.json");
 const step = Number(args.step ?? 10);
+const reverse = "reverse" in args;
 mkdirSync(dirname(out), { recursive: true });
 
 const browser = await chromium.launch();
@@ -61,7 +63,13 @@ for (let k = 1; k < result.length; k++) {
   const entry = result[k].enterAt;
   if (entry === null) continue;
   const rows = [];
-  for (const pct of [0, 25, 50, 75, 100]) {
+  const pcts = reverse ? [100, 75, 50, 25, 0] : [0, 25, 50, 75, 100];
+  if (reverse) {
+    // Arrive from below: scroll past the transition's end first, so every checkpoint is reached by an upward move.
+    await page.evaluate((v) => window.scrollTo(0, v), entry + 1200);
+    await page.waitForTimeout(120);
+  }
+  for (const pct of pcts) {
     const y = entry + (900 * pct) / 100;
     await page.evaluate((v) => window.scrollTo(0, v), y);
     await page.waitForTimeout(30);
@@ -73,6 +81,6 @@ for (let k = 1; k < result.length; k++) {
   }
   checkpoints.push({ transition: `${k}->${k + 1}`, rows });
 }
-writeFileSync(out, JSON.stringify({ site, step, frames: result, checkpoints, samples: samples.length }, null, 2));
+writeFileSync(out, JSON.stringify({ site, step, reverse, frames: result, checkpoints, samples: samples.length }, null, 2));
 console.log(JSON.stringify(result.map((r) => [r.index, r.src, r.frameRect, r.enterAt, r.pinnedAt])));
 await browser.close();

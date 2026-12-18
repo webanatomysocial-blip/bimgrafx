@@ -144,15 +144,18 @@
   inset: 0;
   background: var(--bgx-color-white);
   transform: translate3d(0, 100%, 0);
+  opacity: 0.6;
   /* Exit (pointer leaves): quick slide out. Reference: gone within about 150 ms. */
-  transition: transform 0.15s cubic-bezier(0.4, 0, 1, 1);
+  transition: transform 0.15s cubic-bezier(0.4, 0, 1, 1), opacity 0.15s ease;
 }
 
 /* Enter: the reference waits about 200 ms, then the panel rises fast and settles by about 550 ms. */
 .card:hover .reveal,
 .card:focus-visible .reveal {
   transform: translate3d(0, 0, 0);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  opacity: 1;
+  /* The panel is translucent while it rises (reference: about 0.68 at 250 ms, opaque by about 530 ms). */
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
 }
 
 /* Reference: the logo sits in a 312 x 66 box inset 12px, scaled to fit (contain), centred vertically. */

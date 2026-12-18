@@ -1,114 +1,148 @@
 # Services page: visual and motion audit
 
-Status: **partly complete.** Hero geometry, ecosystem reveal timing, the nine photo transitions, Industries geometry, Offices spacing and the 1199 and below photo insets are measured against the reference and corrected. Still open: the items under "Open" at the end, including cold, refresh and back/forward hero timing, the Our Work hover roll, touch and keyboard behaviour on the ecosystem, and recordings at 60 fps.
+Status: **closing pass complete.** Services geometry, the nine photo transitions and the ecosystem reveal are measured against the reference and match within 1 to 3 px. The closing pass checked the Our Work hover, the ecosystem translucency and interactions, upward scrolling, hero load on cold load, refresh and client navigation, the 1199/1200 breakpoint and the tablet heading offsets. Accepted minor differences are listed below. Two items remain open: the mobile showcase pitch and the Offices and footer position below 1200 px.
 
 Reference: `https://bimgrafxv2.framer.website/what-we-offer`. Local: `/services` (noindex until approved).
 
-Measurement setup: headless Chromium, 1440 x 900 viewport with no scrollbar (the reference and local share it). Earlier numbers in this file were taken in a browser with a 15 px scrollbar and are superseded where they differ. Last verification: 2026-12-18.
+Measurement setup: headless Chromium, 1440 x 900 viewport with no scrollbar (the reference and local share it). Earlier numbers in this file came from a browser with a 15 px scrollbar and are superseded. Last verification: 2026-12-18.
 
-## Commits this round (on `feature/public-website`, not merged)
+## Commits (on `feature/public-website`, not merged)
 
 | Commit | Change |
 |---|---|
 | `97cb9a1` | Hero load: photo scale 1.3 to 1 with a 0.13 s delay, gradient shade, title fit |
-| `f2b27e0` | Ecosystem reveal timing; logo moved above the panel; reduced-motion covers the hover rules |
+| `f2b27e0` | Ecosystem reveal timing; logo moved above the panel; reduced motion covers hover rules |
 | `383f4d8` | Industries photos 421 px on a 412 px pitch; captions 30 px above the photo bottom |
 | `6a0a480` | Offices label at the reference position (Services variant only) |
 | `d47a2c7` | Inline showcase photos 21 px in from each edge at 1199 and below (shared with homepage) |
-| `6b66c10` | Audit probe for the photo stage (`scripts/visual-audit/showcase-transitions.mjs`) |
+| `6b66c10` | Photo stage probe (`scripts/visual-audit/showcase-transitions.mjs`) |
 | `fa4862e` | Hero title scales with the viewport; CTA width `25vw - 20px`; full width below 1200 |
+| `817247f` | Round 11 results and timings |
+| Closing pass (this commit) | Ecosystem panel translucency (rest opacity 0.6, rising to 1 over 0.5 s); Services-only hero text inset at 430, 600 and 820 px (`insetTop`); upward mode for the photo probe (`--reverse`); hero probe nav selector fix; new probes `cta-services-hover.mjs`, `ecosystem-interaction.mjs`, `panel-band.py` |
 
-Tools added (in `scripts/visual-audit/`): `discover-elements.mjs`, `hero-timeline.mjs`, `hero-shot.mjs`, `ecosystem-hover.mjs` (element screenshots and video), `showcase-transitions.mjs`.
+Probes in `scripts/visual-audit/`: `discover-elements.mjs`, `hero-timeline.mjs` (modes `cold|reload|nav`), `hero-shot.mjs`, `ecosystem-hover.mjs`, `ecosystem-interaction.mjs`, `showcase-transitions.mjs` (`--reverse`), `cta-services-hover.mjs`, `panel-band.py`.
 
 ## Section status
 
 | # | Section | Reference (measured) | Local now | Status |
 |---|---|---|---|---|
 | 1 | Constraints | CSS Modules; GSAP, ScrollTrigger, Lenis kept; no Framer asset or badge | Same | Verified |
-| 2 | Hero entrance (warm, 1440) | Photo scale 1.3 to 1 settles by about 2.2 s; title rises about 80 px | Scale matches the reference within 1 to 2 px from 600 ms on (`hero-timeline.mjs`) | Verified (warm load) |
-| 2a | Hero title size | Box 920 x 225 at 1920; 680 x 167 at 1440; 600 x 147 at 1280; 560 x 137 at 1200 | 12.85vw (185 px at 1440, glyph box 661 x 141 vs reference 660 x 140). Box 891 x 220 at 1920 (3% smaller), 594 at 1280, 557 at 1200 | Verified at 1440; residual 1 to 3% at 1920 and 1200 (not glyph-measured there) |
-| 2b | Our Work CTA | Right-aligned at the container edge; width `25vw - 20px`: 460, 340, 300, 280 at 1920, 1440, 1280, 1200; full content width below 1200 (1159, 728, 350, 280) | Matches exactly at 1920, 1440, 1280, 1200 (`ctaFluid`); full width at 1199, 768, 390, 320 | Verified (geometry). Hover roll and colour **not re-checked** |
-| 2c | Hero text block | Intro 778 to 858 at 1440 | 778 to 857 | Verified |
-| 3 | Ecosystem cards (geometry) | Cards 340 x 331 at x 40/380/720/1060, top 1268 | Same at 1440 (headless); earlier 336 px figures came from a scrollbar layout | Verified |
-| 3a | Ecosystem reveal, enter | Logo visible by 170 ms; panel from about 200 ms, covered by about 500 ms | Logo at 150 ms (fade 0.1 s); panel from 180 ms to about 500 ms; curve within about 30 ms of the reference (2 runs, cards Design and BIM & GrafX) | Verified (timing). Translucency of the reference panel not matched |
-| 3b | Ecosystem reveal, exit | Panel gone about 150 ms after pointer leaves | Slides out in 0.15 s with no delay | Verified |
-| 3c | Ecosystem rest and settled state | Title, description, icon; settled hover shows logo and `02` | Same; logo and number at the same absolute positions after the 12 px page offset is removed | Verified |
-| 3d | Ecosystem keyboard, touch, rapid movement | Not measured | Focus-visible shows the panel (CSS). Touch tap focus is not checked | Open |
-| 4 | Showcase stage, nine transitions | Incoming photo enters at 888 px and pins at 0, linear with scroll, 900 px per transition; outgoing photo stays pinned. Entry offsets 1220 + 900n | Same at 0/25/50/75/100 %: incoming top 889, 664, 439, 214, 0 (reference 888, 663, 438, 213, 0). Entry and pin offsets identical | Verified (downward, at 20 px steps and exact checkpoints). Upward scroll not separately recorded |
-| 4a | Stage at 1199 and below | Stage hidden; full-width photos 21 px in from each edge (1157 at 1199, 348 at 390, 278 at 320) | Hidden; photos 1157 px at 21 px inset (fixed `d47a2c7`) | Verified |
-| 4b | ScrollTrigger cleanup | n/a | The showcase uses CSS sticky, not ScrollTrigger, so no cleanup applies. Not tested on route change | Not applicable |
-| 4c | Homepage ServiceShowcase | Same photo inset | Same (`d47a2c7` is shared) | Verified (inset) |
-| 5 | Industries grid | Photos 328 x 421 at x 46/386/726/1066; rows at y 11338, 11750, 12162; each row overlaps the one above by 9 px; names at 11703, 12115, 12527; name box inset 30 px | Same to the pixel (`383f4d8`) | Verified (geometry) |
-| 5a | Industries hover | No visual change on hover (pixel-identical before and after) | No hover effect | Verified |
-| 5b | Industries cursor and link | Cursor `col-resize` on the photo; no link | Cursor `auto`; no link | Decision: not copied (`col-resize` implies a resize action) |
-| 5c | Industries overlay strength | Bottom darker on the reference | Gradient 0.6 unchanged. Photo crops differ, so the overlay could not be matched numerically | Open |
-| 6 | Offices | Label `OFFICES` at y 12836; countries at 12836; phone 12950; address columns at 396, 736, 1076 | Label 12836, countries 12836, phone 12950, same columns (`6a0a480`) | Verified (text). Footer top 13163 vs 13152 (11 px) |
-| 6a | Offices links | Phone numbers plain text; email and `Get directions` point to `./version-2` and `./` (placeholders) | `tel:`, `mailto:` (CMS data) and Google Maps search URLs built from the address text, opened in a new tab | Kept local (reference has no destinations to copy). Address text and Maps queries match |
-| 7 | Architectural grid lines | Hero and ecosystem lines match at 1440 (earlier) | Not re-measured this round | Open |
+| 2 | Hero entrance, cold load and refresh | Photo settles to scale 1 by about 2.1 s; title rises from 663 to 583 px | Photo settles by 1.8 to 2.1 s; title rises from 665 to 585 px (2 px offset) | Verified (timing within 2 px; `hero-timeline.mjs` cold and reload) |
+| 2a | Hero client navigation (`/` to `/services`) | First Services frame 116 ms after the click | First Services frame 419 to 435 ms after the click (dev server, three runs) | Timing differs. Dev build only; production not measured (see Open) |
+| 2b | Hero title size | Box 920 x 225 at 1920; 680 x 167 at 1440; 600 x 147 at 1280; 560 x 137 at 1200 | 12.85vw (185 px at 1440, glyph box 661 x 141 vs 660 x 140). Box 891 x 220 at 1920; 594 at 1280; 557 at 1200 | Verified at 1440; 1 to 3% box difference at 1920 and 1200 |
+| 2c | Hero shade | Overlay rises from 0 to 0.6 with the entrance | Gradient 0.12 to 0.36, constant. The probe reads a different element, so no timeline comparison | Not measured on the timeline |
+| 2d | Our Work CTA geometry | Width `25vw - 20px`: 460, 340, 300, 280 at 1920, 1440, 1280, 1200; full content width below 1200 | Matches at 1920, 1440, 1280 and 1200; full width at 1199, 768, 390 and 320 | Verified |
+| 2e | Our Work CTA hover | Label and arrow roll; pixels settle at 430 to 530 ms; the Framer "Made in Framer" badge overlays the CTA | Same roll direction and final composition. Pixels settle at about 330 ms (shared `Button`, 380 ms expo-out) | Accepted difference (see below) |
+| 2f | Hero text block | Intro 778 to 858 at 1440 | 778 to 857 | Verified |
+| 3 | Ecosystem cards (geometry) | Cards 340 x 331 at x 40/380/720/1060, top 1268 | Same at 1440 (headless) | Verified |
+| 3a | Ecosystem reveal, enter | Logo visible by 170 ms; panel from about 200 ms, covered by about 500 ms | Logo at 150 ms; panel from 180 ms to about 500 ms; curve within about 30 ms of the reference (two runs) | Verified (timing) |
+| 3b | Ecosystem reveal, exit | Panel gone about 150 ms after the pointer leaves | Slides out in 0.15 s with no delay | Verified |
+| 3c | Ecosystem translucency | Panel is see-through while it rises; brightness against the photo settles at about 500 ms | Rest opacity 0.6, rising to 1 over 0.5 s after the 0.2 s delay. Brightness matches from about 290 ms: alpha 0.76 at 292 ms (reference 0.76), 0.95 at 412 ms (0.93), 0.99 at 532 ms (1.0) | Verified from about 290 ms. Brightens about 130 ms later than the reference (see below) |
+| 3d | Ecosystem keyboard | Cards are not focusable; no keyboard path to the panel | Each card is `tabIndex 0` with a group label; focus shows the panel | Accepted difference (local adds focus) |
+| 3e | Ecosystem touch | Tap raises the panel; tap outside lowers it | Same | Verified |
+| 3f | Ecosystem rapid pointer | Four quick flicks then a hold: panel up; leaving returns it to rest | Same (up and down, no stuck state) | Verified |
+| 3g | Ecosystem rest and settled state | Title, description, icon; settled hover shows logo and `02` | Same, at the same absolute positions | Verified |
+| 4 | Showcase stage, nine transitions, downward | Incoming photo tops at 888, 663, 438, 213, 0 px through the transition | 889, 664, 439, 214, 0 px | Verified (1 px) |
+| 4a | Showcase stage, nine transitions, upward | Incoming tops at 898, 673, 448, 223, 0 px when approached from below | 899, 674, 449, 224, 0 px | Verified (1 px). Last transition at 100% reads -11 px locally, from the 11 px Services document height at the page end |
+| 4b | Stage frame size | 679 x 900 | 680 x 900 | Verified |
+| 4c | Stage at 1199 and below | Stage hidden; photos 21 px in from each edge | Same (`d47a2c7`) | Verified |
+| 4d | Stage on resize across 1199/1200 | n/a | Resized 1199 to 1200 to 1100 to 1300 to 1199 gives the same heading, CTA and document height as a fresh load at each width; no leftover transforms; no horizontal overflow | Verified |
+| 5 | Industries grid | Photos 328 x 421 at x 46/386/726/1066; rows overlap by 9 px; names 30 px in | Same to the pixel (`383f4d8`) | Verified |
+| 5a | Industries hover | No visual change | No hover effect | Verified |
+| 5b | Industries cursor | `col-resize` on the photo; no link | `auto`; no link | Decision: not copied |
+| 5c | Industries overlay strength | Bottom darker on the reference | Gradient 0.6. Photo crops differ | Open |
+| 6 | Offices, 1440 and above | Label at y 12836; footer top 13152 | Label 12836; footer top 13163 (11 px) | Verified. Shared 460 px frame kept (see below) |
+| 6a | Offices links | Phone numbers plain text; email and directions point at placeholders | `tel:`, `mailto:` (CMS data) and Maps search links | Kept local |
+| 7 | Mobile heading offset (tablet and small phone) | Text block sits 15 px lower at 430-599, 26 px at 600-768, 17 px at 820-1199; 4 px at 320-390 | Services-only `insetTop` applies 15, 26 and 17 px. Heading and CTA match at 430-768 and to 1 px at 820-1199. 320-390 is 4 px lower locally | Fixed (4 px band accepted) |
 | 8 | Global header | Not measured | Not measured | Open |
-| 9 | Console, hydration | n/a | Zero console errors or warnings on `/services` and `/` at 1440 and 390 (dev server) | Verified |
-| 10 | Reduced motion | Not measured | Reveal and logo `transition: none` at rest (browser). Hover-state transitions covered by CSS only | Partly verified |
+| 9 | Console | n/a | Zero errors. Next dev warnings only: lazily loaded Services photos (after a deep scroll) and the homepage featured photo are reported as LCP candidates | Verified (no errors); dev-only warnings accepted |
+| 10 | Reduced motion | n/a | Reveal and logo `transition: none` at rest; hover and focus variants included | Partly verified |
 
-## Responsive matrix (landmarks, headless 1440-class layouts)
+## Responsive landmarks
 
-Values are `x, y, width, height` for the first photo of each landmark, measured on both sites after the changes above. `—` means the element is not in that layout.
+Heading top (`h1` top, px), reference / local, after the closing pass. CTA top is the Our Work link top.
 
-| Width | H1 (ref / local) | CTA width (ref / local) | Offices label y (ref / local) | Footer top (ref / local) | Overflow |
-|---|---|---|---|---|---|
-| 1920 | 920 / 891 wide | 460 / 460 | 12837 / 12836 | 13152 / 13163 | 0 |
-| 1440 | 680 / 668 wide | 340 / 340 | 12837 / 12836 | 13152 / 13163 | 0 |
-| 1280 | 600 / 594 wide | 300 / 300 | 12837 / 12836 | 13152 / 13163 | 0 |
-| 1200 | 560 / 557 wide | 280 / 280 | 12837 / 12836 | 13152 / 13163 | 0 |
-| 1199 | 1159 / 1159 wide (64 tall) | 1159 / 1159 | 16047 / 16004 (layout differs) | — | 0 |
-| 1024 | 984 / 984 wide | 984 / 984 | 16047 / 16004 | — | 0 |
-| 768 | 728 / 728 wide | 728 / 728 | 15876 / 15870 | — | 0 |
-| 390 | 350 / 350 wide | 350 / 350 | 15993 / 15948 | — | 0 |
-| 320 | 280 / 280 wide | 280 / 280 | 16085 / 16006 | — | 0 |
+| Width | Heading top | CTA top | Note |
+|---|---|---|---|
+| 1440 | 583 / 585 | 808 / 808 | Desktop; CTA width 340 / 336 |
+| 1199 | 217 / 217 | 391 / 392 | Services `insetTop` band 769-1199 (17 px) |
+| 1100 | 217 / 217 | 391 / 392 | |
+| 900 | 217 / 217 | 391 / 392 | |
+| 820 | 217 / 217 | 391 / 392 | |
+| 768 | 226 / 226 | 382 / 382 | Band 600-768 (26 px) |
+| 600 | 226 / 226 | 382 / 382 | |
+| 500 | 215 / 215 | 393 / 393 | Band 430-599 (15 px) |
+| 430 | 215 / 215 | 393 / 393 | |
+| 390 | 204 / 200 | 404 / 400 | Accepted: 4 px |
+| 320 | 204 / 200 | 404 / 400 | Accepted: 4 px |
 
-Below 1200 the Offices and footer positions differ by 4 to 45 px (the mobile layouts stack differently). These were not corrected this round. The hero heading top also differs by up to 21 px below 1200 (reference 204 to 226, local 205), and by 6 px at 1440 where the glyph match was verified. The box and glyph measurements differ because the reference tracking is not the same as local's; the glyphs were matched at 1440 only.
+Below 1200 the Offices label and footer still differ. Offices label top at 1199: 16047 reference, 16004 local (43 px). At 390: 15993 vs 15948 (45 px). These are open (see below).
+
+Mobile showcase pitch (390 px wide, viewport height 844 px): the reference advances 844 px per service photo, which equals the viewport height. Local advances 900 px, the same as desktop. Across nine photos this is about 500 px. Full-page height at 390: local 19186, reference 16337. Open.
 
 ## Tests and checks
 
-- Typecheck (`frontend`, `tsc --noEmit`): pass after each code change.
-- Lint (`eslint` on the changed files): pass.
-- E2E, dev target (`services.spec.ts` and `homepage.spec.ts`, desktop, tablet and mobile): 28 of 28 pass.
-- E2E, production target (same specs, `next build` with `BACKEND_URL=http://127.0.0.1:5100`, API running): 28 of 28 pass.
-- Production build: pass (the export needs the API running; the build was rerun against it).
-- Console (dev, `/services` and `/`, 1440 and 390): zero errors or warnings.
-- Not run this round: the full E2E suite, `navigation.spec.ts`, `transitions.spec.ts`, `responsive.spec.ts`.
+- Typecheck (`frontend`, `npx tsc --noEmit -p .`, with `pipefail`): pass after the closing-pass changes.
+- Lint (`eslint` on `PageHero.tsx`, `services/page.tsx`, `services-overview.ts`, `ServicesEcosystem.tsx`): pass. CSS is not linted.
+- E2E, dev target (`services.spec.ts` and `homepage.spec.ts`, desktop, tablet and mobile, run from the repo root): 28 of 28 pass after the closing-pass changes.
+- E2E, production target: 28 of 28 passed in round 11. **Not rerun** after the closing-pass CSS and prop changes. Rerun it after the production build below.
+- Console (dev): no errors on `/services` and `/`.
 
-Build note: the production build reads `BACKEND_URL` at build time (`next.config.ts` rewrites). A build without it proxies `/api` to `localhost:5000` (another backend). The E2E production run failed on the admin login until the frontend was rebuilt with `BACKEND_URL=http://127.0.0.1:5100`.
+## Production build requirement
+
+The production build reads `BACKEND_URL` at build time (`frontend/next.config.ts` rewrites `/api` and `/uploads`). Without it, the build proxies to `http://localhost:5000`, which is not the test API. The static export also calls the API, so the API must be running during `next build`.
+
+Order for the production E2E target:
+
+1. Start the test API on port 5100 (`bimgrafx_test` only), with the test environment set for `NODE_ENV=production`, `DB_NAME=bimgrafx_test` and `FRONTEND_URL=http://localhost:3100`, then `node dist/server.js` from `backend/`.
+2. `NEXT_DIST_DIR=.next-prod BACKEND_URL=http://127.0.0.1:5100 npx next build` from `frontend/`.
+3. Stop the API you started, by PID.
+4. Run the E2E production target (`E2E_TARGET=production`).
+
+Without step 2 the admin login fails with "Cross-site request blocked" (the proxied origin does not match `FRONTEND_URL`). Test credentials come from the environment and are never written to the repository. `test-results/` is gitignored and must stay uncommitted.
+
+## Accepted minor differences
+
+1. **Framer badge**: the reference overlays "Made in Framer" on the Our Work CTA region. Not copied.
+2. **Our Work hover settle**: the reference settles at about 430 to 530 ms, local at about 330 ms (shared `Button`, 380 ms expo-out used site-wide). Kept shared timing. The final rest composition matches.
+3. **Ecosystem panel start**: the reference brightens about 130 ms earlier than the local panel's visible edge. Alpha matches from about 290 ms.
+4. **Ecosystem keyboard**: reference cards are not focusable. Local cards are focusable groups with a label, so keyboard users can reveal the panel.
+5. **Footer top**: 11 px lower locally, from the Services document height. The shared 460 px Offices frame is kept on every page.
+6. **Title box**: 1 to 3% smaller at 1920 and 1200; glyph match verified at 1440.
+7. **Heading at 320 to 390 px**: 4 px lower locally. Below the 10 px threshold; not changed.
+8. **Cursor**: `col-resize` on Industries photos not copied.
+9. **Recordings**: 25 fps (Playwright video), so timings are to about 40 ms. 60 fps was not captured; the brief allowed 25 fps.
+10. **Dev warnings**: Next dev LCP warnings on Services and homepage images. Dev only; no errors.
+
+## Open
+
+1. **Mobile showcase pitch**: 900 px per photo locally against 844 px (viewport height) on the reference at 390 px. Affects the homepage too, because `ServiceShowcase` is shared, and the nine transitions were verified only at 1440. Not changed in this pass; needs its own mobile transition check.
+2. **Offices and footer below 1200**: the Offices label is 43 to 45 px higher locally than the reference at 390 to 1199 px, and the footer follows. Not corrected.
+3. **Client navigation timing**: local first frame at 420 to 435 ms on the dev server against 116 ms on the reference. Measure on a production build before deciding.
+4. **Hero shade timeline**: not measured (the probe reads a different element).
+5. **Industries overlay strength**: photo crops differ; not matched.
+6. **Architectural grid lines and global header**: not re-measured this round.
+7. **Production E2E**: rerun after the production build with `BACKEND_URL` (see above).
+8. **Recordings at 60 fps**: not attempted; 25 fps accepted.
+9. **Uncommitted**: `backend/tests/visual-audit/` is untracked, its origin is unconfirmed, and it is left out of every commit.
+
+## Decisions for the owner
+
+- Keep the shared `Button` timing (380 ms) or match the reference settle (about 450 ms) for the Our Work CTA site-wide.
+- Keep ecosystem cards keyboard-focusable (local) or match the reference (not focusable).
+- Mobile showcase pitch: fixed 900 px (current) or viewport height (reference), which changes the shared pinned stage.
+- Offices frame: keep 460 px (current, shared) or adopt the reference's implied 449 px.
+- Read More destinations for the six unbuilt services remain text until approved.
 
 ## Evidence (outside the repository)
 
 Scratch output is in `/private/tmp/claude-501/s/780756726310/scratchpad/`, not committed:
 
-- `ecosystem/vref2/`, `ecosystem/vlocal/`, `ecosystem/after2-local-1/`: 25 fps webm of pointer entry and exit (`marks.tsv`, `frames/`), with `panel.py`, `exitpanel.py` and `logo.py` measurements.
-- `ecosystem/vref2-strip.png`, `ecosystem/after2-strip.png`: frame strips for the reveal.
-- `ecosystem/rest-compare.png`, `ecosystem/settled-grid.png`: rest and settled comparisons.
-- `industries/row1-compare.png`, `industries/ref-rest-vs-hover.png`: Industries comparison and hover test.
-- `showcase/ref.json`, `showcase/local.json`: stage probe with checkpoints.
-- `resp-matrix.txt`: the responsive landmark output.
-- `hero/`: hero timelines and settled screenshots from earlier in the round.
+- `upward/`: `local-up.json`, `ref-up.json` (reverse showcase probe) and `showcase/`: downward `ref.json`, `local.json`.
+- `hero/`: `reference-cold`, `local-cold`, `reference-reload`, `local-reload`, `reference-nav`, `local-nav` (plus repeat runs `local-nav2` and `local-nav3`): timelines and summaries.
+- `interaction/`: ecosystem keyboard, touch and rapid-pointer band screenshots.
+- `cta/`, `cta2/`: Our Work hover frames and diff metrics.
+- `ecosystem/`: 25 fps webm of pointer entry and exit, with the panel and logo measurements.
+- `resp-matrix.txt`: earlier responsive landmarks (before the closing-pass inset fix; superseded by the table above).
 
-Frame rate: the recordings are 25 fps (Playwright video), so timings are to about 40 ms. The brief asked for 60 fps where supported; 60 fps capture was not attempted this round.
-
-## Open
-
-1. Hero entrance on cold load, refresh, client navigation and back/forward (`hero-timeline.mjs` has the modes; not run).
-2. Our Work hover roll, reverse hover and colour (not re-checked).
-3. Ecosystem: keyboard focus and touch behaviour; rapid pointer movement; translucency of the reference panel while it rises.
-4. Industries overlay strength (photo crops differ; not matched).
-5. Offices: footer top is 11 px lower locally (the shared Offices frame is 460 px; the reference implies about 449 px from the same label). A shared-layout decision.
-6. Responsive: Offices, footer and hero heading below 1200 differ by 4 to 45 px (not corrected).
-7. Architectural grid lines (not re-measured this round).
-8. Global header (not measured).
-9. Recordings at 60 fps and side-by-side videos committed to the repository (outside git for now).
-10. Title size: glyph-level match at 1920 and 1200 (currently box-level, within 1 to 3%).
-
-## Decisions needed (client or owner)
-
-- Offices frame height on Services (460 px local, about 449 px implied by the reference footer).
-- Read More destinations for the six unbuilt services (text until approved).
-- Whether the reference's `col-resize` cursor on the Industries photos should be copied. Not copied.
-- `backend/tests/visual-audit/reference-content.ts` is still uncommitted. Its origin was not confirmed; it is left out of every commit.
+These files are disposable. Delete them once the numbers above are accepted.

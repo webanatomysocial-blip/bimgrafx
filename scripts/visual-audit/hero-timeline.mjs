@@ -51,7 +51,13 @@ if (mode === "nav") {
   await page.goto(SITES[site] + (site === "reference" ? "/version-2" : "/"), { waitUntil: "load", timeout: 120000 });
   await page.waitForTimeout(6000);
   await page.evaluate(() => { window.__navStart = performance.now(); window.__rows = []; });
-  await page.locator(site === "reference" ? 'a[href="/what-we-offer"]' : 'a[href="/services"]').first().click().catch(() => {});
+  // Click the first visible header link to the Services page (the reference links it as ./what-we-offer).
+  const clicked = await page.evaluate((hrefs) => {
+    const a = [...document.querySelectorAll("a")].find((el) => hrefs.includes(el.getAttribute("href")) && el.getBoundingClientRect().width > 0);
+    if (a) a.click();
+    return Boolean(a);
+  }, site === "reference" ? ["./what-we-offer", "/what-we-offer"] : ["/services"]);
+  if (!clicked) throw new Error(`${site}: no visible link to the Services page`);
 } else if (mode === "reload") {
   await page.goto(url, { waitUntil: "load", timeout: 120000 });
   await page.waitForTimeout(6000);

@@ -198,7 +198,8 @@ Not reproduced by the live reference (kept because the approved recording shows 
   - Enter: the panel starts 0 ms after the pointer enters, 0.35 s, `cubic-bezier(0.22, 1, 0.36, 1)`, after a 0.2 s delay. The reference starts at about 200 ms after the pointer enters (the first 40 ms frames are within 30 ms of the local curve) and is fully covered at about 500 ms.
   - Exit: the panel slides out in 0.15 s, `cubic-bezier(0.4, 0, 1, 1)`, with no delay. The reference is out within about 150 ms.
   - Logo: a separate element above the panel. It appears at 0.15 s with a 0.1 s fade. The reference logo is fully visible by about 170 ms, before the panel reaches it, and does not travel with the panel.
-  - Not matched: the reference panel is slightly translucent while it rises (the photo shows through until about 450 ms); local's panel is opaque. The cause is not confirmed.
+  - Translucency (closing pass): the reference panel is see-through while it rises. Local now has rest opacity 0.6, rising to 1 over 0.5 s after the same 0.2 s delay. Band brightness against the photo matches the reference from about 290 ms (alpha 0.76 at 292 ms, 0.95 against 0.93 at 412 ms, 0.99 against 1.0 at 532 ms). The reference brightens about 130 ms earlier than local's visible edge: accepted.
+  - Touch and rapid pointer: a tap raises the panel and a tap outside lowers it; four quick flicks then a hold settle the same way on both sites. Keyboard: local cards take focus (`tabIndex 0`) and show the panel; the reference cards are not focusable (accepted difference).
 - Ecosystem logo: see above. The previous values (0.3 s, 0.15 s delay, inside the panel) were replaced in this round.
 - Reduced motion, verified in a browser: the reveal and logo have `transition: none` at rest.
 - Footer newsletter: no motion. Its controls are disabled.
