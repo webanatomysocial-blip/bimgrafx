@@ -25,6 +25,7 @@ export const aboutStory = {
 };
 
 export const journeyTimeline = {
+  label: "Timeline",
   title: "Our Journey",
   items: [
     { year: "1997–1999", title: "The Beginning", body: "Established Samhita Visualisation Training, later becoming an Autodesk Authorized Training Centre.", image: "/assets/about/timeline/beginning.webp" },

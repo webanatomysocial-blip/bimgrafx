@@ -15,6 +15,24 @@
   justify-content: space-between;
 }
 
+.heading {
+  position: relative;
+}
+
+/* The reference puts the label 52px above the heading (label box, then 32px). It is not shown below 1200px. */
+.heading .label {
+  position: absolute;
+  top: -52px;
+  left: 0;
+  color: var(--bgx-color-grey-200);
+}
+
+@media (max-width: 1199px) {
+  .heading .label {
+    display: none;
+  }
+}
+
 .title {
   margin: 0;
   font-family: var(--bgx-font-ui);
@@ -28,7 +46,7 @@
 .controls {
   display: flex;
   gap: 10px;
-  margin: 25px 320px 0 0;
+  margin: 25px 280px 0 0; /* reference: the pair ends at x 1120 at 1440 */
 }
 
 .arrow {
@@ -37,29 +55,58 @@
   height: 40px;
   padding: 0;
   border: 0;
+  border-radius: 50%;
   background: transparent;
   cursor: pointer;
+  transition: transform 300ms ease-out;
+}
+
+.arrow:hover {
+  transform: scale(1.05);
+}
+
+.arrow:focus-visible {
+  outline: 2px solid var(--bgx-color-white);
+  outline-offset: 3px;
 }
 
 .arrowImage {
   display: block;
   width: 40px;
   height: 40px;
+  transition: transform 300ms ease-out;
+}
+
+.arrowPrev:hover .arrowImage {
+  transform: translateX(-3px);
+}
+
+.arrowNext:hover .arrowImage {
+  transform: translateX(3px);
+}
+
+/* Full width, so the cards can run past the viewport edge. The track moves by transform (see AboutTimeline.tsx). */
+.viewport {
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.viewport:active {
+  cursor: grabbing;
 }
 
 .track {
   display: flex;
   gap: 12px;
+  width: max-content;
   margin: 80px 0 0;
   padding: 0 40px;
   list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.track::-webkit-scrollbar {
-  display: none;
+  will-change: transform;
 }
 
 .card {
@@ -69,7 +116,6 @@
   padding: 32px 32px 29px;
   background: var(--bgx-color-white);
   color: var(--bgx-color-ink);
-  scroll-snap-align: start;
 }
 
 .media {
@@ -80,6 +126,7 @@
 
 .image {
   object-fit: contain;
+  pointer-events: none;
 }
 
 .year {

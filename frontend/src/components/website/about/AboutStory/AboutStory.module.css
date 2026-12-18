@@ -15,9 +15,11 @@
   grid-template-columns: 25% minmax(0, 1fr);
 }
 
+/* Not stretched to the row: the label's bullet is centred on the label itself, not on the row. */
 .label {
   grid-column: 1;
   grid-row: 1;
+  align-self: start;
 }
 
 .copy {
@@ -25,8 +27,10 @@
   grid-row: 1;
 }
 
+/* The reference wraps "has" to the second line, so the statement's box is about 1000px wide at 1440. */
 .title {
   margin: 0;
+  max-width: 1000px;
   font-family: var(--bgx-font-ui);
   font-size: 42px;
   font-weight: var(--bgx-weight-semibold);
@@ -36,7 +40,7 @@
 }
 
 .body {
-  width: 750px;
+  width: 740px;
   max-width: 100%;
   margin: 24px 0 0;
   font-family: var(--bgx-font-ui);
