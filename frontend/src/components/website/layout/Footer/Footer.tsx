@@ -68,8 +68,8 @@ export async function Footer() {
         </div>
       </section>
 
+      {/* The column dividers are drawn per column in the CSS (the reference stops each one at its column's height). */}
       <div className={styles.navigation}>
-        <ArchitecturalGrid variant="dark" columns="footer" />
         <div className={styles.frame}>
           <div className={styles.grid}>
             <nav aria-label="Footer" className={styles.column}>

@@ -258,3 +258,9 @@ Not from this folder: the Featured carousel cards come from the portfolio CMS. I
 - LinkedIn links: still not supplied for any team member. Icons are shown, but they are not links, so no URLs were invented.
 - Reference-only items not copied: the "Made in Framer" badge (excluded by the brief).
 
+
+## Services ecosystem icons (round 10)
+
+- Four card icons, extracted from the reference's Framer symbol sprite as SVG: `public/assets/services/overview/icon-bim-grafx.svg`, `icon-design.svg`, `icon-academy.svg`, `icon-automation.svg`. Each is 32 by 32 on a 24-unit viewBox, stroke `rgb(76,68,63)`, stroke width 1.5. Shown in a 48 px box with `rgb(240,235,230)` fill.
+- Each SVG has one `xmlns` attribute on its root (a duplicate caused broken images earlier). Checked with `xmllint` and served as `image/svg+xml`.
+- Brand logos in the ecosystem reveal (`bimgrafx-logo-footer.png`, `samyog-logo.png`, `aec-sastra-logo.webp`, `inovaech-logo.webp`) are the existing local brand files. They are not links on the reference, so no destinations are recorded.

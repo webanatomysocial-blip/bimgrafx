@@ -33,13 +33,17 @@ test.describe("services overview", () => {
     await expect(section.getByRole("link", { name: "Read More" })).toHaveCount(0);
     await expect(section.getByText("Read More", { exact: true })).toHaveCount(10);
 
-    const third = section.locator("li[data-index='2']");
-    await third.scrollIntoViewIfNeeded();
-    await page.evaluate(() => {
-      const el = document.querySelector("li[data-index='2']");
-      el?.scrollIntoView({ block: "center" });
-    });
-    await expect(page.locator("[aria-hidden='true'] img[src*='service-03-construction-bim']")).toHaveClass(/stageImageActive/);
+    // The stage is sticky frames (no class switch, as on the reference): the photo at the middle of the viewport is the service in view.
+    const third = section.locator("ol > li").nth(2);
+    await third.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const hit = document.elementFromPoint(window.innerWidth * 0.75, window.innerHeight / 2);
+          return hit instanceof HTMLImageElement ? hit.currentSrc : "";
+        }),
+      )
+      .toContain("service-03-construction-bim");
   });
 
   test("the page is noindex until approved, never requests Framer, and fits a phone width", async ({ page, request, watch }) => {

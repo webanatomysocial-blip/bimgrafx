@@ -142,6 +142,56 @@ Viewports 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320�
 4. Re-check the grid on every page that uses the shared light token.
 5. Inner pages, responsive, transitions, then the final verification and docs.
 
+## Round 10: Services and footer, with About regression (brief 233d, fourth)
+
+Status: **Services and footer are not complete.** Section tables: `docs/SERVICES-VISUAL-MOTION-AUDIT.md` and `docs/FOOTER-VISUAL-MOTION-AUDIT.md`.
+
+Commits on `feature/public-website`: `72c3101` (ecosystem, hero fit, industries offset, disabled newsletter). Divider, test and document changes are in the commit that adds this round.
+
+### Services and footer: what changed and what was checked
+
+- `services.spec.ts:30` investigated. The selector `li[data-index='2']` and the class `stageImageActive` were removed in `acdc7d2`, which replaced the opacity switch with sticky frames (the reference has no fade). Cause: an outdated test, not a regression. The test now checks what the user sees: at the middle of the viewport, the photo is `service-03-construction-bim`. Passes; the stricter visible-result check was not weakened.
+- Ecosystem hover: a fresh settled screenshot shows the white panel, Samyog logo and `02`. An earlier capture showing a white strip was taken during the transition. Card icons: the broken icon in the IDE screenshot was an earlier capture; the live page loads all four (natural size 32 px).
+- Footer newsletter: shown disabled, with the note "Newsletter sign-up is not available yet." Inside the CTA band at every width.
+- Footer nav dividers, pixel-measured against the reference at 1440 (screenshots at the same bottom scroll): top and legal rules both run x 0 to 1251 and are #313131 (the legal rule sits at y 821, as on the reference). Column dividers at x 355, 697 and 1039, ending at y 433, 367 and 287 (match exactly). The shared `ArchitecturalGrid` no longer draws full-height lines in the footer nav; its `footer` variant is now unused (candidate for removal).
+- Responsive structural probe at 1920, 1440, 1280, 1200, 1199, 1024, 768, 480, 390 and 320: document overflow 0 px at each; no page errors; the newsletter stays inside the CTA. Pixel comparison not done.
+
+### Regression checks (After shared CSS, grid, footer and button changes)
+
+- Dev target, full suite: **126 passed, 0 failed, 13 skipped** (by design: load-more needs `BGX_E2E_PAGINATION=1`; collapsed navigation is mobile-only).
+- Production target, first full run (before the probe was in the build): 120 passed, 6 failed, 13 skipped. Four were transition tests that failed because the production build was made before `e2e/…/e2e-transition-probe` existed (the E2E config writes that route at run start). Rebuilt with the probe present (`.next-prod` contains the route): all four pass. Second full production run: **124 passed, 2 failed, 13 skipped** (the two below).
+- Production, two remaining failures: `insights.spec.ts:28` and `projects.spec.ts:38` expect 404 for unknown, draft and archived slugs. Production returns 200 (dev returns 404). The routes were built in `b090edc` and `f7a6919`, before this round; not caused by these changes. Likely cause: the article and project pages are partial prerenders that stream `notFound()` after the shell has been sent, so the status is 200. Not fixed here: it changes route behaviour and soft-404 handling, which needs a decision.
+- About page under production: 6 of 6 pass, including the overflow checks at the reference widths and noindex. The About footer is the same shared component: screenshotted at the bottom of the page, it shows the same dividers, rules and brand strip as the Services footer.
+- Production build (`next build` with the test API on 5100, stopped by PID): exit 0, zero warnings, both times.
+- Backend `tsc` build: exit 0.
+
+### About page decisions (confirmed by the owner, this round)
+
+1. Leader names and designations stay visible below 1200 px. Responsive typography, spacing and card proportions still need adjusting to keep the approved quality (pending).
+2. Existing leader photographs are kept for now. No AI replacements, face edits or artificial upscaling. Requirement recorded: higher-resolution originals from the client (client-dependent blocker).
+3. The leader portrait top-to-bottom reveal is preserved (as recorded in Round 9).
+4. The Journey carousel's measured manual navigation and drag behaviour is preserved; no auto-advance.
+5. The Life gallery's measured continuous scrolling is preserved.
+
+### About pending corrections (for the next consolidated verification pass)
+
+- Story section height at 1024 px (381 against 419 on the reference).
+- Vision section height at 1024 px (453 against 393).
+- Vision starting position at 1920 px (42 px lower locally).
+- Vision accordion animation duration and easing (not measured on the same probe).
+- Leadership portrait hover interactions (not measured on the reference).
+- Journey touch dragging (not tested with touch emulation).
+- Mobile Vision layout and sticky behaviour (not measured).
+- Responsive pixel comparisons (geometry only so far).
+- Frame-by-frame 60 fps comparison recordings (not produced).
+- Production E2E, console and hydration checks: production E2E run above; console errors are checked by the shared `watch` fixture in each test; a separate hydration-warning scan was not run.
+
+### Services and footer: open items
+
+1. Services: entrance timing (cold, refresh, navigation, back/forward); CTA label cell colour and destination; ecosystem heading ink after the tracking fix; keyboard and touch on the cards; industries captions after the shift and industry hover; Offices spacing (decision); directions URLs; recordings (Mode A and B); responsive pixel comparisons; global header.
+2. Footer: nav text about 5 px lower locally; the footer and page are 7 to 8 px lower than the reference (traced to the industries changes above, not confirmed); copyright wording, "Designed by" credit and Privacy/Terms targets (decisions); Back to top hover and focus; rule and divider widths at 1920 (not measured).
+3. Production soft-404 on insights and projects (above).
+
 ## Round 9: About page, third pass (brief 233d, third)
 
 Status: **About is not complete.** Items below are verified or measured; the open list is at the end.

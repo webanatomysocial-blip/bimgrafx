@@ -191,3 +191,11 @@ Reduced motion: every effect above is skipped or shows its end state. Effects th
 
 Not reproduced by the live reference (kept because the approved recording shows them): the leader portrait clip reveal. The live DOM shows no change on the portraits, so the recording is the source for these values.
 
+
+## 13. Services ecosystem and footer motion (round 10)
+
+- Ecosystem card reveal (hover and keyboard focus): the white panel translates from 100% to 0 over 0.5 s, `cubic-bezier(0.25, 0.1, 0.25, 1)`.
+- Ecosystem logo: opacity 0 to 1 over 0.3 s, 0.15 s delay, after the panel starts.
+- Reduced motion: both transitions are removed (the end state shows at once).
+- Footer newsletter: no motion. Its controls are disabled.
+- Footer nav links underline on hover (no roll), as verified by `navigation.spec.ts`. Back to top hover fill is not measured yet.

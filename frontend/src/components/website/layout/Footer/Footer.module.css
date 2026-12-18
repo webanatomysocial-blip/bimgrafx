@@ -267,15 +267,16 @@
   margin-top: 40px;
 }
 
-/* Horizontal dividers, measured on the reference at 1440px (desktop only; mobile was not measured for them):
-   the nav band's top edge is #313131 and runs to x 1384; the line above the legal row is #262626, 28px above its text, and runs to x 1352. */
+/* Horizontal dividers, measured by pixel on the reference at 1440px (desktop only; mobile was not measured for them).
+   Both rules are #313131 and run from x 0 to x 1251 of the 1425px content width (173px short of the right edge).
+   The line above the legal row sits 27px above its text. Width at 1920px is not measured. */
 @media (min-width: 1200px) {
   .navigation::before {
     content: "";
     position: absolute;
     top: 0;
     left: 0;
-    width: calc(100% - 56px);
+    width: calc(100% - 173px);
     height: 1px;
     background: #313131;
   }
@@ -287,11 +288,38 @@
   .legal::before {
     content: "";
     position: absolute;
-    top: -28px;
+    top: -27px;
     left: 0;
-    width: calc(100% - 88px);
+    width: calc(100% - 173px);
     height: 1px;
-    background: #262626;
+    background: #313131;
+  }
+
+  /* Column dividers, from 2px below the nav top rule (68px above the columns, as measured on the reference). Their lengths are not the column heights on the reference
+     (the text runs past them), so they are the measured values at 1440: 331, 265 and 185px. Heights at other widths are not measured. */
+  .column {
+    position: relative;
+  }
+
+  .column + .column::before {
+    content: "";
+    position: absolute;
+    top: -68px;
+    left: -1px;
+    width: 1px;
+    background: #313131;
+  }
+
+  .column:nth-child(2)::before {
+    height: 331px;
+  }
+
+  .column:nth-child(3)::before {
+    height: 265px;
+  }
+
+  .column:nth-child(4)::before {
+    height: 185px;
   }
 }
 
