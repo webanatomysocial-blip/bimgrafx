@@ -37,16 +37,16 @@ The reference's "Menu" is a flyout panel under the header on the right. It is **
 | Row pitch | 26px | 26px |
 | First row | text top 100 (panel top + 46) | text top 99 (panel top + 46) |
 | Column x | 795 and 995 (24px inset, then 200px) | 138 (24px inset) |
-| Email | Inter 20px, 500, line height 26px, white. Shown only with CMS data. | same |
+| Email | Inter 20px, 500, line height 26px, white. Shown with CMS data. Without it the row keeps its height and stays empty. | same |
 | Phone | Inter 16px, 500, grey `#757575`. Shown only with CMS data. | same |
-| Social | Icons (YouTube, LinkedIn, Instagram, Facebook, WhatsApp). Shown only with CMS data. | same |
-| Copyright in photo | "© 2014 - 2026" | not shown |
+| Social | Five white 16px glyphs (YouTube, LinkedIn, Instagram, Facebook, WhatsApp), 24px pitch. Always shown. A glyph is a link only when the CMS holds its URL. No hover change, as in the reference. | same |
+| Copyright in photo | "© 2014 - 2026" | not shown. Local caption is "© 2026 BimgrafX.India", provisional (§14) |
 
 Open and close behaviour:
 - The reference's button shows a plus sign in a square when closed and a cross in a square when open.
 - Opening with a real click was confirmed. Closing by a second click on the button is intercepted by an overlay element in the reference, so it was not re-checked.
 - A synthetic Escape event did **not** close the reference panel. A real key press was not tested. A synthetic press outside it did close it.
-- **Transition timing was not measured reliably** in this environment (synthetic events did not reproduce the open animation). The implementation uses a 600ms link roll (`--bgx-roll-duration`), labelled as provisional. Verify in a real browser before launch.
+- **Transition timing is measured** (Round 6, §14). The panel open and close are 600ms with fitted curves; the toggle, link roll and email hover are fitted too.
 
 ### Menu items
 
@@ -112,14 +112,14 @@ The Button component supports only this style. It is used by the hero ("Start a 
 2. **Menu panel is a disclosure, not a modal.** The reference panel is a flyout. Scroll is not locked, so no Lenis pause is needed. Escape and a press outside close it. Focus returns to the button after Escape. Tabbing out closes it. A click on plain panel text keeps it open.
 3. **Items without a route are text.** See section 2.
 4. **Contact and social values come from CMS settings** (`contactEmail`, `contactPhone`, `socialLinks`), using the existing cached `getSettings()`. A failed read returns null, so the layout still renders and the values are left out. Nothing is hardcoded. In the current database these settings are empty, so the contact block and the Follow column do not show. The populated path was **not verified in the browser** and should be checked once the client supplies values.
-5. **Social links use icons where the reference has a glyph** (Instagram, YouTube, Facebook, WhatsApp; exported from the reference sprite). Other links (X, LinkedIn, or any platform without a glyph) show their CMS label as text. No account URLs are invented, and a link without a URL is not rendered.
+5. **Social links use icons where the reference has a glyph** (Instagram, YouTube, Facebook, WhatsApp; exported from the reference sprite). Other links (X, or any platform without a glyph) show their CMS label as text. The menu shows all five glyphs, LinkedIn included, whether or not the CMS has a URL (§14). No account URLs are invented, and a link without a URL is not rendered.
 6. **Header badge** "10th Year of BimgrafX" is shown from 1200px, as in the reference. It is provisional. The "10 years" claim conflicts with "since 1997" (see REFERENCE-CAPTURE.md §5).
 7. **Copyright line** reads "© {year} Bimgrafx", the approved brand name. The reference reads "BimgrafX.India", which we did not copy.
 8. **Legal links** ("Privacy Policy", "Terms of use") are not built. No pages exist, and the reference's targets were not confirmed.
 9. **"Designed by" credit** is not copied (as approved earlier).
 10. **Newsletter** is not built (no backend, as approved).
 11. **Client logos** appear in the hero as a ticker. Verified on the reference: 20px/s to the left, linear, no hover pause, seamless loop (the set is 786px). Box sizes and fits are measured per logo (WME 79x43, TATA 76x38 cover, Woods Bagot 105x49, DLR Group 124x43, Al Arabia 86x48, Egis 76x40 cover). The "80+" count stays out until the client confirms it.
-12. **Photo in the menu** is the reference image (`/assets/navigation/menu-photo.webp`), cropped to 200 x 312. The reference's caption "© 2014 - 2026" on the photo is not copied: 2014 conflicts with the founding year (1997).
+12. **Photo in the menu** is the reference image at its original 2400 x 1600 (`/assets/navigation/menu-photo.webp`), cropped to 200 x 312. The caption is "© 2026 BimgrafX.India", not the reference's "© 2014 - 2026". The 2014 start conflicts with the founding year (1997), so the client must confirm the wording and dates (§14).
 13. **Route revalidation changes.** The homepage now reads cached CMS settings in the layout, so it revalidates every 5 minutes instead of daily. The change is inside the existing settings cache window. CMS changes refresh through the existing `settings` tag.
 14. **Footer headline case** follows the reference DOM (sentence case).
 15. **Mobile footer** is a single column with dividers. Tablet (768px and up) is two columns. Desktop (1200px and up) is four columns. These are our layout, not measured from the reference.
@@ -241,3 +241,36 @@ Measured by a per-frame probe (computed style and geometry) and checked with bef
 - **Not verified:** the events section social icon (a pixel change with no DOM style change) and the footer social links' underline (inferred from the nav).
 - **Approximation:** the menu link roll is 18px against the reference's 20px, because the link box is 18px here and 22px in the reference.
 
+## 14. Round 6: menu and header correction
+
+Measured with Mode A (position probes) and Mode B (recordings) on the Framer reference and on localhost, at 1440 and 390. The reference was scrolled to 2000px before probing, because its Menu label sits above the viewport at scroll 0. Frame tables and file paths are in [VISUAL-AUDIT-PROGRESS.md](VISUAL-AUDIT-PROGRESS.md) (Round 6).
+
+**Panel motion.** The whole panel moves as one element: `translateX` 250px to 0 and opacity 0 to 1 on open; the reverse on close, with a small move to the right. Curves: open `cubic-bezier(0.30, 0.88, 0.33, 0.98)`, close `cubic-bezier(0.29, 0.70, 0.24, 1.00)`, both 600ms. Reopening mid-close fits about 664ms. No background animation, scale, bounce or stagger. Local open starts about 50ms earlier than the reference.
+
+**Toggle.** A 16px square with a 1px border and a 12px plus inside it. Hover turns the plus to -90 degrees in about 300ms (`cubic-bezier(0.44, 0, 0.56, 1)`). Open turns it to -45 degrees. Hover does nothing while the panel is open. Closing dips to about -38.5 degrees at 125ms, then reaches -90 degrees at about 415ms.
+
+**Links.** Each label rolls 20px up in about 291ms (`cubic-bezier(0.29, 0.9, 0.28, 1)`) inside a 22px box.
+
+**Email.** Colour changes from white to `#8a8a8a` in about 200ms and back on leave.
+
+**Geometry at 1440** (local against reference): panel left 786 against 785.6; toggle label 1341.4 against 1341.4; box 1383, 26 against the same; Home text line 80 against 79.8; email 305 against 304.8; phone 334 against 333.8; glyphs at 810 against 809.6 (24px pitch); photo 1175, 78, 200 x 312 against 1175, 77.8; caption 14px / 19.6px at 362.4 against 362.6; panel height 360.4 against 360.4. The right gap is 21px at 1199, 768, 390 and 320, as in the reference.
+
+**Mobile (390).** Panel height 490.4px matches. The panel top is 54px against the reference's 53.1px. All mobile offsets shift by the same 0.9px and were left as they are.
+
+**Header.** The logo sits at 41px from the left on desktop and 21px on mobile, as in the reference. The header inner adds 1px of horizontal padding. This is a header-only change; the shared Container is unchanged.
+
+**Menu items.** Column 1: Home, Who we are, What we offer, Project Delivery, Portfolio, Events, Contact. Column 2: Blogs, Careers, Design, Academy, Automation. Careers, Design, Academy and Automation, and Project Delivery, render as plain text because no route is approved. The other links keep the canonical routes in §2.
+
+**Contact and social.** The email and phone come from the CMS. The five social glyphs always render, and a glyph is a link only when the CMS holds its URL. Nothing is invented. Today the CMS values are empty, so the row shows glyphs with no links and the email row is empty.
+
+**Differences left in place (need a decision)**
+1. **Link reverse on pointer exit.** The reference's roll did not reverse on exit in 5 of 6 runs; it reset only when another link was hovered. Our links reverse on exit. The client or the team must decide whether to copy the reference's sticky behaviour.
+2. **Open start.** Local open starts about 50ms earlier. Not adjusted.
+3. **Caption.** "© 2026 BimgrafX.India" is provisional. The reference shows "© 2014 - 2026". The founding-year conflict (2014 against 1997) is unresolved, so the client must confirm the wording and dates.
+4. **CMS contact and social.** Empty in the current database, so no links appear. The admin dashboard needs the email, phone and the five platform URLs.
+5. **Footer copyright** still reads "Bimgrafx" (§6, item 7), a separate decision.
+6. **Mobile panel top** is 0.9px lower than the reference (see above).
+
+**Checks run:** `npx tsc --noEmit` passed. ESLint passed on the touched files. Production build passed (exit 0). Navigation E2E: 15 of 15 pass, after the boxed-plus test was changed to target the SVG, because the square is a CSS border and only the SVG turns.
+
+**Not checked:** visual open and close at 320 and 1920; widths 1280, 1200, 1199, 1024 and 768 in a browser (geometry was checked at 1440, 390 and the right gap at the others); keyboard, Escape, outside click and focus return in a browser beyond the E2E tests; console errors on the non-home pages.

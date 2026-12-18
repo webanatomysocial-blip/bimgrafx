@@ -29,7 +29,7 @@ These files were taken from the reference. Before launch, the client must confir
 
 | Local path | Original URL | Format | Original size | Served size | Usage | Original vs served |
 | --- | --- | --- | --- | --- | --- | --- |
-| `navigation/menu-photo.webp` | `https://framerusercontent.com/images/EXl0JlTzJS9twKITYYw0f2i3fsY.jpg` | Original JPEG (312 KB). Served: WebP q85 | 2400 x 1600 | 1200 x 800 (312 KB to 48 KB) | Menu panel photo (tall glass tower from below, cyan sky). Cover-cropped to 200 x 312 on desktop | Optimised |
+| `navigation/menu-photo.webp` | `https://framerusercontent.com/images/EXl0JlTzJS9twKITYYw0f2i3fsY.jpg` | Original JPEG, converted to WebP q85 (served as-is, not through the Next optimiser) | 2400 x 1600 | 2400 x 1600 (143 KB). Was 1200 x 800 (48 KB), which looked soft at the 200 x 312 crop | Menu panel photo (tall glass tower from below, cyan sky). Cover-cropped to 200 x 312 on desktop, `object-position: 50% 50%` | Full resolution, converted |
 
 ## Home (hero)
 

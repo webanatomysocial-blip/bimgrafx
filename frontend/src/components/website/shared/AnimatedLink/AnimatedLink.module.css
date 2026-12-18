@@ -1,25 +1,32 @@
+/* Menu link roll, as in the reference: a 22px clipped box. The label line is 18px, starts 2px down,
+   and an identical copy waits 20px below. On hover the label moves up 20px and the copy takes its place. */
 .link {
   position: relative;
-  display: inline-flex;
+  display: inline-block;
+  height: 22px;
   overflow: hidden;
-  line-height: 1.2;
+  vertical-align: top;
 }
 
 .face,
 .faceRolled {
   display: block;
-  transition: transform var(--bgx-duration-link-roll) var(--bgx-ease-standard);
+  padding-top: 2px;
+  line-height: 18px;
+  transition: transform var(--bgx-duration-link-roll) var(--bgx-ease-link-roll);
 }
 
 .faceRolled {
   position: absolute;
-  inset: 0;
-  transform: translateY(100%);
+  top: 0;
+  left: 0;
+  right: 0;
+  transform: translateY(20px);
 }
 
 .link:hover .face,
 .link:focus-visible .face {
-  transform: translateY(-100%);
+  transform: translateY(-20px);
 }
 
 .link:hover .faceRolled,
@@ -37,4 +44,11 @@
 .underline:hover,
 .underline:focus-visible {
   text-decoration-line: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face,
+  .faceRolled {
+    transition: none;
+  }
 }

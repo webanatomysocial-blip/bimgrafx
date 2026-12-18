@@ -142,6 +142,51 @@ Viewports 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320�
 4. Re-check the grid on every page that uses the shared light token.
 5. Inner pages, responsive, transitions, then the final verification and docs.
 
+## Round 6: menu and header (milestone 1 correction)
+Recordings (gitignored, under the repo's `visual-audit/menu/`):
+- 1440 open, close, reopen, rapid close then open at 150ms, link hover: `desktop-1440/{reference,local}/video.webm` and `probe.json`, with `desktop-1440/side-by-side.mp4`.
+- 390: `mobile-390/{reference,local}/` and `mobile-390/side-by-side.mp4`.
+- Navigation (scroll, open, click "Contact"): `nav-1440/{reference,local}/` and `nav-1440/side-by-side.mp4`. Local marks: `open-after-scroll`, `click-contact`.
+- Probe JSON was taken per animation frame (rAF). The side-by-side videos are about 25fps from the recorder, not 60fps.
+
+Panel translate (px) and opacity, sampled from the rAF probe:
+
+| Time after open (ms) | Reference translate / opacity | Local translate / opacity |
+| --- | --- | --- |
+| 0 | 244.6 / 0.02 | 250.0 / 0.00 |
+| 50 | 244.6 / 0.02 | 229.6 / 0.08 |
+| 100 | 232.2 / 0.07 | 169.6 / 0.32 |
+| 150 | 175.2 / 0.30 | 115.4 / 0.54 |
+| 200 | 119.1 / 0.52 | 72.8 / 0.71 |
+| 300 | 47.1 / 0.81 | 26.9 / 0.89 |
+| 400 | 16.7 / 0.93 | 9.8 / 0.96 |
+| 600 | 1.8 / 0.99 | 0.5 / 1.00 |
+
+Close, translate in px (opacity falls from 1 to 0 on both):
+
+| Time after close (ms) | 0 | 50 | 100 | 150 | 200 | 300 | 400 | 600 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Reference | 0 | 15.1 | 71.1 | 127.8 | 171.5 | 220.8 | 240 | 249 |
+| Local | 0 | 34.8 | 90.8 | 144.2 | 184 | 224.8 | 241.2 | 250 |
+
+The panel curves are fitted to the reference frames (open RMS 0.003, close RMS 0.004). The toggle curve is taken from the icon probe, not the wrapper probe, which measured the box and not the plus. Local open starts about 50ms earlier than the reference, which started about 84ms after the mark. Not adjusted.
+
+Geometry at 1440, local against reference: all values within 0.4px (see REFERENCE-GLOBAL-COMPONENTS §14). Mobile panel top is 0.9px lower (54 against 53.1). Not changed.
+
+Changes this round:
+- `SiteMenu.tsx` and `SiteMenu.module.css`: whole-panel transform and opacity, toggle plus with the close dip, contact block always rendered, five social glyphs, photo at 200 x 312 with the caption.
+- `AnimatedLink.module.css`: roll geometry 22px box, 20px travel, 291ms.
+- `Header.module.css`: 1px inner padding.
+- `tokens.css`: menu durations and curves.
+- `social-icons.ts`: `menuSocialRowFor` (no invented URLs).
+- `section-copy.ts`: `headerCopy.photoCaption`.
+- `menu-photo.webp`: full 2400 x 1600 WebP (was 1200 x 800, which looked soft).
+- `e2e/tests/navigation.spec.ts`: the boxed plus test targets the SVG.
+
+Checks: `tsc --noEmit` passed; ESLint passed on touched files; production build exit 0 (three runs); navigation E2E 15 of 15.
+
+Not verified: open and close at 320 and 1920 in a browser; 1280, 1200, 1199, 1024 and 768 visually; keyboard, Escape and focus return beyond the E2E tests; console errors on other pages; the events social icon hover (not built).
+
 ## Round 5: buttons (milestone 1)
 - Mode B hover recordings had two faults, both fixed in the tools: the probe sampler could not take Playwright selectors such as `:has-text` (rows were empty), and the hover target was never scrolled into view (the pointer missed it). `record.mjs` now tags the target after load; `hover-target.mjs` scrolls first.
 - Button variants are in `frontend/src/components/website/shared/Button/` (`variant="filled" | "link"`). The filled arrow changed from 18 to 20px; the filled label cell is now a separate cell with a 4px gap, not one continuous box.

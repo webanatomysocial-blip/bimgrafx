@@ -1,4 +1,4 @@
-/* Menu panel geometry is measured from the Framer reference (see docs/REFERENCE-GLOBAL-COMPONENTS.md). */
+/* Menu geometry and motion are measured from the Framer reference (docs/REFERENCE-GLOBAL-COMPONENTS.md and docs/PUBLIC-MOTION-SPEC.md). */
 
 .menu {
   position: relative;
@@ -26,35 +26,67 @@
   cursor: pointer;
 }
 
-/* Measured on the reference at 1440px: label ends, then a 6px gap to the square. The 24px box holds a 16.5px square
-   inset 3.75px, so the margins below place the square 6px after the label, with its right edge on the container edge. */
-.menu .toggle .icon {
+@media (min-width: 1024px) {
+  .menu .toggle {
+    font-size: 14px;
+  }
+}
+
+/* Reference (measured at 1440): the label ends, then 6px, then the 16px square, whose right edge is the container edge. */
+.box {
+  position: relative;
+  top: 0.5px; /* measured: the reference square's centre is 34px, the label's centre 34px, this box's 33.5px */
   display: block;
   flex: none;
-  width: 24px;
-  height: 24px;
-  margin: 0 -4px 0 2px;
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  border: 1px solid currentColor;
+}
+
+/* The plus is a 12px SVG centred in the square. Its arms are 8.25px long (16.5 units of 24) and 1.25px thick. */
+.plusSvg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 12px;
+  height: 12px;
   overflow: visible;
+  transition: transform var(--bgx-duration-plus) var(--bgx-ease-plus);
 }
 
-/* Rotates about the centre of the 24px box (12, 12). The square does not rotate. */
-.plus {
-  transform-box: view-box;
-  transform-origin: 12px 12px;
-  transition: transform var(--bgx-duration-plus) var(--bgx-ease-standard);
+/* Reference: hover turns the plus 90 degrees (-90 measured). It looks the same as a plus, so the square never moves. */
+.menu .toggle:hover .plusSvg,
+.menu .toggle:focus-visible .plusSvg {
+  transform: rotate(-90deg);
 }
 
-/* Reference (measured): on hover the plus turns 90 degrees in about 300ms and turns back on leave. Open state wins (below). */
-.menu .toggle:hover .plus,
-.menu .toggle:focus-visible .plus {
-  transform: rotate(90deg);
-}
-
-.menu .toggle[aria-expanded="true"] .plus {
+/* Open: the plus becomes a cross (-45 measured). Hover does nothing while open. */
+.menu .toggle[aria-expanded="true"] .plusSvg {
   transform: rotate(-45deg);
 }
 
-/* Reference: the flyout starts 54px below the top of the header (the header is 56px here). */
+/* Closing from the cross (measured): a short turn back toward -38 degrees, then on to -90 (a plus) over about 415ms. */
+@keyframes plus-close {
+  0% {
+    transform: rotate(-45deg);
+    animation-timing-function: ease-out;
+  }
+  30% {
+    transform: rotate(-38.5deg);
+    animation-timing-function: var(--bgx-ease-plus);
+  }
+  100% {
+    transform: rotate(-90deg);
+  }
+}
+
+.menu .toggle[aria-expanded="false"] .closing {
+  animation: plus-close 415ms linear both;
+}
+
+/* Reference: the panel's left edge sits 2px over the header's bottom edge, which is 54px from the top. */
+/* The panel slides in from 250px to the right and fades in, together, in 600ms. Closing uses its own curve. */
 .panel {
   position: absolute;
   top: calc(100% - 2px);
@@ -68,33 +100,27 @@
   overscroll-behavior: contain;
   background: var(--bgx-color-surface-dark);
   color: var(--bgx-color-text-inverse);
+  opacity: 0;
+  transform: translateX(250px);
   visibility: hidden;
-  transition: visibility 0s linear var(--bgx-roll-duration);
+  transition:
+    transform var(--bgx-duration-menu) var(--bgx-ease-menu-close),
+    opacity var(--bgx-duration-menu) var(--bgx-ease-menu-close),
+    visibility 0s linear var(--bgx-duration-menu);
 }
 
 .panelOpen {
-  visibility: visible;
-  transition: visibility 0s;
-}
-
-/* Measured on the reference (1440px): the content slides about 240px from the right, ease-out, about 600ms, and
-   runs the same way back on close. Opacity stays at 1. The panel edge stays put, and overflow clips the slide. */
-.roll {
-  transform: translateX(240px);
-  transition: transform var(--bgx-roll-duration) var(--bgx-ease-standard);
-}
-
-.panelOpen .roll {
+  opacity: 1;
   transform: none;
+  visibility: visible;
+  transition:
+    transform var(--bgx-duration-menu) var(--bgx-ease-menu-open),
+    opacity var(--bgx-duration-menu) var(--bgx-ease-menu-open),
+    visibility 0s;
 }
 
 .nav {
-  padding: 40px 24px 0;
-}
-
-/* Photo placeholder: hidden below 1200px. */
-.photo {
-  display: none;
+  padding: 24px 24px 0;
 }
 
 /* Desktop: two columns. Hidden below 1200px, where the single list shows instead. */
@@ -113,9 +139,10 @@
   align-content: start;
 }
 
+/* Reference row pitch: 26px. Each row holds a 22px link box (see AnimatedLink). */
 .list li,
 .mobileList li {
-  line-height: 26px;
+  height: 26px;
 }
 
 .link,
@@ -127,79 +154,100 @@
   color: var(--bgx-color-text-inverse);
 }
 
+/* Same box as a link (22px, text 2px down), so unlinked rows line up with linked ones. */
 .unlinked {
   display: inline-block;
+  height: 22px;
+  padding-top: 2px;
+  line-height: 18px;
+  vertical-align: top;
 }
 
+/* Reference (measured): 45px from the last link row to the email. The block keeps its height when the CMS is empty. */
 .contact {
-  padding: 24px 24px 28px;
+  padding: 45px 24px 24px;
 }
 
+/* Measured: Inter 500 20px, 24px line, -0.03em. Turns #8a8a8a on hover in about 200ms. */
 .email {
   display: block;
+  min-height: 24px;
   font-family: var(--bgx-font-ui);
   font-size: 20px;
   font-weight: var(--bgx-weight-medium);
-  line-height: 26px;
+  line-height: 24px;
   letter-spacing: -0.03em;
   color: var(--bgx-color-text-inverse);
   overflow-wrap: anywhere;
+  transition: color var(--bgx-duration-menu-hover) var(--bgx-ease-menu-hover);
 }
 
+.email:hover,
+.email:focus-visible {
+  color: var(--bgx-color-menu-muted);
+}
+
+/* Measured: the telephone is Inter 500 16px, 22.4px line, -0.04em, grey (#757575), 5px under the email. */
 .phone {
-  margin-top: 3px;
+  min-height: 22.4px;
+  margin-top: 5px;
   font-family: var(--bgx-font-ui);
   font-size: 16px;
   font-weight: var(--bgx-weight-medium);
-  line-height: 22px;
+  line-height: 22.4px;
   letter-spacing: -0.04em;
   color: var(--bgx-color-body);
 }
 
+/* Measured: five 16px glyphs (white, 1px strokes), 8px apart (24px pitch), 18px under the telephone. No hover change on the reference. */
 .social {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin-top: 18px;
-  font-family: var(--bgx-font-ui);
-  font-size: 14px;
-  line-height: 20px;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .social a {
-  color: var(--bgx-color-text-on-dark-soft);
-}
-.social .socialIcon {
   display: block;
-  width: 16px;
-  height: 16px;
-  filter: invert(1);
-  opacity: 0.5;
-}
-.social a:hover .socialIcon,
-.social a:focus-visible .socialIcon {
-  opacity: 1;
-}
-.photoImage {
-  object-fit: cover;
-}
-
-.social a:hover,
-.social a:focus-visible {
   color: var(--bgx-color-text-inverse);
 }
 
-@media (min-width: 1024px) {
-  .menu .toggle {
-    font-size: 14px;
-  }
+.social a:focus-visible {
+  outline-offset: 2px;
 }
 
-/* Desktop panel: 613px, two link columns, and the contact block under them. The reference photo is not built (missing asset). */
+.glyph {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: var(--bgx-color-text-inverse);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Photo: hidden below 1200px, where the reference has none. */
+.photo {
+  display: none;
+}
+
+.photoImage {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.caption {
+  display: none;
+}
+
+/* Desktop panel: 613px, two link columns, the contact block under them, and the photo on the right. */
 @media (min-width: 1200px) {
   .panel {
     width: 613px;
-    min-height: 360px;
     overflow: hidden;
   }
 
@@ -210,16 +258,11 @@
   .columns {
     display: grid;
     grid-template-columns: 200px 165px;
-    padding: 22px 0 0 24px; /* the first link's box starts 25px below the panel top (reference); its line box has 3.5px of leading */
+    padding: 24px 0 0 24px;
   }
 
   .mobileList {
     display: none;
-  }
-
-  /* Measured: the email box starts 251px below the panel top, the icons 320px below it. The contact text is not in the CMS yet. */
-  .contact {
-    padding: 47px 24px 24px;
   }
 
   .photo {
@@ -229,7 +272,25 @@
     right: 24px;
     width: 200px;
     height: 312px;
+    overflow: hidden;
     background: var(--bgx-color-surface-charcoal);
+  }
+
+  /* Measured: 14px Inter 500, centred, 8px above the photo's bottom edge. The caption wording is set in section-copy. */
+  .caption {
+    position: absolute;
+    right: 0;
+    bottom: 8px;
+    left: 0;
+    display: block;
+    margin: 0;
+    text-align: center;
+    font-family: var(--bgx-font-ui);
+    font-size: 14px;
+    font-weight: var(--bgx-weight-medium);
+    line-height: 19.6px;
+    letter-spacing: -0.04em;
+    color: var(--bgx-color-text-inverse);
   }
 }
 
@@ -239,13 +300,11 @@
     transition: none;
   }
 
-  .roll,
-  .panelOpen .roll {
-    transform: none;
+  .plusSvg {
     transition: none;
   }
 
-  .plus {
-    transition: none;
+  .menu .toggle[aria-expanded="false"] .closing {
+    animation: none;
   }
 }

@@ -32,3 +32,16 @@ export function followListFor(links: readonly SocialLink[]): { label: string; ur
     return { label: platform, url: match?.url ?? null };
   });
 }
+
+// The menu's social row: the reference shows these five glyphs, in this order, whatever the CMS holds.
+// A glyph is a link only when the CMS holds a URL for its platform. No URL is invented here.
+export const menuSocialPlatforms = ["YouTube", "LinkedIn", "Instagram", "Facebook", "WhatsApp"] as const;
+
+export function menuSocialRowFor(links: readonly SocialLink[]): { platform: string; icon: string; url: string | null }[] {
+  const usable = usableSocialLinks(links);
+  return menuSocialPlatforms.map((platform) => {
+    const needle = platform.toLowerCase();
+    const match = usable.find((link) => `${link.label} ${link.url}`.toLowerCase().includes(needle));
+    return { platform, icon: socialIconFor({ label: platform, url: "" }) ?? "", url: match?.url ?? null };
+  });
+}

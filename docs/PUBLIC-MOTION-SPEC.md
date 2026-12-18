@@ -44,10 +44,13 @@ One GSAP timeline, one set of values, in `introTiming`. The source is the file i
 
 ## 3. Menu panel (`SiteMenu`)
 
-- The panel sits 54 px below the header (`top: calc(100% - 2px)`). It shows and hides with a visibility transition only.
-- The link list (`.roll`) slides in from `translateX(240px)` to 0 over `--bgx-roll-duration` (600 ms, provisional) on open, and back on close. The panel has `overflow-x: hidden`, so the slide does not cause horizontal scroll.
-- Reduced motion disables the roll.
-- The toggle icon does not animate. The reference open state was not verified in detail, so the 600 ms duration is provisional.
+- The panel sits 54 px below the header (`top: calc(100% - 2px)`).
+- The whole panel moves as one element. On open it goes from `translateX(250px)` to 0 and from opacity 0 to 1, over `--bgx-duration-menu` (600 ms) with `--bgx-ease-menu-open`. On close it moves slightly right and fades with `--bgx-ease-menu-close`. The reference uses the same two properties; the curves are fitted to its frames (open RMS 0.003, close RMS 0.004). There is no background animation, scale, bounce or stagger.
+- Visibility is part of the transition, so a closed panel cannot be clicked.
+- A reversal during a transition starts from the current position, so rapid open and close stay smooth.
+- The panel has `overflow: hidden`, so the slide does not cause horizontal scroll.
+- Reduced motion removes the panel movement and the plus turn.
+- The toggle plus turns on hover and on open; its timings are in §8.
 
 ## 3a. Page transition (proposed, not in the reference)
 
@@ -88,7 +91,7 @@ Tests: `e2e/tests/transitions.spec.ts`.
 | Client row y about 811 to 860; CTA 808 to 860 (1440 px) | Confirmed (reference) |
 | Intro timing and easing | Provisional |
 | Grid line colours | Provisional |
-| Menu roll duration (600 ms) | Provisional |
+| Menu panel open and close (600 ms, fitted curves) | Matched to reference frames. Local open starts about 50 ms earlier (see VISUAL-AUDIT-PROGRESS, Round 6) |
 | Page transition timings 350 / 450 / 8000 ms | Proposed, not in reference |
 | Footer divider colour `rgb(255 255 255 / 0.16)` | Provisional |
 | Brand strip background `#eeeeee` | Verified (sampled from the reference footer; was `#efefef`) |
@@ -107,8 +110,9 @@ Method: a per-frame probe of computed style and box geometry for each element, r
 | --- | --- | --- | --- |
 | "Start a Project" and footer "Get in Touch" | Label rolls up 56px, about 440ms, cubic-bezier(0.25, 0.1, 0.2, 1). Copy identical. | 808 to 752px and 423.8 to 367.8px, about 450ms | Matches |
 | "Get directions" | Text and arrow roll up 21px, about 450ms | 90.2 to 69.2px | Matches |
-| Menu link (header and mobile list) | Label rolls up about 20px, about 300ms | 18px, 300ms (the box is 18px here and 22px in the reference) | Approximation: 2px less travel |
-| Boxed plus (menu toggle) | Turns 90 degrees in about 300ms on hover, back on leave | Turns 90 degrees in about 317ms, back on leave | Matches. Open state keeps the cross (-45 degrees) |
+| Menu link (header and mobile list) | Label rolls up 20px in about 291ms, cubic-bezier(0.29, 0.9, 0.28, 1). Did not reverse on pointer exit in 5 of 6 runs | Box 22px, label rolls 20px in 291ms, reverses on exit | Geometry and timing match. Reverse on exit differs (REFERENCE-GLOBAL-COMPONENTS §14) |
+| Boxed plus (menu toggle) | Hover turns the plus 90 degrees in about 300ms, cubic-bezier(0.44, 0, 0.56, 1). Open state is a cross (-45 degrees). Closing dips to about -38.5 degrees at about 125ms, then reaches -90 degrees at about 415ms | Same curve and timings. Hover does nothing while open. Close is a 415ms keyframe with the dip at 30% | Matches |
+| Menu email (hover) | Colour 255 to #8a8a8a in about 200ms, cubic-bezier(0.45, 0, 0.55, 1), reverses on leave | Same curve and duration, reverses on leave | Matches within a few frames |
 | Footer navigation links | Underline on hover, no colour change, no transition | Underline on hover (pixel check), no colour change | Matches. Timing is instant, as in the reference |
 | Footer social text links | Not measured directly. Hover changes pixels | Underline, same as the nav | Inferred from the nav. Verify in a browser |
 | Header logo | No change | No change | Matches (static) |
@@ -119,7 +123,7 @@ Method: a per-frame probe of computed style and box geometry for each element, r
 
 Keyboard focus: the same roll and underline apply on `:focus-visible`, and the plus turns on focus too. The reference's keyboard focus states were not measured, so these mirror the hover state.
 
-Not verified: the reference's menu-link duration (300ms is from one probe run), and whether the events social icon has a hover effect. Both need a check in a real browser.
+Not verified: whether the events social icon has a hover effect. The menu-link duration is now fitted (291ms). The reference's link reverse on pointer exit could not be reproduced (REFERENCE-GLOBAL-COMPONENTS §14).
 
 
 ## 9. Homepage sections

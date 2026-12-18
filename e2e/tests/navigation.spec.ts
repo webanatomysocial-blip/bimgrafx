@@ -153,7 +153,8 @@ test.describe("hover and focus states", () => {
   test("the boxed plus turns on hover and returns on leave", async ({ page, watch }) => {
     await openHome(page);
     const toggle = page.getByRole("button", { name: "Menu" });
-    const plus = toggle.locator("path");
+    // The SVG turns (the square is a CSS border and does not move).
+    const plus = toggle.locator("svg");
     await expect(plus).toHaveCSS("transform", "none");
     await toggle.hover();
     await expect.poll(() => plus.evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");

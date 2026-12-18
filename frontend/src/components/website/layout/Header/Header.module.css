@@ -10,12 +10,15 @@
   color: var(--bgx-color-text-inverse);
 }
 
-.inner {
+/* Reference (measured): the logo starts 41px from the left edge and the Menu square ends 41px from the right at 1440,
+   and 21px from the edges below 1200. The shared container gives 1px less, so the header adds it back. */
+.header .inner {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 100%;
+  padding-inline: calc(var(--bgx-page-padding) + 1px);
 }
 
 .logo {

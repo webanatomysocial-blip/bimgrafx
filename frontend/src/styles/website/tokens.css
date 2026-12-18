@@ -109,13 +109,23 @@
   --bgx-duration-fast: 200ms;
   --bgx-duration-base: 400ms;
   --bgx-duration-slow: 900ms;
-  /* Menu link roll (AnimatedLink) and boxed plus turn: measured on the reference at about 300ms. */
-  --bgx-duration-link-roll: 300ms;
+  /* Menu link roll (AnimatedLink): reference label moves 20px up, fitted to 291ms (RMS 0.002). */
+  --bgx-duration-link-roll: 291ms;
+  --bgx-ease-link-roll: cubic-bezier(0.29, 0.9, 0.28, 1);
+  /* Menu toggle plus (reference icon): fitted to 300ms, cubic-bezier(0.44, 0, 0.56, 1), RMS 0.0005. */
   --bgx-duration-plus: 300ms;
+  --bgx-ease-plus: cubic-bezier(0.44, 0, 0.56, 1);
   /* Label roll on the CTA buttons and the office directions link: measured on the reference (about 450ms, ease-out). */
   --bgx-duration-roll: 450ms;
-  /* Menu roll in and out. Provisional: not measured precisely on the reference. */
-  --bgx-roll-duration: 600ms;
+  /* Menu panel: slides 250px and fades together, 600ms. Fitted to the reference frames (open RMS 0.003, close RMS 0.004). */
+  --bgx-duration-menu: 600ms;
+  --bgx-ease-menu-open: cubic-bezier(0.3, 0.88, 0.33, 0.98);
+  --bgx-ease-menu-close: cubic-bezier(0.29, 0.7, 0.24, 1);
+  /* Menu email colour and text colour on hover: fitted to 200ms (RMS 0.0013). */
+  --bgx-duration-menu-hover: 200ms;
+  --bgx-ease-menu-hover: cubic-bezier(0.45, 0, 0.55, 1);
+  /* Menu secondary text and social glyphs: rgb 138 on the reference. */
+  --bgx-color-menu-muted: #8a8a8a;
   /* Plain text link with arrow: enters on hover only. Fitted to reference frame data (about 625ms, decays from the start offset). */
   --bgx-duration-link-enter: 625ms;
   --bgx-ease-link-enter: cubic-bezier(0.3, 0.9, 0.3, 1);

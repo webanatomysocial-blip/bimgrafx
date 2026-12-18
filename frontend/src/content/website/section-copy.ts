@@ -101,6 +101,8 @@ export const officesCopy: SectionCopy = {
 export const headerCopy = {
   badge: "10th Year of BimgrafX",
   note: "Shown at 1200px and up. Confirm the wording with the client.",
+  // Caption on the menu photo. The reference shows "© 2014 - 2026"; the 2014 start is not used because the founding year is unresolved.
+  photoCaption: "© 2026 BimgrafX.India",
 } as const;
 
 export const footerCopy = {
