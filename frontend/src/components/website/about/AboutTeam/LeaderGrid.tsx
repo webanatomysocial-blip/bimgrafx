@@ -53,7 +53,7 @@ export function LeaderGrid({ people }: { people: AboutPerson[] }) {
         }
       });
     },
-    { scope: listRef, dependencies: [reducedMotion, people] },
+    { scope: listRef, dependencies: [reducedMotion, people], revertOnUpdate: true },
   );
 
   return (

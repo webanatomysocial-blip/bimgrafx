@@ -30,7 +30,7 @@ export function OfficePreview() {
         .fromTo(media, { clipPath: "inset(230px 26.7265% 230px 26.7265%)" }, { clipPath: "inset(0px 0% 0px 0%)", ease: "power3.inOut", duration: 1 }, 0)
         .fromTo(tag, { autoAlpha: 1 }, { autoAlpha: 0, ease: "none", duration: 0.25 }, 0);
     },
-    { scope: stageRef, dependencies: [reduced] },
+    { scope: stageRef, dependencies: [reduced], revertOnUpdate: true },
   );
 
   return (

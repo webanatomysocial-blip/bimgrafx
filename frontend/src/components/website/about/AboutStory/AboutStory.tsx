@@ -52,7 +52,7 @@ export function AboutStory() {
         },
       );
     },
-    { dependencies: [reduced] },
+    { dependencies: [reduced], revertOnUpdate: true },
   );
 
   return (

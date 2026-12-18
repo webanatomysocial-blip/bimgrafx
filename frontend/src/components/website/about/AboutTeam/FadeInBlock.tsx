@@ -27,7 +27,7 @@ export function FadeInBlock({ children, className }: { children: ReactNode; clas
         },
       );
     },
-    { scope: ref, dependencies: [reducedMotion] },
+    { scope: ref, dependencies: [reducedMotion], revertOnUpdate: true },
   );
 
   return (

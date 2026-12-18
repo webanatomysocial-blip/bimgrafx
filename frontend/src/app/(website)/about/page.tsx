@@ -31,6 +31,7 @@ export default function AboutPage() {
         entrance
         shade
         gridLines
+        fluidBand
       />
       <AboutStory />
       <AboutTimeline />

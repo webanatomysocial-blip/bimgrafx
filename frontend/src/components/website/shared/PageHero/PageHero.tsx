@@ -32,6 +32,8 @@ type PageHeroProps = {
   shade?: boolean;
   /** About only: the five content-lane lines over the photo (white at 20%, as the reference). */
   gridLines?: boolean;
+  /** About only: between 1024px and 1199px the band grows with the viewport (reference: 613px at 1100, 642px at 1199). */
+  fluidBand?: boolean;
 };
 
 // Full-height photo band with the title, intro and CTA on the bottom edge (desktop) or from the top (below 1200px).
@@ -48,6 +50,7 @@ export function PageHero({
   entrance = false,
   shade = false,
   gridLines = false,
+  fluidBand = false,
 }: PageHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const reduced = usePrefersReducedMotion();
@@ -75,11 +78,11 @@ export function PageHero({
         .fromTo(photo, { scale: 1.3 }, { scale: 1 }, 0.38)
         .fromTo([heading, lead], { y: 80 }, { y: 0 }, 0.38);
     },
-    { scope: sectionRef, dependencies: [entrance, reduced] },
+    { scope: sectionRef, dependencies: [entrance, reduced], revertOnUpdate: true },
   );
 
   return (
-    <section ref={sectionRef} className={joinClasses(styles.hero, entrance && styles.entrance)} aria-labelledby={titleId} style={fitStyle}>
+    <section ref={sectionRef} className={joinClasses(styles.hero, entrance && styles.entrance, fluidBand && styles.fluid)} aria-labelledby={titleId} style={fitStyle}>
       <Image src={image} alt="" fill priority sizes="100vw" className={styles.image} />
       {shade ? <span aria-hidden="true" className={styles.shade} /> : null}
       {gridLines ? <ArchitecturalGrid variant="brand" /> : null}

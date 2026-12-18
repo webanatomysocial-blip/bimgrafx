@@ -41,7 +41,7 @@ export function TeamCardGrid({ people }: { people: AboutPerson[] }) {
         );
       });
     },
-    { scope: listRef, dependencies: [reducedMotion, people] },
+    { scope: listRef, dependencies: [reducedMotion, people], revertOnUpdate: true },
   );
 
   return (

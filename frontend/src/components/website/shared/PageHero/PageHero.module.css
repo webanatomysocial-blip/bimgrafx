@@ -30,6 +30,13 @@
   }
 }
 
+/* Reference (measured): 600px at 1024, 613px at 1100, 628px at 1150, 642px at 1199. A linear fit stays within 5px. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .fluid {
+    height: calc(600px + (100vw - 1024px) * 0.24);
+  }
+}
+
 .shade {
   position: absolute;
   inset: 0;
