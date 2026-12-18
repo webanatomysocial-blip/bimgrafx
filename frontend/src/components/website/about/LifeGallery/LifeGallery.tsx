@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import { Container } from "@/components/website/shared/Container/Container";
 import { SectionLabel } from "@/components/website/shared/SectionLabel/SectionLabel";
 import { lifeAtBimgrafx } from "@/content/website";
@@ -9,7 +8,6 @@ import styles from "./LifeGallery.module.css";
 export function LifeGallery() {
   return (
     <section className={styles.section} aria-labelledby="about-life-title">
-      <ArchitecturalGrid variant="light" />
       <Container variant="wide" className={styles.inner}>
         <SectionLabel>{lifeAtBimgrafx.label}</SectionLabel>
         <h2 id="about-life-title" className={styles.title}>

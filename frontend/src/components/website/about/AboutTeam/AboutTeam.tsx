@@ -1,4 +1,3 @@
-import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import { AnimatedLink } from "@/components/website/shared/AnimatedLink/AnimatedLink";
 import { Container } from "@/components/website/shared/Container/Container";
 import { SectionLabel } from "@/components/website/shared/SectionLabel/SectionLabel";
@@ -14,7 +13,6 @@ export function AboutTeam() {
   const joinUnbuilt = isUnbuiltRoute(teamSection.ctaHref);
   return (
     <section className={styles.section} aria-labelledby="about-team-title">
-      <ArchitecturalGrid variant="light" />
       <Container variant="wide" className={styles.inner}>
         <div className={styles.intro}>
           {/* Reference: the label, heading and paragraph fade together; the join link is not part of the fade. */}

@@ -7,6 +7,7 @@ import { gsap } from "@/lib/animation/gsap";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { joinClasses } from "@/lib/join-classes";
 import { Button } from "@/components/website/shared/Button/Button";
+import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import styles from "./PageHero.module.css";
 
 type PageHeroProps = {
@@ -24,12 +25,30 @@ type PageHeroProps = {
   titleFit?: { fontSize: string; letterSpacing: string; lineHeight: string; offsetTop?: string };
   /** Desktop intro width (1200px and up). Default 680px. */
   introWidth?: string;
-  /** On load: the photo fades in, the title and intro rise 20px, and the CTA fades in (about 0.9 s). Off by default. */
+  /** On load (measured on the reference): the photo settles from 130% to 100% scale, and the title and intro rise 80px,
+   *  both on an expo ease-out of about 2.05 s starting after 0.38 s. The CTA does not move. Off by default. */
   entrance?: boolean;
+  /** About only: a 36% black shade over the photo, as the reference darkens it. */
+  shade?: boolean;
+  /** About only: the five content-lane lines over the photo (white at 20%, as the reference). */
+  gridLines?: boolean;
 };
 
 // Full-height photo band with the title, intro and CTA on the bottom edge (desktop) or from the top (below 1200px).
-export function PageHero({ titleId, title, intro, ctaLabel, ctaHref, image, titleTone = "display", titleFit, introWidth, entrance = false }: PageHeroProps) {
+export function PageHero({
+  titleId,
+  title,
+  intro,
+  ctaLabel,
+  ctaHref,
+  image,
+  titleTone = "display",
+  titleFit,
+  introWidth,
+  entrance = false,
+  shade = false,
+  gridLines = false,
+}: PageHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const reduced = usePrefersReducedMotion();
   const fitStyle = {
@@ -51,19 +70,19 @@ export function PageHero({ titleId, title, intro, ctaLabel, ctaHref, image, titl
       const photo = root.querySelector("img");
       const heading = root.querySelector("h1");
       const lead = root.querySelector("p");
-      const cta = root.querySelector(`.${styles.cta}`);
       gsap
-        .timeline({ defaults: { ease: "power2.out" } })
-        .fromTo(photo, { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0)
-        .fromTo([heading, lead], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.1 }, 0.1)
-        .fromTo(cta, { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.3);
+        .timeline({ defaults: { duration: 2.05, ease: "expo.out" } })
+        .fromTo(photo, { scale: 1.3 }, { scale: 1 }, 0.38)
+        .fromTo([heading, lead], { y: 80 }, { y: 0 }, 0.38);
     },
     { scope: sectionRef, dependencies: [entrance, reduced] },
   );
 
   return (
-    <section ref={sectionRef} className={styles.hero} aria-labelledby={titleId} style={fitStyle}>
+    <section ref={sectionRef} className={joinClasses(styles.hero, entrance && styles.entrance)} aria-labelledby={titleId} style={fitStyle}>
       <Image src={image} alt="" fill priority sizes="100vw" className={styles.image} />
+      {shade ? <span aria-hidden="true" className={styles.shade} /> : null}
+      {gridLines ? <ArchitecturalGrid variant="brand" /> : null}
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h1 id={titleId} className={joinClasses(styles.title, titleTone === "insights" && styles.insights)} style={fitStyle}>

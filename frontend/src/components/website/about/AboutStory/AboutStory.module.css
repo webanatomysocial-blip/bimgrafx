@@ -10,7 +10,7 @@
 }
 
 /* Reference: the label column is 25% of the container (340px at 1440, 460px at 1920). */
-.reveal {
+.layout {
   display: grid;
   grid-template-columns: 25% minmax(0, 1fr);
 }
@@ -58,7 +58,7 @@
     padding-block: 60px;
   }
 
-  .reveal {
+  .layout {
     display: block;
   }
 
@@ -78,4 +78,7 @@
   }
 }
 
-
+/* Each word moves on its own (the reference rises 20px per word), so the word is a block box. */
+.word {
+  display: inline-block;
+}

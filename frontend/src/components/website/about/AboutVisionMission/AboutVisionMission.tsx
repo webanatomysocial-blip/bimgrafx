@@ -2,7 +2,6 @@
 
 import { useId, useState, useSyncExternalStore } from "react";
 import { Container } from "@/components/website/shared/Container/Container";
-import { ArchitecturalGrid } from "@/components/website/shared/ArchitecturalGrid/ArchitecturalGrid";
 import { SectionLabel } from "@/components/website/shared/SectionLabel/SectionLabel";
 import { visionMission } from "@/content/website";
 import styles from "./AboutVisionMission.module.css";
@@ -41,7 +40,6 @@ export function AboutVisionMission() {
 
   return (
     <section className={styles.section} aria-label={visionMission.label}>
-      <ArchitecturalGrid variant="light" />
       <Container variant="wide" className={styles.inner}>
         <div className={styles.copy}>
           <SectionLabel>{visionMission.label}</SectionLabel>

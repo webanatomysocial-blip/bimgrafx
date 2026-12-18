@@ -29,6 +29,8 @@ export default function AboutPage() {
         titleFit={aboutHero.titleFit}
         introWidth={aboutHero.introWidth}
         entrance
+        shade
+        gridLines
       />
       <AboutStory />
       <AboutTimeline />
