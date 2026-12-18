@@ -72,7 +72,7 @@ Items marked "text only" render as plain text, not links, so no route is invente
 ## 3. Hover and focus
 
 - **Menu link hover:** the label rolls up and an identical copy takes its place (a text roll). The colour stays white. This matches the existing `AnimatedLink`. Round 5 measured about 300ms and about 20px of travel.
-- **CTA hover** ("Start a Project"): the label rolls up 56px over about 450ms (round 5). Background, label colour and arrow do not change. An earlier round recorded this as static; that was wrong, because it measured the colour and arrow only.
+- **CTA hover** ("Start a Project"): the label rolls up 56px over about 450ms (round 5). Round 7 replaced this with the split roll (380ms, reverses on leave); see §15. Background, label colour and arrow do not change. An earlier round recorded this as static; that was wrong, because it measured the colour and arrow only.
 - **Focus-visible:** not inspected in the reference. The site-wide focus ring (2px primary, 3px offset) is used.
 
 ## 4. Footer (1440px only)
@@ -173,7 +173,7 @@ Not verified:
 What changed in this round, and what it verified:
 
 - **Original assets** replace the text logo, the neutral menu photo and the placeholder social labels. The full inventory is in `docs/PUBLIC-ASSETS.md`.
-- **Homepage intro** (`HomepageIntro`): one GSAP timeline over the hero wordmark, which is measured at run time (`data-intro-target`). Final position measured at 40 px, 119.97 px (1440 px viewport), matching the hero wordmark rect exactly. Timing and easing are in `docs/PUBLIC-MOTION-SPEC.md`.
+- **Homepage intro** (`HomepageIntro`, removed in round 7 and replaced by `HeroIntro`): one GSAP timeline over the hero wordmark, which is measured at run time (`data-intro-target`). Final position measured at 40 px, 119.97 px (1440 px viewport), matching the hero wordmark rect exactly. Timing and easing are in `docs/PUBLIC-MOTION-SPEC.md`.
 - **Architectural grid** (`ArchitecturalGrid`): four columns, lines at 0, 25, 50, 75 and 100% of the content width. The lines match the reference footer dividers at 40, 376, 712, 1048 and 1384 px (1440 px viewport). Used on the intro layer, the office section, and the two dark footer bands. Not used over the hero photo.
 - **Footer** now has four bands in the reference order: dark CTA, dark navigation, light brand strip with the four original logos, dark bottom bar. Legal labels are text, not links.
 - **Office section** (`OfficeLocations`) is mounted once in the website layout, above the footer.
@@ -274,3 +274,24 @@ Measured with Mode A (position probes) and Mode B (recordings) on the Framer ref
 **Checks run:** `npx tsc --noEmit` passed. ESLint passed on the touched files. Production build passed (exit 0). Navigation E2E: 15 of 15 pass, after the boxed-plus test was changed to target the SVG, because the square is a CSS border and only the SVG turns.
 
 **Not checked:** visual open and close at 320 and 1920; widths 1280, 1200, 1199, 1024 and 768 in a browser (geometry was checked at 1440, 390 and the right gap at the others); keyboard, Escape, outside click and focus return in a browser beyond the E2E tests; console errors on the non-home pages.
+
+## 15. Round 7: homepage alignment (brief 233d)
+
+Commits: `a053f3d` (hero intro), `7752f90` (split CTA), `93bf108` (count-up), `170b0eb` (content), `3b73f51` (carousel), `14875d8` (FAQ and team), `c7f8357` (footer), `3e406e4` (CTA on planned routes), `229e7e3` (E2E). Status per item is in `docs/VISUAL-AUDIT-PROGRESS.md`, Round 7.
+
+- **Hero intro**: `Hero/HeroIntro` replaces the site-wide intro. Timing and behaviour are in `docs/PUBLIC-MOTION-SPEC.md` §1. The reference intro is about 5 s; the brief asks for about 2.2 s, which is implemented.
+- **Split CTA** (`shared/Button`, variant `split`): two 52px boxes per slot with a 4px gap. The label and the arrow roll in opposite directions over 380ms with `cubic-bezier(0.22, 1, 0.36, 1)`, and reverse on leave. Tokens: `--bgx-duration-cta-split`, `--bgx-ease-cta-split`, `--bgx-cta-split-gap`. The link variant keeps the old DOM. The reference is enter-only, so the reverse is a deliberate deviation from the reference, as the brief asks.
+- **Count-up** (`HomeAbout/HomeStatistics`): the figures count from 0 to 80, 300, 110 and 16 once, when half of the tile is in view (about 1.2 s, ease-out cubic). Reduced motion shows the final figures. The reference has no count-up.
+- **Featured carousel** (`HomeFeaturedProjects/ProjectsCarousel`): cards 47.5vw wide (684px at 1440) with a 24px gap, so the next card peeks. Slide 500ms. Autoplay 2.5s, kept from the reference. Drag and swipe snap with a 0.25 threshold. 82vw cards below 1200px. The reference's slide was 1075ms with 12px gaps.
+- **Mosque reveal**: static content (`homeShowcase`, the Mosque - Dubai image). Not from the CMS.
+- **Team portraits**: 3:4 at desktop (reference 324 x 397). Below 1200px the mobile crop is unchanged.
+- **FAQ**: the question column is sticky at 1200px and above (`overflow: clip` on the section, because `hidden` breaks sticky). Several answers can be open at once. The first answer is open on load.
+- **Footer**: Disciplines column restored between Our Edge and Follow (seven items, `footerDisciplines`). Back to top moved to the right half of the CTA band, aligned with the headline (x 808, the reference position). Hover turns the 48px icon terracotta (`#c45e2c`). Column x positions at 1440 match the reference (32, 376, 722, 1067).
+
+Not done, or waiting for a decision:
+
+- **What We Do (Services)**: the sticky-frame reveal in the reference differs from the brief's clip-path window. The "As-built" rename conflicts with the standing decision to keep "As-built Modelling". "Read More" arrows and the "• Services" eyebrow were not added. The `ServiceShowcase` changes are uncommitted WIP.
+- **Inline link hover** (brief 3B, 300ms slot roll, 4px nudge): not implemented. The reference's 625ms roll is kept.
+- **Grid**: the outer edge lines at 40 and 1399 are kept, because the reference draws them; the brief says no edge lines. Internal lines are at 380, 720 and 1060 and match the reference within 0.5px. Line colours were not changed: the brief's alpha values (0.07, 0.08 to 0.10, 0.12) differ from the measured reference (about 0.09 to 0.11 on light, 0.07 on dark, 0.2 on brand). The Mosque 25/75 scrub alignment was not checked. The brief's label positions (India 380, UAE 720) differ from the reference's text (442, 782); the Process CTA (1080 against 1060 locally) and View More Projects (1140 against 1120) also differ. These were not moved.
+- **Newsletter form and "Designed by" credit**: not built. Both need the client's decision (standing decisions).
+- **Footer icon**: 48px, the reference size. The brief says 36px.

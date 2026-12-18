@@ -2,45 +2,42 @@
 
 Values come from the code. Confirmed values are marked. Provisional values are marked as such. Anything not verified in the reference is listed under "Unverified".
 
-## 1. Homepage intro (`components/website/home/HomepageIntro`)
+## 1. Hero intro (`components/website/home/Hero/HeroIntro`)
 
-One GSAP timeline, one set of values, in `introTiming`. The source is the file itself.
+This replaces the site-wide `HomepageIntro` overlay, which was removed in `a053f3d`. The intro covers only the hero and runs once per fresh load of `/`. One GSAP timeline, values in `heroIntroTiming`. The source is the file itself.
 
 | Stage | Start (s) | Duration (s) | Property | Values | Status |
 | --- | --- | --- | --- | --- | --- |
-| 1. Lines | 0.0 | 0.5 | Grid wrapper `scaleY` (origin top) | 0 to 1 | Provisional |
-| 2. Wordmark in | 0.5 | 1.0 | Wordmark `opacity` | 0 to 1 (grey to black by reduced opacity) | Provisional |
-| 3. Move left | 1.5 | 1.0 | Wordmark `x` | centre to hero left edge (40 px at 1440) | Provisional |
-| 4. Settle | 2.5 | 1.0 | Wordmark `y` and `scale` | centre to hero top (119.97 px at 1440); scale 1.5 to 1 | Provisional |
-| 5. Retract | 3.5 | 1.0 | White layer `yPercent` | 0 to -100 (layer and its grid retract together) | Provisional |
-| 6. Colour | 4.5 | 0.5 | Black layer `opacity` to 0; white layer `opacity` to 1 | aligned at the same rect | Provisional |
-| End | 5.0 | | overlay removed, scroll unlocked | | |
+| 1. Mark in | 0.0 | 0.45 | Black wordmark `opacity` (power1.out) | 0 to 1, at the centre of the hero | Provisional |
+| 2. Glide | 0.45 | 0.55 | Wordmark `x` and `y` | centre to the hero position (x 40, y 120 at 1440) | Provisional |
+| 3. Wipe | 1.0 | 0.6 | White layer `yPercent` 0 to -100; wordmark black to white (power1.inOut) | Layer retracts upward while the mark turns white | Provisional |
+| 4. Reveal | 1.8 | 0.4 | Navbar (via `data-intro-done`); subtitle, CTA and client row `opacity`; copy `y` 24 to 0 | | Provisional |
+| End | about 2.2 | | Lock released, `bgx:intro-end` dispatched | | |
 
-- Easing: `power2.inOut` for every tween. No elastic, bounce or overshoot.
-- Start scale of the wordmark: 1.5, centred in the viewport.
-- The target is measured from `[data-intro-target]`, the hero wordmark, at run time. No desktop coordinates are hard-coded.
+- Easing: `power2.inOut` by default. Mark in, colour and reveal use the easings in the code.
+- Start and end positions are measured at run time from `[data-intro-target]`, relative to the hero. No desktop coordinates are hard-coded.
+- The reference intro was measured at about 5 s in an earlier round (see `docs/VISUAL-AUDIT-PROGRESS.md`). The brief asks for about 2.2 s. The brief timing is implemented; the client should confirm.
 
 ### Behaviour
 
-- Plays on a fresh load of the homepage. A client navigation back to `/` does not replay it (module flag `introFinished`).
-- Strict Mode: a re-run restarts the timeline. Cleanup kills the timeline and clears the fallback. The scroll lock is released if the intro has not finished.
-- Scroll lock: `data-intro-lock` on `<html>`, plus `bgx:intro-start` and `bgx:intro-end` events. `SmoothScroll` stops and starts the Lenis instance on those events. Lenis created during the intro starts stopped.
-- Bounded fallback, two levels: (a) a JavaScript timeout at the timeline length plus 3 s, (b) a CSS animation that sets `visibility: hidden` after 8 s, which works even if JavaScript never runs.
-- Reduced motion: the overlay is not rendered, no lock is set, and the hero is shown at once. A CSS `display: none` covers the case before hydration.
-- The overlay is server-rendered as a white layer, so the first paint is white rather than the page.
-- No hydration mismatch: the component only changes state after mount, and the overlay's markup is the same on the server and the client.
+- Plays once per fresh load. A client navigation back to `/` skips it (module flag `introFinished`).
+- Scroll lock: `data-intro-lock` on `<html>` while it runs, with `bgx:intro-start` and `bgx:intro-end`. `SmoothScroll` stops and starts Lenis on those events.
+- The navbar is hidden by a CSS rule until `data-intro-done` is set at 1.8 s. A CSS fallback reveals it after 8 s even if JavaScript never runs.
+- Bounded: a JavaScript timeout at the timeline length plus 3 s ends the intro.
+- Cleanup: if the component unmounts before the end (route change, or React Strict Mode in development), the navbar is shown and the lock is released. The next mount plays again.
+- Reduced motion: no timeline and no lock. The intro ends at once and the hero is shown.
 
-### Measured (production build, 1440 px)
+### Measured (1440 px)
 
-- Wordmark at the start of stage 3: x 208; at the end of stage 4: x 40, y 119.97, scale 1.
-- Layer at the end of stage 5: `translateY(-900px)`.
-- Overlay removed about 5.2 s after load. Lock released with it.
+- Development build: the mark ends at x 40, y 120. The white layer is at `translateY(-900px)` by 1.8 to 2.0 s. The copy fades in from 1.8 to 2.2 s.
+- Strict Mode in development runs the cleanup early, so the navbar reveal can happen about 0.44 s in. This is a development-only effect.
+- Production build: the intro tests pass in the production run (46 of 46). The production navbar timing has not been measured separately.
 
 ## 2. Hero
 
 - Photo fills the hero (`object-fit: cover`), with no motion.
 - The hero client ticker moves. Verified on the reference: 20px/s to the left, linear, no pause on hover, seamless loop. Here: two identical sets, 786px loop, 39.3s, `translate3d`. Reduced motion stops it and shows a static row that can be scrolled.
-- The CTA uses the existing `Button`. Hover rolls the label up by 56px (a 52px box plus a 4px gap) over about 440ms with cubic-bezier(0.25, 0.1, 0.2, 1), fitted to the reference frames. The copy is identical, so the resting look is unchanged. The arrow and background stay static. See §8.
+- The CTA uses the shared split `Button` (round 7). On hover the label rolls up and the arrow rolls down by 56px (a 52px box plus a 4px gap) over 380ms with cubic-bezier(0.22, 1, 0.36, 1). It reverses on leave. The copy is identical, so the resting look is unchanged. The reference measured an enter-only roll at 440ms (round 5). See §8.
 
 ## 3. Menu panel (`SiteMenu`)
 
@@ -102,13 +99,13 @@ Tests: `e2e/tests/transitions.spec.ts`.
 - The footer has no reveal or motion, because the reference's footer motion could not be verified.
 - The intro runs 5.0 s, plus the last frame. The brief's guidance (0 to 4.5 s) was a provisional sketch, and the stages follow it with the handoff at 4.5 s.
 
-## 8. Global hover interactions (round 5)
+## 8. Global hover interactions (round 5, CTA updated in round 7)
 
 Method: a per-frame probe of computed style and box geometry for each element, run on the Framer reference and on localhost at 1440 px, plus crops before, during and after hover. Values are from the probe unless marked otherwise. A DOM probe can miss changes made outside the probed element, so pixel crops were used as a second check.
 
 | Element | Reference | Localhost | Status |
 | --- | --- | --- | --- |
-| "Start a Project" and footer "Get in Touch" | Label rolls up 56px, about 440ms, cubic-bezier(0.25, 0.1, 0.2, 1). Copy identical. | 808 to 752px and 423.8 to 367.8px, about 450ms | Matches |
+| "Start a Project" and footer "Get in Touch" | Label rolls up 56px, about 440ms, cubic-bezier(0.25, 0.1, 0.2, 1). Copy identical. Enter only; no roll back on leave. | 808 to 752px and 423.8 to 367.8px, about 450ms | Matched in round 5. Superseded in round 7 by the split roll below (deliberate deviation). |
 | "Get directions" | Text and arrow roll up 21px, about 450ms | 90.2 to 69.2px | Matches |
 | Menu link (header and mobile list) | Label rolls up 20px in about 291ms, cubic-bezier(0.29, 0.9, 0.28, 1). Did not reverse on pointer exit in 5 of 6 runs | Box 22px, label rolls 20px in 291ms, reverses on exit | Geometry and timing match. Reverse on exit differs (REFERENCE-GLOBAL-COMPONENTS §14) |
 | Boxed plus (menu toggle) | Hover turns the plus 90 degrees in about 300ms, cubic-bezier(0.44, 0, 0.56, 1). Open state is a cross (-45 degrees). Closing dips to about -38.5 degrees at about 125ms, then reaches -90 degrees at about 415ms | Same curve and timings. Hover does nothing while open. Close is a 415ms keyframe with the dip at 30% | Matches |
@@ -146,3 +143,13 @@ Cleanup: the reveal's ScrollTrigger and inline clip-path are removed by `gsap.ma
 Not verified against the reference in this pass: section entrance motion (the Reveal component on each section), Featured carousel drag, and Team hover states. They keep their existing behaviour and were not re-measured.
 
 Process entrance (measured, implemented in `ProcessSteps.tsx`): the four step columns rise 40px and fade in (opacity 0 to 1), power4.out, about 0.88s. Desktop: one trigger for all columns (the list top at 85% of the viewport), with a 0.125s stagger. Below 1200px: each column triggers at its own top. Plays once; no hover change; reduced motion shows the final state.
+
+## 10. Round 7 motion (homepage alignment)
+
+| Element | Values | Source | Status |
+| --- | --- | --- | --- |
+| About statistics count-up | 0 to the final figure, about 1.2 s, ease-out cubic, starts once when half the tile is in view, never replays. Reduced motion shows the final figure. | `HomeAbout/HomeStatistics.tsx` | Brief value. The reference has no count-up. |
+| Featured carousel slide | 500ms, `cubic-bezier(0.22, 1, 0.36, 1)`. Autoplay every 2.5 s (kept from the reference). Drag and swipe snap with a 0.25 threshold. Three copies, reset at `transitionend`. | `HomeFeaturedProjects/ProjectsCarousel.tsx` | Brief slide time. The reference used 1075ms. |
+| Split CTA | Label and arrow roll in opposite directions, 380ms, `cubic-bezier(0.22, 1, 0.36, 1)`. Reverse on leave. | `shared/Button` (`variant="split"`) | Brief values. The reference is enter-only at 440ms (§8). |
+| Inline link hover | Not implemented. The brief asks for a 300ms slot roll and a 4px arrow nudge; the reference's 625ms roll is kept. | | Decision needed |
+| What We Do window reveal | Not implemented. The brief asks for a clip-path window; the reference uses sticky frames that slide up. | | Decision needed |

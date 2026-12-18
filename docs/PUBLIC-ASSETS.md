@@ -224,8 +224,10 @@ Files under `frontend/public/assets/home/`, taken from the approved reference ho
 - `careers/careers.webp`: the Careers photograph. It covers the section at 1200px and up. Below 1200px it is a centred column, 428 px wide, with the green panel on top.
 - `process/icon-01-discover.svg` to `icon-04-deliver.svg`: the four Process isometric icons, shown at 256 x 144. These are SVG files, so they are not converted.
 - `hero/hero-aerial.webp`: the hero photograph (see Home (hero) above).
+- `events/exhibition.webp`: the homepage event photograph, from the reference (1290 x 860). It is the `homeEvent` image, shown with the static event.
+- `featured/mosque-dubai.webp`: the Mosque - Dubai image for the featured reveal (1672 x 941), from the reference. Static content (`homeShowcase`).
 
-Not from this folder: the Featured reveal photograph and the Featured covers come from the portfolio CMS (the lead project's cover). In the test database they are synthetic fixtures (`e2e/fixtures/e2e-sample.png`), so the Mosque photograph shown in the reference is not reproduced in this repository. The Services photographs are the static files under `assets/services/overview/`, listed in the Services overview section.
+Not from this folder: the Featured carousel cards come from the portfolio CMS. In the test database their covers are synthetic fixtures (`e2e/fixtures/e2e-sample.png`). The Featured reveal photograph is `featured/mosque-dubai.webp`, listed above. The Services photographs are the static files under `assets/services/overview/`, listed in the Services overview section.
 
 ## Not downloaded
 

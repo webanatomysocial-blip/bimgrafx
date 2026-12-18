@@ -142,6 +142,30 @@ Viewports 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320�
 4. Re-check the grid on every page that uses the shared light token.
 5. Inner pages, responsive, transitions, then the final verification and docs.
 
+## Round 7: homepage alignment (brief 233d)
+
+Commits on `feature/public-website`: `a053f3d` hero intro, `7752f90` split CTA, `93bf108` count-up, `170b0eb` content, `3b73f51` featured carousel, `14875d8` FAQ and team, `c7f8357` footer, `3e406e4` CTA on planned routes, `229e7e3` E2E updates. Details are in `docs/REFERENCE-GLOBAL-COMPONENTS.md` §15 and `docs/PUBLIC-MOTION-SPEC.md` §1 and §10.
+
+| Brief section | Status | Evidence / note |
+| --- | --- | --- |
+| 1. Grid lines | Decision needed | Internal lines at 380, 720 and 1060 match the reference within 0.5px. The brief's edge-line rule, colour alphas, label positions and the Mosque 25/75 scrub are not resolved (see §15). |
+| 2. Hero white reveal | Corrected | Moved out of the global preloader into `Hero/HeroIntro` (2.2 s). Dev: mark ends at x 40, y 120; layer `translateY(-900px)` by 1.8 to 2.0 s. Production E2E intro tests pass. Reference is about 5 s; brief timing kept. |
+| 3A. Split CTA | Corrected | Opposing roll, 380ms, reverses on leave (frames checked at 1440). Join us rolls on its planned span (`3e406e4`). The dark variant's colours were not checked. |
+| 3B. Inline link hover | Not done | 300ms and 4px nudge not implemented. Reference 625ms kept. |
+| 4. About count-up | Corrected | 0 to 80, 300, 110, 16 once in view; no replay after scrolling back. Reduced motion shows final values. |
+| 5. Featured carousel | Corrected (1440 and 390) | Card 684px at 1440 (47.5vw), gap 24px, next card peeks; cards 320px at 390; arrows 44px bottom right; year then title. Only one featured project exists in the dev and test data, so looping and 500ms were checked by a programmatic click (one card per step, track resets). Spacing before the Mosque reveal was not measured. |
+| 5. Mosque reveal | Corrected (content) | Static `homeShowcase` image (`mosque-dubai.webp`). Scrub not re-measured this round. |
+| 6. What We Do | Not done | Window reveal, "As-built" rename, "Read More →" and "• Services" not done. Conflicts: reference uses sticky frames, and the standing decision keeps "As-built Modelling". `ServiceShowcase` WIP is uncommitted. |
+| 7. Leaders 3:4 | Corrected | Desktop portrait 3:4, `object-position: top`. |
+| 7. FAQ | Corrected (sticky, multi-open) | Sticky column at 1200px and up (`overflow: clip`). Multi-open works; first item open on load (E2E). #F7F7F7 active row, 45° rotation and the 8-item count were not checked. |
+| 8. Join us dark CTA | Partly verified | Roll works on the planned span. The dark colour variant was not checked this round. |
+| 9. Latest Articles | No change | Matches the reference overlay. Differences kept: hover zoom 1.1 (brief 1.06), card height 400 (brief minimum 420), title weight medium. |
+| 10. Footer | Corrected | Disciplines restored; Back to top moved to the right half (x 808), 48px icon (reference), terracotta hover; column x positions match the reference at 1440. Newsletter form and "Designed by" credit not built (standing decisions). |
+
+Checks in this round: `npx tsc --noEmit` passed after each section. ESLint on touched directories and the full `frontend/src` passed. Production build passed (exit 0, zero warnings). Production E2E on navigation, homepage and transitions: 46 passed on the second run. The first run had 4 failures, all in `transitions.spec.ts`: `next start` served a build made before the test-only probe route existed, so the probe returned 404. The fix was a rebuild with the probe present; the probe is removed after each run, and the build was then redone without it.
+
+Not checked: mobile widths for most sections, Mosque scrub, inline link hover, keyboard focus beyond the E2E tests, production navbar timing measured by itself.
+
 ## Round 6: menu and header (milestone 1 correction)
 Recordings (gitignored, under the repo's `visual-audit/menu/`):
 - 1440 open, close, reopen, rapid close then open at 150ms, link hover: `desktop-1440/{reference,local}/video.webm` and `probe.json`, with `desktop-1440/side-by-side.mp4`.
