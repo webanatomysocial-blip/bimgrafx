@@ -9,9 +9,11 @@ export const servicesHero = {
   ctaLabel: "Our Work",
   ctaHref: "/projects",
   image: "/assets/services/overview/hero.webp",
-  titleFit: { fontSize: "185px", letterSpacing: "-12.8px", lineHeight: "165px", offsetTop: "-1px" }, // reference: glyphs 660 x 140 at 1440
+  // Scales with the viewport like the reference: 185px at 1440 (glyphs 660 x 140), tracking and line box in em.
+  titleFit: { fontSize: "12.85vw", letterSpacing: "-0.0692em", lineHeight: "0.892em", offsetTop: "-0.07vw" },
   introWidth: "520px",
-  ctaCellWidth: "280px",
+  // Reference CTA total is 25vw - 20px (280 at 1200, 300 at 1280, 340 at 1440, 460 at 1920); the arrow cell and gap take 56px.
+  ctaCellWidth: "calc(25vw - 76px)",
 };
 
 // Hover shows the brand logo on a white panel (logos are not links on the reference: no destinations to connect).

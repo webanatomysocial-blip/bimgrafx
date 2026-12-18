@@ -160,3 +160,16 @@
     letter-spacing: -9px;
   }
 }
+
+/* Services (ctaFluid): below 1200px the CTA spans the content width; the arrow cell keeps its 52px. Reference: 1159px at 1199,
+   728 at 768, 350 at 390, 280 at 320. */
+@media (max-width: 1199px) {
+  .ctaFluid {
+    width: 100%;
+  }
+
+  .ctaFluid > span:first-child {
+    width: auto;
+    flex: 1 1 auto;
+  }
+}

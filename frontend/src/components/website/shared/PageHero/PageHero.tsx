@@ -29,6 +29,8 @@ type PageHeroProps = {
   ctaCellWidth?: string;
   /** footer: the white CTA (white cells, #0a0a0a label), as the Services reference. Default: the light grey cells. */
   ctaTone?: "default" | "footer";
+  // Below 1200px the CTA spans the content width (Services). Other heroes keep their fixed label cell.
+  ctaFluid?: boolean;
   /** On load (measured on the reference): the photo settles from 130% to 100% scale, and the title and intro rise 80px,
    *  both on an expo ease-out of about 2.05 s starting after 0.38 s. The CTA does not move. Off by default. */
   entrance?: boolean;
@@ -57,6 +59,7 @@ export function PageHero({
   introWidth,
   ctaCellWidth,
   ctaTone = "default",
+  ctaFluid = false,
   entrance = false,
   entranceDelay = 0.38,
   shade = false,
@@ -108,7 +111,7 @@ export function PageHero({
           </h1>
           <p className={styles.intro}>{intro}</p>
         </div>
-        <Button href={ctaHref} tone={ctaTone === "footer" ? "footer" : "default"} className={styles.cta}>
+        <Button href={ctaHref} tone={ctaTone === "footer" ? "footer" : "default"} className={joinClasses(styles.cta, ctaFluid && styles.ctaFluid)}>
           {ctaLabel}
         </Button>
       </div>

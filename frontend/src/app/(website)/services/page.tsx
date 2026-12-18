@@ -32,6 +32,7 @@ export default function ServicesPage() {
         entrance
         entranceDelay={0.13}
         ctaTone="footer"
+        ctaFluid
       />
       <ServicesEcosystem />
       <ServiceShowcase items={serviceOverviewItems} />
